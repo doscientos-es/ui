@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 
 import {
@@ -21,6 +21,8 @@ function GoogleMark() {
 }
 
 function LoginRecipe() {
+  const emailId = useId()
+  const passwordId = useId()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
 
@@ -37,9 +39,10 @@ function LoginRecipe() {
           <AuthDivider />
           <form className="grid gap-4" onSubmit={(event) => event.preventDefault()}>
             <FieldGroup>
-              <label className="grid gap-1.5 text-sm font-medium">
+              <label htmlFor={emailId} className="grid gap-1.5 text-sm font-medium">
                 Email
                 <Input
+                  id={emailId}
                   type="email"
                   name="email"
                   autoComplete="email"
@@ -47,9 +50,10 @@ function LoginRecipe() {
                   onChange={(event) => setEmail(event.target.value)}
                 />
               </label>
-              <label className="grid gap-1.5 text-sm font-medium">
+              <label htmlFor={passwordId} className="grid gap-1.5 text-sm font-medium">
                 Contraseña
                 <PasswordInput
+                  id={passwordId}
                   name="password"
                   autoComplete="current-password"
                   value={password}
