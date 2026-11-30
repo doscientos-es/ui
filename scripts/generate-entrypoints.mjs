@@ -43,6 +43,7 @@ const groupedEntries = {
     'hooks/use-debounced-value',
     'hooks/use-form-dirty',
     'hooks/use-is-mobile',
+    'hooks/use-upload-task',
     'lib/action-ripple',
   ],
   utils: ['lib/cn', 'lib/search-params', 'lib/text-match'],
