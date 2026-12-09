@@ -2,12 +2,19 @@
 
 import type * as React from 'react'
 import {
+  Focusable,
   OverlayArrow,
   Tooltip as TooltipPrimitive,
   TooltipTrigger as TooltipTriggerPrimitive,
 } from 'react-aria-components'
 
 import { cn } from '../../lib/cn'
+
+/**
+ * Makes a native or third-party element (for example a router `<a>`) a valid
+ * {@link TooltipTrigger} child. The element must forward its `ref`.
+ */
+export { Focusable }
 
 /** Couples a focusable trigger with its {@link TooltipContent} content. */
 export function TooltipTrigger({
@@ -65,7 +72,7 @@ export function TooltipContent({
       offset={offset}
       crossOffset={crossOffset}
       className={cn(
-        'z-50 inline-flex w-fit max-w-xs origin-(--trigger-anchor-point) items-center gap-1.5 rounded-md bg-foreground px-3 py-1.5 text-xs text-background shadow-md outline-none motion-safe:data-entering:animate-ui-surface-in motion-safe:data-exiting:animate-ui-surface-out has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm',
+        'bg-foreground text-background motion-safe:data-entering:animate-ui-surface-in motion-safe:data-exiting:animate-ui-surface-out z-50 inline-flex w-fit max-w-xs origin-(--trigger-anchor-point) items-center gap-1.5 rounded-md px-3 py-1.5 text-xs shadow-md outline-none has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm',
         className,
       )}
       {...props}
