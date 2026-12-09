@@ -25,6 +25,16 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
 - Acciones: `Button` y `SubmitButton` admiten `isPending` / `pendingLabel`. Usa
   `FormRow` o los componentes de bajo nivel solo cuando necesites composición especial.
 
+## Estructura de toda app nueva
+
+- Usa `WorkspaceShell` como marco por defecto (el de Menos Líos): sidebar agrupada con
+  buscador en escritorio; en móvil cabecera y barra inferior con hasta 4 destinos y la
+  lupa como quinta pestaña. La app pasa `groups` (con `active` calculado desde su router),
+  `brand`, `sidebarFooter`, `mobileHeaderActions` y `onSearch`, y monta su propio
+  `GlobalSearch` dentro de un `Dialog`. No construyas sidebar ni barra móvil a mano.
+- Enlaces con `href`; si la app usa un router cliente, envuelve con `RouterProvider`
+  de React Aria para navegar sin recargar.
+
 ## Comprobar antes de entregar
 
 - Da nombres accesibles a los controles y a los botones con solo iconos; marca los
