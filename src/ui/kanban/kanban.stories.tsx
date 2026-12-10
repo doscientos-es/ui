@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import {
   KanbanColumn,
@@ -7,20 +7,20 @@ import {
   KanbanColumnTitle,
   KanbanEmpty,
   KanbanViewport,
-} from "./kanban";
+} from './kanban'
 
 const meta = {
-  title: "Application/Kanban",
+  title: 'Application/Kanban',
   component: KanbanViewport,
-  tags: ["test:ui"],
-} satisfies Meta<typeof KanbanViewport>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+  tags: ['test:ui'],
+} satisfies Meta<typeof KanbanViewport>
+export default meta
+type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: () => (
     <KanbanViewport aria-label="Tablero de ejemplo">
-      {["Por hacer", "En curso", "Hecho"].map((title, index) => (
+      {['Por hacer', 'En curso', 'Hecho'].map((title, index) => (
         <KanbanColumn key={title} className="bg-muted/70">
           <KanbanColumnHeader>
             <KanbanColumnTitle>{title}</KanbanColumnTitle>
@@ -39,4 +39,4 @@ export const Default: Story = {
       ))}
     </KanbanViewport>
   ),
-};
+}

@@ -1,43 +1,43 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { DocumentRevisionTimeline } from "./document-revisions";
+import { DocumentRevisionTimeline } from './document-revisions'
 
 const meta = {
-  title: "Components/Document revisions/Timeline",
+  title: 'Components/Document revisions/Timeline',
   component: DocumentRevisionTimeline,
-  parameters: { layout: "padded" },
-} satisfies Meta<typeof DocumentRevisionTimeline>;
+  parameters: { layout: 'padded' },
+} satisfies Meta<typeof DocumentRevisionTimeline>
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+export default meta
+type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   args: {
     revisions: [
       {
-        id: "revision-3",
+        id: 'revision-3',
         version: 3,
-        createdAt: "2026-12-08T10:42:00Z",
-        createdBy: "Pol",
-        changeSummary: "Actualización de tarifas",
+        createdAt: '2026-12-08T10:42:00Z',
+        createdBy: 'Pol',
+        changeSummary: 'Actualización de tarifas',
         isCurrent: true,
-        status: "ready",
+        status: 'ready',
       },
       {
-        id: "revision-2",
+        id: 'revision-2',
         version: 2,
-        createdAt: "2026-12-07T16:20:00Z",
-        createdBy: "Gerard",
-        changeSummary: "Corrección del alcance",
-        status: "ready",
+        createdAt: '2026-12-07T16:20:00Z',
+        createdBy: 'Gerard',
+        changeSummary: 'Corrección del alcance',
+        status: 'ready',
       },
       {
-        id: "revision-1",
+        id: 'revision-1',
         version: 1,
-        createdAt: "2026-12-05T09:12:00Z",
-        createdBy: "Pol",
-        status: "archived",
+        createdAt: '2026-12-05T09:12:00Z',
+        createdBy: 'Pol',
+        status: 'archived',
       },
     ],
   },
-};
+}

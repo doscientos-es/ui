@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Command, CommandContent, CommandInput, CommandItem, CommandList } from "./command";
-const meta = { title: "Components/Navigation/Command", component: Command } satisfies Meta<
+import { Command, CommandContent, CommandInput, CommandItem, CommandList } from './command'
+const meta = { title: 'Components/Navigation/Command', component: Command } satisfies Meta<
   typeof Command
->;
-export default meta;
-type Story = StoryObj<typeof meta>;
+>
+export default meta
+type Story = StoryObj<typeof meta>
 export const Default: Story = {
   render: () => (
     <Command aria-label="Buscar acción">
@@ -13,8 +13,8 @@ export const Default: Story = {
       <CommandContent>
         <CommandList
           items={[
-            { id: "new", label: "Crear proyecto" },
-            { id: "settings", label: "Abrir ajustes" },
+            { id: 'new', label: 'Crear proyecto' },
+            { id: 'settings', label: 'Abrir ajustes' },
           ]}
         >
           {(item) => (
@@ -26,4 +26,4 @@ export const Default: Story = {
       </CommandContent>
     </Command>
   ),
-};
+}

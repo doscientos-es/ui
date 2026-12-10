@@ -5,12 +5,12 @@ guarda la firma automáticamente. La superficie mantiene la misma proporción al
 cambiar de tamaño y conserva los trazos hasta que se borran explícitamente.
 
 ```tsx
-import { useState } from "react";
-import { SignaturePad, signatureToSvg, type SignatureValue } from "@doscientos/ui/signature-pad";
+import { useState } from 'react'
+import { SignaturePad, signatureToSvg, type SignatureValue } from '@doscientos/ui/signature-pad'
 
 function Example() {
-  const [signature, setSignature] = useState<SignatureValue | null>(null);
-  return <SignaturePad value={signature} onChange={setSignature} />;
+  const [signature, setSignature] = useState<SignatureValue | null>(null)
+  return <SignaturePad value={signature} onChange={setSignature} />
 }
 ```
 

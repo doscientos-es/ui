@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 const colors = [
-  ["Background", "--ui-background"],
-  ["Card", "--ui-card"],
-  ["Primary", "--ui-primary"],
-  ["Secondary", "--ui-secondary"],
-  ["Muted", "--ui-muted"],
-  ["Accent", "--ui-accent"],
-  ["Destructive", "--ui-destructive"],
-  ["Border", "--ui-border"],
-] as const;
+  ['Background', '--ui-background'],
+  ['Card', '--ui-card'],
+  ['Primary', '--ui-primary'],
+  ['Secondary', '--ui-secondary'],
+  ['Muted', '--ui-muted'],
+  ['Accent', '--ui-accent'],
+  ['Destructive', '--ui-destructive'],
+  ['Border', '--ui-border'],
+] as const
 
 /** Live reference for the semantic tokens consumed by every component. */
 function TokenGallery() {
@@ -42,13 +42,13 @@ function TokenGallery() {
         </div>
       </section>
     </div>
-  );
+  )
 }
 
-const meta = { title: "Foundations/Tokens", component: TokenGallery } satisfies Meta<
+const meta = { title: 'Foundations/Tokens', component: TokenGallery } satisfies Meta<
   typeof TokenGallery
->;
-export default meta;
-type Story = StoryObj<typeof meta>;
+>
+export default meta
+type Story = StoryObj<typeof meta>
 
-export const SemanticTokens: Story = {};
+export const SemanticTokens: Story = {}

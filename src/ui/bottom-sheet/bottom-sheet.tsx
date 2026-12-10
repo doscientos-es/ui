@@ -1,59 +1,59 @@
-"use client";
+'use client'
 
-import { XIcon } from "lucide-react";
-import { type ComponentProps, type ReactNode, useState } from "react";
+import { XIcon } from 'lucide-react'
+import { type ComponentProps, type ReactNode, useState } from 'react'
 import {
   Sheet as AriaSheet,
   SheetBackdrop,
   SheetContent,
   SheetOverlay,
   SheetTrigger,
-} from "react-aria-components";
+} from 'react-aria-components'
 
-import { cn } from "../../lib/cn";
-import { type OpenStateProps, resolveOpen } from "../../lib/open-state";
-import { Button } from "../button/button";
-import { OverlayHeader, type OverlayHeaderProps } from "../overlay-header";
-import { OverlayDescriptionContext } from "../overlay-header-shared";
-import { useUiMessages } from "../ui-messages/ui-messages";
+import { cn } from '../../lib/cn'
+import { type OpenStateProps, resolveOpen } from '../../lib/open-state'
+import { Button } from '../button/button'
+import { OverlayHeader, type OverlayHeaderProps } from '../overlay-header'
+import { OverlayDescriptionContext } from '../overlay-header-shared'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
-export type BottomSheetTriggerProps = Pick<ComponentProps<typeof SheetTrigger>, "children"> &
-  OpenStateProps;
+export type BottomSheetTriggerProps = Pick<ComponentProps<typeof SheetTrigger>, 'children'> &
+  OpenStateProps
 
 /** Pairs a Doscientos Button with a BottomSheet and restores focus on close. */
 export function BottomSheetTrigger({ open, isOpen, ...props }: BottomSheetTriggerProps) {
-  return <SheetTrigger isOpen={resolveOpen({ open, isOpen })} {...props} />;
+  return <SheetTrigger isOpen={resolveOpen({ open, isOpen })} {...props} />
 }
 
 export type BottomSheetProps = OpenStateProps &
   OverlayHeaderProps & {
-    title: ReactNode;
-    children: ReactNode;
-    className?: string;
+    title: ReactNode
+    children: ReactNode
+    className?: string
     /** Initial visible height in pixels or as a CSS length. Omit to open fully. */
-    peekHeight?: number | string;
+    peekHeight?: number | string
     /** Disable swipe-to-dismiss, outside press and Escape. The close button remains available. */
-    preventDismissal?: boolean;
-    closeLabel?: string;
+    preventDismissal?: boolean
+    closeLabel?: string
     /** Whether to display the built-in close button. */
-    showCloseButton?: boolean;
-    expandLabel?: string;
-  };
+    showCloseButton?: boolean
+    expandLabel?: string
+  }
 
 function expandSheet(button: Element) {
-  const panel = button.closest('[data-slot="bottom-sheet"]');
+  const panel = button.closest('[data-slot="bottom-sheet"]')
   // React Aria 1.22 has no imperative snap API. Use its native scroll container
   // only for the explicit expand button; React Aria still owns gesture handling.
-  const scroller = panel?.closest<HTMLElement>("[data-sheet-scroll]");
-  if (!panel || !scroller) return;
+  const scroller = panel?.closest<HTMLElement>('[data-sheet-scroll]')
+  if (!panel || !scroller) return
 
-  const view = panel.ownerDocument.defaultView;
-  if (!view) return;
+  const view = panel.ownerDocument.defaultView
+  if (!view) return
 
   scroller.scrollTo({
     top: scroller.scrollHeight - scroller.clientHeight,
-    behavior: view.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-  });
+    behavior: view.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  })
 }
 
 /** Modal panel anchored to the bottom edge, using native scrolling for touch gestures. */
@@ -72,11 +72,11 @@ export function BottomSheet({
   isOpen,
   ...openProps
 }: BottomSheetProps) {
-  const messages = useUiMessages();
-  const closeLabel = closeLabelProp ?? messages.common.close;
-  const expandLabel = expandLabelProp ?? messages.bottomSheet.expand;
-  const snapPoints = peekHeight === undefined ? undefined : [peekHeight];
-  const [descriptionId, setDescriptionId] = useState<string>();
+  const messages = useUiMessages()
+  const closeLabel = closeLabelProp ?? messages.common.close
+  const expandLabel = expandLabelProp ?? messages.bottomSheet.expand
+  const snapPoints = peekHeight === undefined ? undefined : [peekHeight]
+  const [descriptionId, setDescriptionId] = useState<string>()
 
   return (
     <SheetOverlay
@@ -96,8 +96,8 @@ export function BottomSheet({
           <AriaSheet
             data-slot="bottom-sheet"
             className={cn(
-              "border-border bg-popover text-popover-foreground box-border flex w-full max-w-[42rem] shrink-0 flex-col overflow-clip rounded-t-2xl border bg-clip-padding text-sm shadow-[var(--ui-shadow-floating)]",
-              snapPoints ? "h-[min(85dvh,42rem)]" : "max-h-[min(85dvh,42rem)]",
+              'border-border bg-popover text-popover-foreground box-border flex w-full max-w-[42rem] shrink-0 flex-col overflow-clip rounded-t-2xl border bg-clip-padding text-sm shadow-[var(--ui-shadow-floating)]',
+              snapPoints ? 'h-[min(85dvh,42rem)]' : 'max-h-[min(85dvh,42rem)]',
               className,
             )}
           >
@@ -105,7 +105,7 @@ export function BottomSheet({
               aria-describedby={descriptionId}
               className="box-border min-h-0 overflow-hidden overscroll-auto pb-[max(env(safe-area-inset-bottom),var(--sheet-scroll-padding-y,0px))] outline-none group-data-[expanded]/bottom-sheet:overflow-y-auto"
             >
-              <div className={cn("relative px-4 pb-4 sm:px-6", !snapPoints && "pt-5")}>
+              <div className={cn('relative px-4 pb-4 sm:px-6', !snapPoints && 'pt-5')}>
                 {snapPoints ? (
                   <Button
                     aria-label={expandLabel}
@@ -113,7 +113,7 @@ export function BottomSheet({
                     variant="ghost"
                     className="mx-auto flex h-11 w-16 rounded-full"
                     onPress={(event) => {
-                      if (!isExpanded) expandSheet(event.target);
+                      if (!isExpanded) expandSheet(event.target)
                     }}
                   >
                     <span
@@ -133,7 +133,7 @@ export function BottomSheet({
                       slotPrefix="bottom-sheet"
                       title={title}
                       description={description}
-                      headerClassName={cn("flex-1 gap-1 py-1", headerClassName)}
+                      headerClassName={cn('flex-1 gap-1 py-1', headerClassName)}
                     />
                     {showCloseButton && (
                       <Button
@@ -155,5 +155,5 @@ export function BottomSheet({
         </>
       )}
     </SheetOverlay>
-  );
+  )
 }

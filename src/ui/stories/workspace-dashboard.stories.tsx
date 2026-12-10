@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   Activity,
   Bell,
@@ -12,14 +12,14 @@ import {
   Settings,
   Users,
   WalletCards,
-} from "lucide-react";
+} from 'lucide-react'
 
-import { cn } from "../../lib/cn";
-import { Avatar, AvatarFallback } from "../avatar/avatar";
-import { Badge } from "../badge/badge";
-import { BrandMark } from "../brand/brand";
-import { Breadcrumb, BreadcrumbLink, BreadcrumbPage, Breadcrumbs } from "../breadcrumb/breadcrumb";
-import { Button } from "../button/button";
+import { cn } from '../../lib/cn'
+import { Avatar, AvatarFallback } from '../avatar/avatar'
+import { Badge } from '../badge/badge'
+import { BrandMark } from '../brand/brand'
+import { Breadcrumb, BreadcrumbLink, BreadcrumbPage, Breadcrumbs } from '../breadcrumb/breadcrumb'
+import { Button } from '../button/button'
 import {
   Card,
   CardAction,
@@ -28,10 +28,10 @@ import {
   CardHeader,
   CardTitle,
   CardToolbar,
-} from "../card/card";
-import { Input } from "../input/input";
-import { MetricCard } from "../metric-card/metric-card";
-import { MetricGrid } from "../metric-grid/metric-grid";
+} from '../card/card'
+import { Input } from '../input/input'
+import { MetricCard } from '../metric-card/metric-card'
+import { MetricGrid } from '../metric-grid/metric-grid'
 import {
   PageHeader,
   PageHeaderActions,
@@ -39,8 +39,8 @@ import {
   PageHeaderHeading,
   PageHeaderTitle,
   PageStack,
-} from "../page-header/page-header";
-import { Separator } from "../separator/separator";
+} from '../page-header/page-header'
+import { Separator } from '../separator/separator'
 import {
   Sidebar,
   SidebarContent,
@@ -58,7 +58,7 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from "../sidebar/sidebar";
+} from '../sidebar/sidebar'
 import {
   Table,
   TableBody,
@@ -67,32 +67,32 @@ import {
   TableHeader,
   TableNumber,
   TableRow,
-} from "../table/table";
+} from '../table/table'
 
 const meta = {
-  title: "Application/Recipes/Workspace dashboard",
-  parameters: { layout: "fullscreen" },
-  tags: ["test:ui"],
-} satisfies Meta;
+  title: 'Application/Recipes/Workspace dashboard',
+  parameters: { layout: 'fullscreen' },
+  tags: ['test:ui'],
+} satisfies Meta
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+export default meta
+type Story = StoryObj<typeof meta>
 
-const bars = [34, 52, 46, 72, 58, 84, 68, 91, 76, 100, 82, 94];
+const bars = [34, 52, 46, 72, 58, 84, 68, 91, 76, 100, 82, 94]
 
-function MetricBars({ tone = "info" }: { tone?: "info" | "success" | "warning" }) {
-  const color = tone === "success" ? "bg-success" : tone === "warning" ? "bg-warning" : "bg-info";
+function MetricBars({ tone = 'info' }: { tone?: 'info' | 'success' | 'warning' }) {
+  const color = tone === 'success' ? 'bg-success' : tone === 'warning' ? 'bg-warning' : 'bg-info'
   return (
     <span aria-hidden="true" className="flex h-9 items-end gap-1">
       {bars.slice(4).map((height, index) => (
         <span
           key={`${height}-${index}`}
-          className={cn("w-1 rounded-full", color, index < 3 ? "opacity-40" : "opacity-90")}
+          className={cn('w-1 rounded-full', color, index < 3 ? 'opacity-40' : 'opacity-90')}
           style={{ height: `${Math.max(18, height * 0.34)}px` }}
         />
       ))}
     </span>
-  );
+  )
 }
 
 function RevenueChart() {
@@ -117,7 +117,7 @@ function RevenueChart() {
         d="M44 168 C92 162 92 126 142 132 S218 92 268 112 S344 62 394 88 S470 42 522 68 S606 30 704 42 L704 196 L44 196 Z"
         className="fill-info/8"
       />
-      {["Ene", "Feb", "Mar", "Abr", "May", "Jun"].map((month, index) => (
+      {['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun'].map((month, index) => (
         <text
           key={month}
           x={54 + index * 126}
@@ -128,7 +128,7 @@ function RevenueChart() {
         </text>
       ))}
     </svg>
-  );
+  )
 }
 
 export const Default: Story = {
@@ -381,4 +381,4 @@ export const Default: Story = {
       </SidebarInset>
     </SidebarProvider>
   ),
-};
+}

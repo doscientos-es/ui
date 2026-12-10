@@ -1,8 +1,8 @@
-"use client";
+'use client'
 
-import { cva } from "class-variance-authority";
-import { CheckIcon, ChevronRightIcon } from "lucide-react";
-import * as React from "react";
+import { cva } from 'class-variance-authority'
+import { CheckIcon, ChevronRightIcon } from 'lucide-react'
+import * as React from 'react'
 import {
   composeRenderProps,
   Header as HeaderPrimitive,
@@ -15,20 +15,20 @@ import {
   SubmenuTrigger as SubmenuTriggerPrimitive,
   type MenuItemProps as MenuItemPrimitiveProps,
   type MenuSectionProps as MenuSectionPrimitiveProps,
-} from "react-aria-components";
+} from 'react-aria-components'
 
-import { actionRipple, useActionRipple } from "../../lib/action-ripple";
-import { cn } from "../../lib/cn";
-import { floatingSurfaceClassName } from "../../lib/floating-surface";
-import { type OpenStateProps, resolveOpen } from "../../lib/open-state";
-import { Button, type ButtonProps } from "../button/button";
+import { actionRipple, useActionRipple } from '../../lib/action-ripple'
+import { cn } from '../../lib/cn'
+import { floatingSurfaceClassName } from '../../lib/floating-surface'
+import { type OpenStateProps, resolveOpen } from '../../lib/open-state'
+import { Button, type ButtonProps } from '../button/button'
 
 /** Props for {@link DropdownMenuTrigger}. */
 export type DropdownMenuTriggerProps = Omit<
   React.ComponentProps<typeof MenuTriggerPrimitive>,
-  "isOpen" | "defaultOpen" | "onOpenChange"
+  'isOpen' | 'defaultOpen' | 'onOpenChange'
 > &
-  OpenStateProps;
+  OpenStateProps
 
 function DropdownMenuTrigger({ open, isOpen, ...props }: DropdownMenuTriggerProps) {
   return (
@@ -37,23 +37,23 @@ function DropdownMenuTrigger({ open, isOpen, ...props }: DropdownMenuTriggerProp
       isOpen={resolveOpen({ open, isOpen })}
       {...props}
     />
-  );
+  )
 }
 
 export type DropdownMenuContentProps = Omit<
   React.ComponentProps<typeof MenuPrimitive<object>>,
-  "children" | "className"
+  'children' | 'className'
 > &
-  Pick<React.ComponentProps<typeof PopoverPrimitive>, "placement" | "offset" | "crossOffset"> & {
-    "data-slot"?: string;
-    className?: string;
-    children?: React.ReactNode;
-  };
+  Pick<React.ComponentProps<typeof PopoverPrimitive>, 'placement' | 'offset' | 'crossOffset'> & {
+    'data-slot'?: string
+    className?: string
+    children?: React.ReactNode
+  }
 
 /** Floating menu of actions or selections opened by a {@link DropdownMenuTrigger}. */
 function DropdownMenuContent({
-  "data-slot": dataSlot = "dropdown-menu-content",
-  placement = "bottom start",
+  'data-slot': dataSlot = 'dropdown-menu-content',
+  placement = 'bottom start',
   offset = 4,
   crossOffset = 0,
   className,
@@ -68,7 +68,7 @@ function DropdownMenuContent({
       crossOffset={crossOffset}
       className={cn(
         floatingSurfaceClassName,
-        "w-(--trigger-width) min-w-32 origin-(--trigger-anchor-point) overflow-x-hidden overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground",
+        'w-(--trigger-width) min-w-32 origin-(--trigger-anchor-point) overflow-x-hidden overflow-y-auto rounded-lg border border-border bg-popover p-1 text-popover-foreground',
         className,
       )}
     >
@@ -79,26 +79,26 @@ function DropdownMenuContent({
         {children}
       </MenuPrimitive>
     </PopoverPrimitive>
-  );
+  )
 }
 
 type SimpleDropdownMenuProps = DropdownMenuContentProps &
   OpenStateProps & {
     /** Text for a default button, or an interactive element that opens the menu. */
-    trigger: string | React.ReactElement;
+    trigger: string | React.ReactElement
     /** Props for the default button rendered when {@link trigger} is text. */
-    triggerProps?: Omit<ButtonProps, "children">;
-    children: React.ReactNode;
-  };
+    triggerProps?: Omit<ButtonProps, 'children'>
+    children: React.ReactNode
+  }
 
-export type DropdownMenuProps = DropdownMenuContentProps | SimpleDropdownMenuProps;
+export type DropdownMenuProps = DropdownMenuContentProps | SimpleDropdownMenuProps
 
 /**
  * An action menu with a simple trigger API.
  * Omit {@link trigger} and use {@link DropdownMenuTrigger} plus {@link DropdownMenuContent} for advanced composition.
  */
 function DropdownMenu(props: DropdownMenuProps) {
-  if (!("trigger" in props)) return <DropdownMenuContent {...props} />;
+  if (!('trigger' in props)) return <DropdownMenuContent {...props} />
 
   const {
     children,
@@ -109,9 +109,9 @@ function DropdownMenu(props: DropdownMenuProps) {
     isOpen,
     onOpenChange,
     ...contentProps
-  } = props;
+  } = props
   const triggerElement =
-    typeof trigger === "string" ? <Button {...triggerProps}>{trigger}</Button> : trigger;
+    typeof trigger === 'string' ? <Button {...triggerProps}>{trigger}</Button> : trigger
 
   return (
     <DropdownMenuTrigger
@@ -122,15 +122,15 @@ function DropdownMenu(props: DropdownMenuProps) {
       {triggerElement}
       <DropdownMenuContent {...contentProps}>{children}</DropdownMenuContent>
     </DropdownMenuTrigger>
-  );
+  )
 }
 
 function DropdownMenuGroup({
   ...props
-}: Omit<MenuSectionPrimitiveProps<object>, "children"> & {
-  children?: React.ReactNode;
+}: Omit<MenuSectionPrimitiveProps<object>, 'children'> & {
+  children?: React.ReactNode
 }) {
-  return <MenuSectionPrimitive data-slot="dropdown-menu-group" {...props} />;
+  return <MenuSectionPrimitive data-slot="dropdown-menu-group" {...props} />
 }
 
 function DropdownMenuLabel({
@@ -138,24 +138,24 @@ function DropdownMenuLabel({
   inset,
   ...props
 }: React.ComponentProps<typeof HeaderPrimitive> & {
-  inset?: boolean;
+  inset?: boolean
 }) {
   return (
     <HeaderPrimitive
       data-slot="dropdown-menu-label"
       data-inset={inset}
       className={cn(
-        "px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7",
+        'px-1.5 py-1 text-xs font-medium text-muted-foreground data-inset:pl-7',
         className,
       )}
       {...props}
     />
-  );
+  )
 }
 
 const dropdownMenuItemVariants = cva(
   cn(
-    "group/dropdown-menu-item relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    'group/dropdown-menu-item relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
     actionRipple(),
   ),
   {
@@ -169,45 +169,45 @@ const dropdownMenuItemVariants = cva(
       },
     },
   },
-);
+)
 
 function DropdownMenuItem({
   className,
   inset,
-  variant = "default",
+  variant = 'default',
   children,
   onPress,
   ...props
 }: MenuItemPrimitiveProps<object> & {
-  inset?: boolean;
-  variant?: "default" | "destructive";
+  inset?: boolean
+  variant?: 'default' | 'destructive'
 }) {
-  const { ripple, triggerRipple } = useActionRipple();
+  const { ripple, triggerRipple } = useActionRipple()
 
   return (
     <MenuItemPrimitive
       data-slot="dropdown-menu-item"
       data-inset={inset}
       data-variant={variant}
-      textValue={typeof children === "string" ? children : props.textValue}
+      textValue={typeof children === 'string' ? children : props.textValue}
       className={composeRenderProps(className, (className, { selectionMode }) =>
         cn(dropdownMenuItemVariants({ selectionMode }), className),
       )}
       onPress={(event) => {
-        onPress?.(event);
-        triggerRipple(event);
+        onPress?.(event)
+        triggerRipple(event)
       }}
       {...props}
     >
       {composeRenderProps(children, (children, { isSelected, selectionMode }) => (
         <>
-          {selectionMode !== "none" ? (
+          {selectionMode !== 'none' ? (
             <span
               className="pointer-events-none absolute right-2 flex items-center justify-center"
               data-slot={
-                selectionMode === "single"
-                  ? "dropdown-menu-radio-item-indicator"
-                  : "dropdown-menu-checkbox-item-indicator"
+                selectionMode === 'single'
+                  ? 'dropdown-menu-radio-item-indicator'
+                  : 'dropdown-menu-checkbox-item-indicator'
               }
             >
               {isSelected ? <CheckIcon /> : null}
@@ -218,11 +218,11 @@ function DropdownMenuItem({
         </>
       ))}
     </MenuItemPrimitive>
-  );
+  )
 }
 
 function DropdownMenuSub({ ...props }: React.ComponentProps<typeof SubmenuTriggerPrimitive>) {
-  return <SubmenuTriggerPrimitive data-slot="dropdown-menu-sub" {...props} />;
+  return <SubmenuTriggerPrimitive data-slot="dropdown-menu-sub" {...props} />
 }
 
 function DropdownMenuSubTrigger({
@@ -232,23 +232,23 @@ function DropdownMenuSubTrigger({
   onPress,
   ...props
 }: MenuItemPrimitiveProps<object> & {
-  inset?: boolean;
+  inset?: boolean
 }) {
-  const { ripple, triggerRipple } = useActionRipple();
+  const { ripple, triggerRipple } = useActionRipple()
 
   return (
     <MenuItemPrimitive
       data-slot="dropdown-menu-sub-trigger"
       data-inset={inset}
-      textValue={typeof children === "string" ? children : props.textValue}
+      textValue={typeof children === 'string' ? children : props.textValue}
       className={cn(
         "flex cursor-default items-center gap-1.5 rounded-md px-1.5 py-1 text-sm outline-hidden select-none focus:bg-muted focus:text-foreground focus:**:text-foreground data-inset:pl-7 data-open:bg-muted data-open:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
         actionRipple(),
         className,
       )}
       onPress={(event) => {
-        onPress?.(event);
-        triggerRipple(event);
+        onPress?.(event)
+        triggerRipple(event)
       }}
       {...props}
     >
@@ -260,11 +260,11 @@ function DropdownMenuSubTrigger({
         </>
       ))}
     </MenuItemPrimitive>
-  );
+  )
 }
 
 function DropdownMenuSubContent({
-  placement = "end top",
+  placement = 'end top',
   crossOffset = -3,
   offset = 0,
   className,
@@ -274,7 +274,7 @@ function DropdownMenuSubContent({
     <DropdownMenuContent
       data-slot="dropdown-menu-sub-content"
       className={cn(
-        "w-auto min-w-24 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg",
+        'w-auto min-w-24 rounded-lg border border-border bg-popover p-1 text-popover-foreground shadow-lg',
         className,
       )}
       placement={placement}
@@ -282,7 +282,7 @@ function DropdownMenuSubContent({
       offset={offset}
       {...props}
     />
-  );
+  )
 }
 
 function DropdownMenuSeparator({
@@ -292,23 +292,23 @@ function DropdownMenuSeparator({
   return (
     <SeparatorPrimitive
       data-slot="dropdown-menu-separator"
-      className={cn("-mx-1 my-1 h-px bg-border", className)}
+      className={cn('-mx-1 my-1 h-px bg-border', className)}
       {...props}
     />
-  );
+  )
 }
 
-function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<"span">) {
+function DropdownMenuShortcut({ className, ...props }: React.ComponentProps<'span'>) {
   return (
     <span
       data-slot="dropdown-menu-shortcut"
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground group-focus/dropdown-menu-item:text-foreground",
+        'ml-auto text-xs tracking-widest text-muted-foreground group-focus/dropdown-menu-item:text-foreground',
         className,
       )}
       {...props}
     />
-  );
+  )
 }
 
 export {
@@ -323,4 +323,4 @@ export {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-};
+}

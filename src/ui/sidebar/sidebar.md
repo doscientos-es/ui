@@ -556,8 +556,8 @@ npm install react-aria-components
 ## Usage
 
 ```tsx showLineNumbers title="app/layout.tsx"
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
-import { AppSidebar } from "@/components/app-sidebar";
+import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar'
+import { AppSidebar } from '@/components/app-sidebar'
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -568,7 +568,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         {children}
       </main>
     </SidebarProvider>
-  );
+  )
 }
 ```
 
@@ -579,7 +579,7 @@ import {
   SidebarFooter,
   SidebarGroup,
   SidebarHeader,
-} from "@/components/ui/sidebar";
+} from '@/components/ui/sidebar'
 
 export function AppSidebar() {
   return (
@@ -591,7 +591,7 @@ export function AppSidebar() {
       </SidebarContent>
       <SidebarFooter />
     </Sidebar>
-  );
+  )
 }
 ```
 
@@ -673,8 +673,8 @@ The `SidebarProvider` component is used to provide the sidebar context to the `S
 If you have a single sidebar in your application, you can use the `SIDEBAR_WIDTH` and `SIDEBAR_WIDTH_MOBILE` variables in `sidebar.tsx` to set the width of the sidebar.
 
 ```tsx showLineNumbers title="components/ui/sidebar.tsx"
-const SIDEBAR_WIDTH = "16rem";
-const SIDEBAR_WIDTH_MOBILE = "18rem";
+const SIDEBAR_WIDTH = '16rem'
+const SIDEBAR_WIDTH_MOBILE = '18rem'
 ```
 
 For multiple sidebars in your application, you can use the `--sidebar-width` and `--sidebar-width-mobile` CSS variables in the `style` prop.
@@ -683,8 +683,8 @@ For multiple sidebars in your application, you can use the `--sidebar-width` and
 <SidebarProvider
   style={
     {
-      "--sidebar-width": "20rem",
-      "--sidebar-width-mobile": "20rem",
+      '--sidebar-width': '20rem',
+      '--sidebar-width-mobile': '20rem',
     } as React.CSSProperties
   }
 >
@@ -697,7 +697,7 @@ For multiple sidebars in your application, you can use the `--sidebar-width` and
 To trigger the sidebar, you use the `cmd+b` keyboard shortcut on Mac and `ctrl+b` on Windows.
 
 ```tsx showLineNumbers title="components/ui/sidebar.tsx"
-const SIDEBAR_KEYBOARD_SHORTCUT = "b";
+const SIDEBAR_KEYBOARD_SHORTCUT = 'b'
 ```
 
 ## Sidebar
@@ -737,10 +737,10 @@ The main `Sidebar` component used to render a collapsible sidebar.
 The `useSidebar` hook is used to control the sidebar.
 
 ```tsx showLineNumbers
-import { useSidebar } from "@/components/ui/sidebar";
+import { useSidebar } from '@/components/ui/sidebar'
 
 export function AppSidebar() {
-  const { state, open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar } = useSidebar();
+  const { state, open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar } = useSidebar()
 }
 ```
 
@@ -950,12 +950,12 @@ The `SidebarMenuSkeleton` component is used to render a skeleton for a `SidebarM
 Use the `SidebarTrigger` component to render a button that toggles the sidebar.
 
 ```tsx showLineNumbers
-import { useSidebar } from "@/components/ui/sidebar";
+import { useSidebar } from '@/components/ui/sidebar'
 
 export function CustomTrigger() {
-  const { toggleSidebar } = useSidebar();
+  const { toggleSidebar } = useSidebar()
 
-  return <button onClick={toggleSidebar}>Toggle Sidebar</button>;
+  return <button onClick={toggleSidebar}>Toggle Sidebar</button>
 }
 ```
 
@@ -980,13 +980,13 @@ Use the `open` and `onOpenChange` props to control the sidebar.
 
 ```tsx showLineNumbers
 export function AppSidebar() {
-  const [open, setOpen] = React.useState(false);
+  const [open, setOpen] = React.useState(false)
 
   return (
     <SidebarProvider open={open} onOpenChange={setOpen}>
       <Sidebar />
     </SidebarProvider>
-  );
+  )
 }
 ```
 

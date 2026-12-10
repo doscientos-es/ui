@@ -1,11 +1,11 @@
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
 
-import { Pagination } from "./pagination";
+import { Pagination } from './pagination'
 
-describe("Pagination", () => {
-  it("labels pages, uses custom summaries and abbreviates long ranges", () => {
+describe('Pagination', () => {
+  it('labels pages, uses custom summaries and abbreviates long ranges', () => {
     render(
       <Pagination
         ariaLabel="Paginación de clientes"
@@ -14,43 +14,43 @@ describe("Pagination", () => {
         onPageChange={vi.fn()}
         summary="Mostrando 31–40 de 80"
       />,
-    );
+    )
 
-    expect(screen.getByRole("navigation", { name: "Paginación de clientes" })).toBeTruthy();
-    expect(screen.getByText("Mostrando 31–40 de 80")).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Página 4" }).getAttribute("aria-current")).toBe(
-      "page",
-    );
-    expect(screen.getAllByText("…")).toHaveLength(2);
-  });
+    expect(screen.getByRole('navigation', { name: 'Paginación de clientes' })).toBeTruthy()
+    expect(screen.getByText('Mostrando 31–40 de 80')).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Página 4' }).getAttribute('aria-current')).toBe(
+      'page',
+    )
+    expect(screen.getAllByText('…')).toHaveLength(2)
+  })
 
-  it("clamps invalid external pages before rendering or changing pages", async () => {
-    const user = userEvent.setup();
-    const onPageChange = vi.fn();
-    render(<Pagination page={0} pageCount={3} onPageChange={onPageChange} />);
+  it('clamps invalid external pages before rendering or changing pages', async () => {
+    const user = userEvent.setup()
+    const onPageChange = vi.fn()
+    render(<Pagination page={0} pageCount={3} onPageChange={onPageChange} />)
 
-    expect(screen.getByRole("button", { name: "Página 1" }).getAttribute("aria-current")).toBe(
-      "page",
-    );
-    await user.click(screen.getByRole("button", { name: "Página siguiente" }));
+    expect(screen.getByRole('button', { name: 'Página 1' }).getAttribute('aria-current')).toBe(
+      'page',
+    )
+    await user.click(screen.getByRole('button', { name: 'Página siguiente' }))
 
-    expect(onPageChange).toHaveBeenCalledWith(2);
-  });
+    expect(onPageChange).toHaveBeenCalledWith(2)
+  })
 
-  it("styles the normalized current page rather than the raw input", () => {
-    render(<Pagination page={0} pageCount={3} onPageChange={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Página 1" }).getAttribute("data-variant")).toBe(
-      "secondary",
-    );
-  });
+  it('styles the normalized current page rather than the raw input', () => {
+    render(<Pagination page={0} pageCount={3} onPageChange={vi.fn()} />)
+    expect(screen.getByRole('button', { name: 'Página 1' }).getAttribute('data-variant')).toBe(
+      'secondary',
+    )
+  })
 
-  it.each([NaN, Infinity, -1, 1.5])("normalizes siblingCount %s to integer pages", (siblings) => {
-    render(<Pagination page={4} pageCount={8} siblingCount={siblings} onPageChange={vi.fn()} />);
-    expect(screen.getByRole("button", { name: "Página 4" }).getAttribute("aria-current")).toBe(
-      "page",
-    );
-    for (const button of screen.getAllByRole("button")) {
-      expect(button.getAttribute("aria-label")).not.toMatch(/Página [0-9]+\.[0-9]+/);
+  it.each([NaN, Infinity, -1, 1.5])('normalizes siblingCount %s to integer pages', (siblings) => {
+    render(<Pagination page={4} pageCount={8} siblingCount={siblings} onPageChange={vi.fn()} />)
+    expect(screen.getByRole('button', { name: 'Página 4' }).getAttribute('aria-current')).toBe(
+      'page',
+    )
+    for (const button of screen.getAllByRole('button')) {
+      expect(button.getAttribute('aria-label')).not.toMatch(/Página [0-9]+\.[0-9]+/)
     }
-  });
-});
+  })
+})

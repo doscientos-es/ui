@@ -1,11 +1,11 @@
-import { Textarea, type TextareaProps } from "../textarea/textarea";
-import { FieldFrame, type FieldPresentation } from "./field-frame";
+import { Textarea, type TextareaProps } from '../textarea/textarea'
+import { FieldFrame, type FieldPresentation } from './field-frame'
 
-export type TextareaFieldProps = Omit<TextareaProps, "children" | "className" | "onChange"> &
+export type TextareaFieldProps = Omit<TextareaProps, 'children' | 'className' | 'onChange'> &
   FieldPresentation & {
-    inputClassName?: string;
-    onChange?: (value: string) => void;
-  };
+    inputClassName?: string
+    onChange?: (value: string) => void
+  }
 
 /** A labelled multi-line input with accessible description and validation feedback. */
 export function TextareaField({
@@ -17,8 +17,8 @@ export function TextareaField({
   id,
   required,
   onChange,
-  "aria-describedby": describedBy,
-  "aria-invalid": invalid,
+  'aria-describedby': describedBy,
+  'aria-invalid': invalid,
   ...props
 }: TextareaFieldProps) {
   return (
@@ -34,5 +34,5 @@ export function TextareaField({
         />
       )}
     </FieldFrame>
-  );
+  )
 }

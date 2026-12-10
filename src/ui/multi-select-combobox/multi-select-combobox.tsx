@@ -1,11 +1,11 @@
-"use client";
+'use client'
 
-import { CheckIcon } from "lucide-react";
-import { useMemo, useState, type ReactNode } from "react";
-import { FieldError, Label, Text, type ComboBoxProps, type Key } from "react-aria-components";
+import { CheckIcon } from 'lucide-react'
+import { useMemo, useState, type ReactNode } from 'react'
+import { FieldError, Label, Text, type ComboBoxProps, type Key } from 'react-aria-components'
 
-import { cn } from "../../lib/cn";
-import { searchScore } from "../../lib/fuzzy-search";
+import { cn } from '../../lib/cn'
+import { searchScore } from '../../lib/fuzzy-search'
 import {
   Combobox,
   ComboboxContent,
@@ -14,29 +14,29 @@ import {
   ComboboxList,
   ComboboxValue,
   type ComboboxFilterMode,
-} from "../combobox/combobox";
-import { useUiMessages } from "../ui-messages/ui-messages";
-import { MultiSelectTags, type SelectionItem } from "./multi-select-tags";
+} from '../combobox/combobox'
+import { useUiMessages } from '../ui-messages/ui-messages'
+import { MultiSelectTags, type SelectionItem } from './multi-select-tags'
 
 export type MultiSelectComboboxProps<T extends object> = Omit<
-  ComboBoxProps<SelectionItem<T>, "multiple">,
-  "children" | "items" | "defaultItems" | "selectionMode" | "allowsCustomValue"
+  ComboBoxProps<SelectionItem<T>, 'multiple'>,
+  'children' | 'items' | 'defaultItems' | 'selectionMode' | 'allowsCustomValue'
 > & {
-  items: readonly T[];
-  getItemKey: (item: T) => Key;
-  getItemLabel: (item: T) => string;
-  renderItem?: (item: T) => ReactNode;
-  label?: string;
-  description?: ReactNode;
-  errorMessage?: ReactNode;
-  placeholder?: string;
-  emptyState?: ReactNode;
+  items: readonly T[]
+  getItemKey: (item: T) => Key
+  getItemLabel: (item: T) => string
+  renderItem?: (item: T) => ReactNode
+  label?: string
+  description?: ReactNode
+  errorMessage?: ReactNode
+  placeholder?: string
+  emptyState?: ReactNode
   /** Use external for results already filtered and ordered by the caller. Defaults to fuzzy. */
-  filterMode?: ComboboxFilterMode;
-  selectedLabel?: string;
+  filterMode?: ComboboxFilterMode
+  selectedLabel?: string
   /** Verb for the remove action; React Aria appends the tag's accessible name. */
-  removeLabel?: string;
-};
+  removeLabel?: string
+}
 
 /** Searchable multiple selection using the existing combobox slots and React Aria tags. */
 export function MultiSelectCombobox<T extends object>({
@@ -49,7 +49,7 @@ export function MultiSelectCombobox<T extends object>({
   errorMessage,
   placeholder,
   emptyState,
-  filterMode = "fuzzy",
+  filterMode = 'fuzzy',
   selectedLabel,
   removeLabel,
   className,
@@ -59,43 +59,43 @@ export function MultiSelectCombobox<T extends object>({
   defaultFilter,
   ...props
 }: MultiSelectComboboxProps<T>) {
-  const { common, multiSelect } = useUiMessages();
-  const [internalInputValue, setInternalInputValue] = useState(defaultInputValue ?? "");
-  const inputValue = controlledInputValue ?? internalInputValue;
+  const { common, multiSelect } = useUiMessages()
+  const [internalInputValue, setInternalInputValue] = useState(defaultInputValue ?? '')
+  const inputValue = controlledInputValue ?? internalInputValue
   const options = useMemo(() => {
-    const mapped = items.map((item) => ({ id: getItemKey(item), label: getItemLabel(item), item }));
-    if (filterMode === "external" || defaultFilter || !inputValue.trim()) return mapped;
+    const mapped = items.map((item) => ({ id: getItemKey(item), label: getItemLabel(item), item }))
+    if (filterMode === 'external' || defaultFilter || !inputValue.trim()) return mapped
     return mapped
       .map((option, index) => ({ option, index, score: searchScore(option.label, inputValue) }))
       .sort(
         (left, right) =>
           (left.score ?? Infinity) - (right.score ?? Infinity) || left.index - right.index,
       )
-      .map(({ option }) => option);
-  }, [items, getItemKey, getItemLabel, inputValue, defaultFilter, filterMode]);
-  const locked = props.isDisabled || props.isReadOnly;
+      .map(({ option }) => option)
+  }, [items, getItemKey, getItemLabel, inputValue, defaultFilter, filterMode])
+  const locked = props.isDisabled || props.isReadOnly
 
   return (
-    <Combobox<SelectionItem<T>, "multiple">
+    <Combobox<SelectionItem<T>, 'multiple'>
       {...props}
       data-slot="multi-select-combobox"
       selectionMode="multiple"
       defaultItems={options}
       inputValue={inputValue}
       onInputChange={(value) => {
-        setInternalInputValue(value);
-        onInputChange?.(value);
+        setInternalInputValue(value)
+        onInputChange?.(value)
       }}
       defaultFilter={
-        filterMode === "external"
+        filterMode === 'external'
           ? () => true
           : (defaultFilter ?? ((text, query) => searchScore(text, query) !== null))
       }
       allowsEmptyCollection
       className={(state) =>
         cn(
-          "flex w-full min-w-0 flex-col gap-1.5",
-          typeof className === "function" ? className(state) : className,
+          'flex w-full min-w-0 flex-col gap-1.5',
+          typeof className === 'function' ? className(state) : className,
         )
       }
     >
@@ -141,5 +141,5 @@ export function MultiSelectCombobox<T extends object>({
         </ComboboxList>
       </ComboboxContent>
     </Combobox>
-  );
+  )
 }

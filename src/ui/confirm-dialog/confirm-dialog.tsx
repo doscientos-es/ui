@@ -1,23 +1,23 @@
-import type * as React from "react";
+import type * as React from 'react'
 
-import { AlertDialog, AlertDialogFooter } from "../alert-dialog/alert-dialog";
-import { Button } from "../button/button";
-import { useUiMessages } from "../ui-messages/ui-messages";
+import { AlertDialog, AlertDialogFooter } from '../alert-dialog/alert-dialog'
+import { Button } from '../button/button'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 /* oxlint-disable jsx-a11y/no-autofocus -- Focus the safe action inside a focus-managed confirmation modal, not on page load. */
 
 export type ConfirmDialogProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  title: string;
-  description?: React.ReactNode;
-  confirmLabel?: string;
-  cancelLabel?: string;
-  destructive?: boolean;
-  isPending?: boolean;
-  pendingLabel?: string;
-  onConfirm: () => void;
-};
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  description?: React.ReactNode
+  confirmLabel?: string
+  cancelLabel?: string
+  destructive?: boolean
+  isPending?: boolean
+  pendingLabel?: string
+  onConfirm: () => void
+}
 
 /** Controlled confirmation dialog for irreversible actions. */
 export function ConfirmDialog({
@@ -32,14 +32,14 @@ export function ConfirmDialog({
   pendingLabel,
   onConfirm,
 }: ConfirmDialogProps) {
-  const { common } = useUiMessages();
+  const { common } = useUiMessages()
   return (
     <AlertDialog
       open={open}
       title={title}
       description={description}
       onOpenChange={(nextOpen) => {
-        if (!isPending || nextOpen) onOpenChange(nextOpen);
+        if (!isPending || nextOpen) onOpenChange(nextOpen)
       }}
     >
       <AlertDialogFooter>
@@ -52,7 +52,7 @@ export function ConfirmDialog({
           {cancelLabel ?? common.cancel}
         </Button>
         <Button
-          variant={destructive ? "destructive" : "default"}
+          variant={destructive ? 'destructive' : 'default'}
           isPending={isPending}
           pendingLabel={pendingLabel}
           onPress={onConfirm}
@@ -61,5 +61,5 @@ export function ConfirmDialog({
         </Button>
       </AlertDialogFooter>
     </AlertDialog>
-  );
+  )
 }

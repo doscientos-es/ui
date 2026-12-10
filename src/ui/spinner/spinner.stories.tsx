@@ -1,21 +1,21 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Spinner } from "./spinner";
+import { Spinner } from './spinner'
 
 const meta = {
-  title: "Components/Feedback/Spinner",
+  title: 'Components/Feedback/Spinner',
   component: Spinner,
-  args: { label: "Cargando resultados" },
+  args: { label: 'Cargando resultados' },
   argTypes: {
-    size: { control: "select", options: ["sm", "default", "md", "lg"] },
-    speed: { control: "select", options: ["slow", "normal", "fast"] },
+    size: { control: 'select', options: ['sm', 'default', 'md', 'lg'] },
+    speed: { control: 'select', options: ['slow', 'normal', 'fast'] },
   },
-} satisfies Meta<typeof Spinner>;
+} satisfies Meta<typeof Spinner>
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+export default meta
+type Story = StoryObj<typeof meta>
 
-export const Default: Story = {};
+export const Default: Story = {}
 
 export const Sizes: Story = {
   render: () => (
@@ -26,4 +26,4 @@ export const Sizes: Story = {
       <Spinner size="lg" label="Cargando grande" />
     </div>
   ),
-};
+}

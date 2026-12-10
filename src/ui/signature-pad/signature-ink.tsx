@@ -4,7 +4,7 @@ import {
   SIGNATURE_WIDTH,
   signatureStrokePath,
   type SignaturePoint,
-} from "./signature-data";
+} from './signature-data'
 
 export function SignatureInk({ strokes }: { strokes: SignaturePoint[][] }) {
   return (
@@ -22,5 +22,5 @@ export function SignatureInk({ strokes }: { strokes: SignaturePoint[][] }) {
         <path key={index} d={signatureStrokePath(stroke)} />
       ))}
     </svg>
-  );
+  )
 }

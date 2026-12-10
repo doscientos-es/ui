@@ -1,4 +1,4 @@
-"use client";
+'use client'
 
 import {
   type ComponentProps,
@@ -6,48 +6,48 @@ import {
   type ReactNode,
   useEffect,
   useState,
-} from "react";
+} from 'react'
 
-import { cn } from "../../lib/cn";
-import { Button } from "../button/button";
-import { ConfirmDialog } from "../confirm-dialog/confirm-dialog";
-import { DialogContent, DialogFooter, DialogRoot, type DialogSize } from "../dialog/dialog";
-import { OverlayHeader } from "../overlay-header";
-import { SubmitButton } from "../submit-button/submit-button";
-import { useUiMessages } from "../ui-messages/ui-messages";
+import { cn } from '../../lib/cn'
+import { Button } from '../button/button'
+import { ConfirmDialog } from '../confirm-dialog/confirm-dialog'
+import { DialogContent, DialogFooter, DialogRoot, type DialogSize } from '../dialog/dialog'
+import { OverlayHeader } from '../overlay-header'
+import { SubmitButton } from '../submit-button/submit-button'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type FormDialogProps = {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  title: string;
-  description?: ReactNode;
-  children: ReactNode;
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  title: string
+  description?: ReactNode
+  children: ReactNode
   /** Receives the native form event after preventDefault; the app owns saving and closing. */
-  onSubmit: FormEventHandler<HTMLFormElement>;
-  submitLabel?: string;
-  cancelLabel?: string;
-  pendingLabel?: string;
+  onSubmit: FormEventHandler<HTMLFormElement>
+  submitLabel?: string
+  cancelLabel?: string
+  pendingLabel?: string
   /** Blocks submission and every dismissal path while the app is saving. */
-  isPending?: boolean;
-  isSubmitDisabled?: boolean;
+  isPending?: boolean
+  isSubmitDisabled?: boolean
   /** Ask before dismissing edits that the application has not saved. */
-  isDirty?: boolean;
+  isDirty?: boolean
   /** Override the copy used when confirming the dismissal of unsaved edits. */
   discardConfirmation?: {
-    title?: string;
-    description?: ReactNode;
-    confirmLabel?: string;
-    cancelLabel?: string;
-  };
-  size?: DialogSize;
-  className?: string;
+    title?: string
+    description?: ReactNode
+    confirmLabel?: string
+    cancelLabel?: string
+  }
+  size?: DialogSize
+  className?: string
   /** Layout belongs to the fields, not the dialog; defaults to a single column. */
-  bodyClassName?: string;
+  bodyClassName?: string
   /** Outside dismissal is opt-in to avoid losing edits accidentally. */
-  isDismissable?: boolean;
+  isDismissable?: boolean
   /** Native attributes and ref for validation, FormData and dirty tracking. */
-  formProps?: Omit<ComponentProps<"form">, "children" | "onSubmit" | "action">;
-};
+  formProps?: Omit<ComponentProps<'form'>, 'children' | 'onSubmit' | 'action'>
+}
 
 /** Controlled create/edit surface composed from Dialog and SubmitButton. */
 export function FormDialog({
@@ -64,25 +64,25 @@ export function FormDialog({
   isSubmitDisabled = false,
   isDirty = false,
   discardConfirmation,
-  size = "md",
+  size = 'md',
   className,
   bodyClassName,
   isDismissable = false,
   formProps,
 }: FormDialogProps) {
-  const { common, formDialog } = useUiMessages();
-  const submitLabel = submitLabelProp ?? formDialog.submit;
-  const cancelLabel = cancelLabelProp ?? common.cancel;
-  const [discardOpen, setDiscardOpen] = useState(false);
+  const { common, formDialog } = useUiMessages()
+  const submitLabel = submitLabelProp ?? formDialog.submit
+  const cancelLabel = cancelLabelProp ?? common.cancel
+  const [discardOpen, setDiscardOpen] = useState(false)
 
   useEffect(() => {
-    if (!open || !isDirty || isPending) setDiscardOpen(false);
-  }, [open, isDirty, isPending]);
+    if (!open || !isDirty || isPending) setDiscardOpen(false)
+  }, [open, isDirty, isPending])
 
   function requestOpenChange(nextOpen: boolean) {
-    if (isPending && !nextOpen) return;
-    if (!nextOpen && isDirty) setDiscardOpen(true);
-    else onOpenChange(nextOpen);
+    if (isPending && !nextOpen) return
+    if (!nextOpen && isDirty) setDiscardOpen(true)
+    else onOpenChange(nextOpen)
   }
 
   return (
@@ -90,7 +90,7 @@ export function FormDialog({
       <DialogRoot open={open} onOpenChange={requestOpenChange}>
         <DialogContent
           size={size}
-          className={cn("grid-rows-[minmax(0,1fr)] gap-0 overflow-hidden p-0", className)}
+          className={cn('grid-rows-[minmax(0,1fr)] gap-0 overflow-hidden p-0', className)}
           isDismissable={isDismissable && !isPending}
           isKeyboardDismissDisabled={isPending}
           showCloseButton={!isPending}
@@ -99,10 +99,10 @@ export function FormDialog({
             {...formProps}
             data-slot="form-dialog"
             aria-busy={isPending || undefined}
-            className={cn("flex min-h-0 flex-col", formProps?.className)}
+            className={cn('flex min-h-0 flex-col', formProps?.className)}
             onSubmit={(event) => {
-              event.preventDefault();
-              if (!isPending && !isSubmitDisabled) onSubmit(event);
+              event.preventDefault()
+              if (!isPending && !isSubmitDisabled) onSubmit(event)
             }}
           >
             <OverlayHeader
@@ -114,7 +114,7 @@ export function FormDialog({
             <div
               data-slot="form-dialog-body"
               className={cn(
-                "grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-contain px-6 py-5",
+                'grid min-h-0 flex-1 gap-4 overflow-y-auto overscroll-contain px-6 py-5',
                 bodyClassName,
               )}
             >
@@ -149,11 +149,11 @@ export function FormDialog({
         cancelLabel={discardConfirmation?.cancelLabel ?? formDialog.discardCancel}
         destructive
         onConfirm={() => {
-          if (isPending) return;
-          setDiscardOpen(false);
-          onOpenChange(false);
+          if (isPending) return
+          setDiscardOpen(false)
+          onOpenChange(false)
         }}
       />
     </>
-  );
+  )
 }

@@ -1,31 +1,31 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
-import { expect, fn, userEvent, waitFor, within } from "storybook/test";
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test'
 
-import { useFormDirty } from "../../hooks/use-form-dirty";
-import { Button } from "../button/button";
-import { Input } from "../input/input";
-import { FormDialog } from "./form-dialog";
+import { useFormDirty } from '../../hooks/use-form-dirty'
+import { Button } from '../button/button'
+import { Input } from '../input/input'
+import { FormDialog } from './form-dialog'
 
 const meta = {
-  title: "Components/Forms/FormDialog",
+  title: 'Components/Forms/FormDialog',
   component: FormDialog,
-  tags: ["test:ui"],
+  tags: ['test:ui'],
   args: {
     open: true,
     onOpenChange: fn(),
-    title: "Editar registro",
+    title: 'Editar registro',
     onSubmit: fn(),
     children: null,
   },
-} satisfies Meta<typeof FormDialog>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+} satisfies Meta<typeof FormDialog>
+export default meta
+type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: function Example(args) {
-    const [open, setOpen] = useState(false);
-    const [saved, setSaved] = useState(false);
+    const [open, setOpen] = useState(false)
+    const [saved, setSaved] = useState(false)
     return (
       <>
         <Button variant="outline" onPress={() => setOpen(true)}>
@@ -38,9 +38,9 @@ export const Default: Story = {
           onOpenChange={setOpen}
           description="Actualiza el nombre y guarda los cambios."
           onSubmit={(event) => {
-            args.onSubmit(event);
-            setSaved(true);
-            setOpen(false);
+            args.onSubmit(event)
+            setSaved(true)
+            setOpen(false)
           }}
         >
           <label htmlFor="record-name" className="grid gap-2 text-sm">
@@ -49,26 +49,26 @@ export const Default: Story = {
           </label>
         </FormDialog>
       </>
-    );
+    )
   },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const page = within(canvasElement.ownerDocument.body);
-    const trigger = canvas.getByRole("button", { name: "Editar registro" });
-    trigger.focus();
-    await userEvent.keyboard("{Enter}");
-    const input = await page.findByRole("textbox", { name: "Nombre" });
-    await userEvent.click(input);
-    await userEvent.clear(input);
-    await userEvent.type(input, "Nombre actualizado{Enter}");
-    await waitFor(() => expect(page.queryByRole("dialog")).not.toBeInTheDocument());
-    await expect(canvas.getByRole("status")).toHaveTextContent("Registro actualizado.");
-    await waitFor(() => expect(trigger).toHaveFocus());
+    const canvas = within(canvasElement)
+    const page = within(canvasElement.ownerDocument.body)
+    const trigger = canvas.getByRole('button', { name: 'Editar registro' })
+    trigger.focus()
+    await userEvent.keyboard('{Enter}')
+    const input = await page.findByRole('textbox', { name: 'Nombre' })
+    await userEvent.click(input)
+    await userEvent.clear(input)
+    await userEvent.type(input, 'Nombre actualizado{Enter}')
+    await waitFor(() => expect(page.queryByRole('dialog')).not.toBeInTheDocument())
+    await expect(canvas.getByRole('status')).toHaveTextContent('Registro actualizado.')
+    await waitFor(() => expect(trigger).toHaveFocus())
   },
-};
+}
 
 export const Loading: Story = {
-  args: { isPending: true, pendingLabel: "Creando registro…" },
+  args: { isPending: true, pendingLabel: 'Creando registro…' },
   render: (args) => (
     <FormDialog {...args}>
       <label htmlFor="pending-name" className="grid gap-2 text-sm">
@@ -77,7 +77,7 @@ export const Loading: Story = {
       </label>
     </FormDialog>
   ),
-};
+}
 
 export const Error: Story = {
   render: (args) => (
@@ -91,7 +91,7 @@ export const Error: Story = {
       </p>
     </FormDialog>
   ),
-};
+}
 
 export const SubmitDisabled: Story = {
   args: { isSubmitDisabled: true },
@@ -103,12 +103,12 @@ export const SubmitDisabled: Story = {
       </label>
     </FormDialog>
   ),
-};
+}
 
 export const UnsavedChanges: Story = {
   render: function Example(args) {
-    const [open, setOpen] = useState(false);
-    const { formRef, isDirty } = useFormDirty();
+    const [open, setOpen] = useState(false)
+    const { formRef, isDirty } = useFormDirty()
     return (
       <>
         <Button onPress={() => setOpen(true)}>Editar nombre</Button>
@@ -125,33 +125,33 @@ export const UnsavedChanges: Story = {
           </label>
         </FormDialog>
       </>
-    );
+    )
   },
   play: async ({ canvasElement }) => {
-    const page = within(canvasElement.ownerDocument.body);
-    await userEvent.click(within(canvasElement).getByRole("button", { name: "Editar nombre" }));
-    const input = await page.findByRole("textbox", { name: "Nombre" });
-    await userEvent.type(input, " García");
-    const cancel = page.getByRole("button", { name: "Cancelar" });
-    await userEvent.click(cancel);
+    const page = within(canvasElement.ownerDocument.body)
+    await userEvent.click(within(canvasElement).getByRole('button', { name: 'Editar nombre' }))
+    const input = await page.findByRole('textbox', { name: 'Nombre' })
+    await userEvent.type(input, ' García')
+    const cancel = page.getByRole('button', { name: 'Cancelar' })
+    await userEvent.click(cancel)
     await waitFor(() =>
-      expect(page.getByRole("alertdialog", { name: "¿Descartar los cambios?" })).toBeVisible(),
-    );
-    await userEvent.click(page.getByRole("button", { name: "Seguir editando" }));
-    await waitFor(() => expect(page.queryByRole("alertdialog")).not.toBeInTheDocument());
-    await expect(input).toHaveValue("Ana García");
-    await waitFor(() => expect(cancel).toHaveFocus());
-    await userEvent.keyboard("{Escape}");
-    await userEvent.click(await page.findByRole("button", { name: "Descartar cambios" }));
-    await waitFor(() => expect(page.queryByRole("dialog")).not.toBeInTheDocument());
+      expect(page.getByRole('alertdialog', { name: '¿Descartar los cambios?' })).toBeVisible(),
+    )
+    await userEvent.click(page.getByRole('button', { name: 'Seguir editando' }))
+    await waitFor(() => expect(page.queryByRole('alertdialog')).not.toBeInTheDocument())
+    await expect(input).toHaveValue('Ana García')
+    await waitFor(() => expect(cancel).toHaveFocus())
+    await userEvent.keyboard('{Escape}')
+    await userEvent.click(await page.findByRole('button', { name: 'Descartar cambios' }))
+    await waitFor(() => expect(page.queryByRole('dialog')).not.toBeInTheDocument())
   },
-};
+}
 
 export const LongContent: Story = {
   args: {
-    title: "Formulario con varios campos y un título largo",
-    size: "lg",
-    bodyClassName: "sm:grid-cols-2",
+    title: 'Formulario con varios campos y un título largo',
+    size: 'lg',
+    bodyClassName: 'sm:grid-cols-2',
   },
   render: (args) => (
     <FormDialog {...args}>
@@ -164,24 +164,24 @@ export const LongContent: Story = {
     </FormDialog>
   ),
   play: async ({ canvasElement }) => {
-    const page = within(canvasElement.ownerDocument.body);
-    const dialog = await page.findByRole("dialog");
-    const body = dialog.querySelector<HTMLElement>('[data-slot="form-dialog-body"]');
-    const title = page.getByText("Formulario con varios campos y un título largo");
-    const close = page.getByRole("button", { name: "Cerrar diálogo" });
-    const save = page.getByRole("button", { name: "Guardar" });
-    if (!body) throw new globalThis.Error("Expected a scrollable form body.");
-    await waitFor(() => expect(save).toBeVisible());
-    await waitFor(() => expect(body.scrollHeight).toBeGreaterThan(body.clientHeight));
-    const titleBounds = title.getBoundingClientRect();
-    const closeBounds = close.getBoundingClientRect();
-    const titlePadding = Number.parseFloat(getComputedStyle(title).paddingRight);
-    await expect(titleBounds.right - titlePadding).toBeLessThanOrEqual(closeBounds.left);
-    body.scrollTop = body.scrollHeight;
-    await expect(save).toBeVisible();
-    await expect(title).toBeVisible();
+    const page = within(canvasElement.ownerDocument.body)
+    const dialog = await page.findByRole('dialog')
+    const body = dialog.querySelector<HTMLElement>('[data-slot="form-dialog-body"]')
+    const title = page.getByText('Formulario con varios campos y un título largo')
+    const close = page.getByRole('button', { name: 'Cerrar diálogo' })
+    const save = page.getByRole('button', { name: 'Guardar' })
+    if (!body) throw new globalThis.Error('Expected a scrollable form body.')
+    await waitFor(() => expect(save).toBeVisible())
+    await waitFor(() => expect(body.scrollHeight).toBeGreaterThan(body.clientHeight))
+    const titleBounds = title.getBoundingClientRect()
+    const closeBounds = close.getBoundingClientRect()
+    const titlePadding = Number.parseFloat(getComputedStyle(title).paddingRight)
+    await expect(titleBounds.right - titlePadding).toBeLessThanOrEqual(closeBounds.left)
+    body.scrollTop = body.scrollHeight
+    await expect(save).toBeVisible()
+    await expect(title).toBeVisible()
     await expect(save.getBoundingClientRect().bottom).toBeLessThanOrEqual(
       canvasElement.ownerDocument.documentElement.clientHeight,
-    );
+    )
   },
-};
+}

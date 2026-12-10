@@ -1,19 +1,19 @@
-import { Eye, EyeOff } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { Eye, EyeOff } from 'lucide-react'
+import { useState, type ReactNode } from 'react'
 
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "../input-group/input-group";
-import { type InputProps } from "../input/input";
-import { useUiMessages } from "../ui-messages/ui-messages";
+} from '../input-group/input-group'
+import { type InputProps } from '../input/input'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
-export type PasswordInputProps = Omit<InputProps, "type"> & {
+export type PasswordInputProps = Omit<InputProps, 'type'> & {
   /** Optional consumer-owned password feedback, such as a requirements indicator. */
-  indicator?: ReactNode;
-};
+  indicator?: ReactNode
+}
 
 /** Password input with an explicit visibility toggle and optional feedback indicator. */
 export function PasswordInput({
@@ -23,8 +23,8 @@ export function PasswordInput({
   readOnly,
   ...props
 }: PasswordInputProps) {
-  const { passwordInput } = useUiMessages();
-  const [isVisible, setIsVisible] = useState(false);
+  const { passwordInput } = useUiMessages()
+  const [isVisible, setIsVisible] = useState(false)
 
   return (
     <InputGroup>
@@ -33,7 +33,7 @@ export function PasswordInput({
         ref={ref}
         disabled={disabled}
         readOnly={readOnly}
-        type={isVisible ? "text" : "password"}
+        type={isVisible ? 'text' : 'password'}
       />
       {indicator ? <InputGroupAddon align="inline-end">{indicator}</InputGroupAddon> : null}
       <InputGroupAddon align="inline-end">
@@ -50,5 +50,5 @@ export function PasswordInput({
         </InputGroupButton>
       </InputGroupAddon>
     </InputGroup>
-  );
+  )
 }

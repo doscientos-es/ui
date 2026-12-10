@@ -1,33 +1,33 @@
-import { Check, Download, History, RotateCcw } from "lucide-react";
-import type * as React from "react";
+import { Check, Download, History, RotateCcw } from 'lucide-react'
+import type * as React from 'react'
 
-import { cn } from "../../lib/cn";
-import { Badge } from "../badge/badge";
-import { Button } from "../button/button";
+import { cn } from '../../lib/cn'
+import { Badge } from '../badge/badge'
+import { Button } from '../button/button'
 
 export type DocumentRevisionItem = {
-  id: string;
-  version: number;
-  createdAt: Date | string;
-  createdBy?: string | null;
-  changeSummary?: string | null;
-  status?: "draft" | "ready" | "published" | "archived" | "failed";
-  isCurrent?: boolean;
-};
+  id: string
+  version: number
+  createdAt: Date | string
+  createdBy?: string | null
+  changeSummary?: string | null
+  status?: 'draft' | 'ready' | 'published' | 'archived' | 'failed'
+  isCurrent?: boolean
+}
 
 export type DocumentRevisionTimelineProps = {
-  revisions: readonly DocumentRevisionItem[];
-  onDownload?: (revision: DocumentRevisionItem) => void;
-  onRestore?: (revision: DocumentRevisionItem) => void;
-  restoringId?: string | null;
-  locale?: string;
-  className?: string;
-};
+  revisions: readonly DocumentRevisionItem[]
+  onDownload?: (revision: DocumentRevisionItem) => void
+  onRestore?: (revision: DocumentRevisionItem) => void
+  restoringId?: string | null
+  locale?: string
+  className?: string
+}
 
 function formatRevisionDate(value: Date | string, locale: string) {
-  const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.valueOf())) return "";
-  return new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" }).format(date);
+  const date = value instanceof Date ? value : new Date(value)
+  if (Number.isNaN(date.valueOf())) return ''
+  return new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(date)
 }
 
 /** Compact, provider-neutral history view for document revision drawers. */
@@ -36,30 +36,30 @@ export function DocumentRevisionTimeline({
   onDownload,
   onRestore,
   restoringId,
-  locale = "es-ES",
+  locale = 'es-ES',
   className,
 }: DocumentRevisionTimelineProps) {
   if (!revisions.length) {
     return (
-      <p className={cn("text-muted-foreground px-4 py-8 text-center text-sm", className)}>
+      <p className={cn('text-muted-foreground px-4 py-8 text-center text-sm', className)}>
         Todavía no hay historial de versiones.
       </p>
-    );
+    )
   }
 
   return (
-    <ol aria-label="Historial de versiones" className={cn("divide-border divide-y", className)}>
+    <ol aria-label="Historial de versiones" className={cn('divide-border divide-y', className)}>
       {revisions.map((revision) => {
-        const current = revision.isCurrent === true;
+        const current = revision.isCurrent === true
         return (
           <li key={revision.id} className="flex gap-3 px-4 py-4">
             <span
               aria-hidden="true"
               className={cn(
-                "mt-1 flex size-7 shrink-0 items-center justify-center rounded-full border",
+                'mt-1 flex size-7 shrink-0 items-center justify-center rounded-full border',
                 current
-                  ? "border-primary/30 bg-primary/10 text-primary"
-                  : "border-border bg-muted text-muted-foreground",
+                  ? 'border-primary/30 bg-primary/10 text-primary'
+                  : 'border-border bg-muted text-muted-foreground',
               )}
             >
               {current ? <Check className="size-3.5" /> : <History className="size-3.5" />}
@@ -68,11 +68,11 @@ export function DocumentRevisionTimeline({
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">Versión {revision.version}</span>
                 {current ? <Badge variant="success">Actual</Badge> : null}
-                {revision.status === "published" ? <Badge variant="info">Publicada</Badge> : null}
+                {revision.status === 'published' ? <Badge variant="info">Publicada</Badge> : null}
               </div>
               <p className="text-muted-foreground mt-1 text-xs">
                 {formatRevisionDate(revision.createdAt, locale)}
-                {revision.createdBy ? ` · ${revision.createdBy}` : ""}
+                {revision.createdBy ? ` · ${revision.createdBy}` : ''}
               </p>
               {revision.changeSummary ? (
                 <p className="mt-2 text-sm leading-5">{revision.changeSummary}</p>
@@ -99,23 +99,23 @@ export function DocumentRevisionTimeline({
                       aria-label={`Restaurar versión ${revision.version}`}
                     >
                       <RotateCcw aria-hidden="true" />
-                      {restoringId === revision.id ? "Restaurando…" : "Restaurar"}
+                      {restoringId === revision.id ? 'Restaurando…' : 'Restaurar'}
                     </Button>
                   ) : null}
                 </div>
               ) : null}
             </div>
           </li>
-        );
+        )
       })}
     </ol>
-  );
+  )
 }
 
 export type DocumentRevisionBadgeProps = React.ComponentProps<typeof Badge> & {
-  version: number;
-  current?: boolean;
-};
+  version: number
+  current?: boolean
+}
 
 export function DocumentRevisionBadge({
   version,
@@ -124,8 +124,8 @@ export function DocumentRevisionBadge({
   ...props
 }: DocumentRevisionBadgeProps) {
   return (
-    <Badge variant={current ? "success" : "default"} {...props}>
+    <Badge variant={current ? 'success' : 'default'} {...props}>
       {children ?? `v${version}`}
     </Badge>
-  );
+  )
 }

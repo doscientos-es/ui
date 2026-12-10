@@ -1,13 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
+import { expect, userEvent, within } from 'storybook/test'
 
 import {
   SignaturePad,
   signatureToSvg,
   type SignaturePadProps,
   type SignatureValue,
-} from "./signature-pad";
+} from './signature-pad'
 
 const sample: SignatureValue = {
   version: 1,
@@ -34,67 +34,67 @@ const sample: SignatureValue = {
       { x: 425, y: 170 },
     ],
   ],
-};
+}
 
 const meta = {
-  title: "Components/Forms/Signature pad",
+  title: 'Components/Forms/Signature pad',
   component: SignaturePad,
-  args: { className: "max-w-xl" },
+  args: { className: 'max-w-xl' },
   parameters: {
     docs: {
       description: {
         component:
-          "Captura trazos para un flujo de firma. La aplicación debe gestionar la aceptación, identidad y almacenamiento.",
+          'Captura trazos para un flujo de firma. La aplicación debe gestionar la aceptación, identidad y almacenamiento.',
       },
     },
   },
-} satisfies Meta<typeof SignaturePad>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+} satisfies Meta<typeof SignaturePad>
+export default meta
+type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const pad = canvas.getByRole("group", { name: "Firma" });
-    const rect = pad.getBoundingClientRect();
+    const canvas = within(canvasElement)
+    const pad = canvas.getByRole('group', { name: 'Firma' })
+    const rect = pad.getBoundingClientRect()
     await userEvent.pointer([
       {
         target: pad,
-        keys: "[MouseLeft>]",
+        keys: '[MouseLeft>]',
         coords: { clientX: rect.left + 30, clientY: rect.top + 30 },
       },
       { target: pad, coords: { clientX: rect.left + 80, clientY: rect.top + 60 } },
-      { keys: "[/MouseLeft]" },
-    ]);
-    await expect(pad.querySelector("path")).toBeInTheDocument();
-    await userEvent.click(canvas.getByRole("button", { name: "Borrar firma" }));
-    await expect(pad.querySelector("path")).not.toBeInTheDocument();
+      { keys: '[/MouseLeft]' },
+    ])
+    await expect(pad.querySelector('path')).toBeInTheDocument()
+    await userEvent.click(canvas.getByRole('button', { name: 'Borrar firma' }))
+    await expect(pad.querySelector('path')).not.toBeInTheDocument()
   },
-};
-export const ExistingSignature: Story = { args: { defaultValue: sample } };
-export const Disabled: Story = { args: { defaultValue: sample, disabled: true } };
+}
+export const ExistingSignature: Story = { args: { defaultValue: sample } }
+export const Disabled: Story = { args: { defaultValue: sample, disabled: true } }
 export const CustomLabels: Story = {
   args: {
-    label: "Customer signature",
-    description: "Draw with your finger or mouse. Ask for an alternative if you cannot draw.",
-    clearLabel: "Clear signature",
-    emptyLabel: "Sign here",
-    signedLabel: "Signature drawn",
+    label: 'Customer signature',
+    description: 'Draw with your finger or mouse. Ask for an alternative if you cannot draw.',
+    clearLabel: 'Clear signature',
+    emptyLabel: 'Sign here',
+    signedLabel: 'Signature drawn',
   },
-};
+}
 
 function ControlledExample(args: SignaturePadProps) {
-  const [value, setValue] = useState<SignatureValue | null>(null);
+  const [value, setValue] = useState<SignatureValue | null>(null)
   return (
     <div className="grid max-w-xl gap-4">
       <SignaturePad {...args} value={value} onChange={setValue} />
       <p className="text-muted-foreground text-sm">
         {value
           ? `SVG preparado: ${signatureToSvg(value).length} caracteres`
-          : "Todavía no hay firma."}
+          : 'Todavía no hay firma.'}
       </p>
     </div>
-  );
+  )
 }
 
-export const Controlled: Story = { render: (args) => <ControlledExample {...args} /> };
+export const Controlled: Story = { render: (args) => <ControlledExample {...args} /> }

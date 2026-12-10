@@ -1,25 +1,25 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
-import { Marquee } from "./marquee";
+import { Marquee } from './marquee'
 
-const customers = ["Acme", "Northstar", "Globex", "Umbrella"];
+const customers = ['Acme', 'Northstar', 'Globex', 'Umbrella']
 
 const meta = {
-  title: "Components/Content/Marquee",
+  title: 'Components/Content/Marquee',
   component: Marquee,
   args: { children: customers.map((customer) => <span key={customer}>{customer}</span>) },
   argTypes: {
-    direction: { control: "select", options: ["left", "right", "up", "down"] },
-    duration: { control: { type: "number", min: 1, max: 60 } },
-    fadeAmount: { control: { type: "range", min: 0, max: 50 } },
+    direction: { control: 'select', options: ['left', 'right', 'up', 'down'] },
+    duration: { control: { type: 'number', min: 1, max: 60 } },
+    fadeAmount: { control: { type: 'range', min: 0, max: 50 } },
   },
-} satisfies Meta<typeof Marquee>;
+} satisfies Meta<typeof Marquee>
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+export default meta
+type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
-  args: { className: "max-w-xl", pauseOnHover: true },
+  args: { className: 'max-w-xl', pauseOnHover: true },
   render: (args) => (
     <Marquee {...args}>
       {customers.map((customer) => (
@@ -32,10 +32,10 @@ export const Default: Story = {
       ))}
     </Marquee>
   ),
-};
+}
 
 export const Vertical: Story = {
-  args: { direction: "up", className: "h-36 max-w-48", fade: false },
+  args: { direction: 'up', className: 'h-36 max-w-48', fade: false },
   render: (args) => (
     <Marquee {...args}>
       {customers.map((customer) => (
@@ -45,4 +45,4 @@ export const Vertical: Story = {
       ))}
     </Marquee>
   ),
-};
+}

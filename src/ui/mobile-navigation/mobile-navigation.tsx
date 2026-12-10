@@ -1,31 +1,31 @@
-import type * as React from "react";
-import { Button as AriaButton, Link as AriaLink, composeRenderProps } from "react-aria-components";
+import type * as React from 'react'
+import { Button as AriaButton, Link as AriaLink, composeRenderProps } from 'react-aria-components'
 
-import { cn } from "../../lib/cn";
-import { useUiMessages } from "../ui-messages/ui-messages";
+import { cn } from '../../lib/cn'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
-export type MobileNavigationProps = React.ComponentProps<"nav"> & {
+export type MobileNavigationProps = React.ComponentProps<'nav'> & {
   /** Keeps the navigation visible at the bottom of its nearest scrolling container. */
-  sticky?: boolean;
-};
+  sticky?: boolean
+}
 
 /** Bottom navigation landmark optimized for compact application layouts. */
 export function MobileNavigation({
-  "aria-label": ariaLabel,
+  'aria-label': ariaLabel,
   className,
   sticky = true,
   children,
   ...props
 }: MobileNavigationProps) {
-  const { appShell } = useUiMessages();
+  const { appShell } = useUiMessages()
   return (
     <nav
       data-slot="mobile-navigation"
       data-sticky={sticky || undefined}
       aria-label={ariaLabel ?? appShell.mainNavigation}
       className={cn(
-        "border-border/80 bg-background/95 text-foreground supports-backdrop-filter:bg-background/80 z-40 w-full border-t pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgb(0_0_0/0.08)] backdrop-blur-xl",
-        sticky && "sticky bottom-0",
+        'border-border/80 bg-background/95 text-foreground supports-backdrop-filter:bg-background/80 z-40 w-full border-t pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgb(0_0_0/0.08)] backdrop-blur-xl',
+        sticky && 'sticky bottom-0',
         className,
       )}
       {...props}
@@ -34,18 +34,18 @@ export function MobileNavigation({
         {children}
       </div>
     </nav>
-  );
+  )
 }
 
 const itemClassName =
-  "group relative flex min-w-0 flex-1 select-none flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-2 text-muted-foreground outline-none transition-[color,background-color,transform] duration-200 data-hovered:bg-muted/70 data-hovered:text-foreground data-pressed:scale-[0.98] data-focus-visible:ring-2 data-focus-visible:ring-ring/60 data-disabled:pointer-events-none data-disabled:opacity-45 data-[active=true]:text-primary";
+  'group relative flex min-w-0 flex-1 select-none flex-col items-center justify-center gap-0.5 rounded-xl px-1 py-2 text-muted-foreground outline-none transition-[color,background-color,transform] duration-200 data-hovered:bg-muted/70 data-hovered:text-foreground data-pressed:scale-[0.98] data-focus-visible:ring-2 data-focus-visible:ring-ring/60 data-disabled:pointer-events-none data-disabled:opacity-45 data-[active=true]:text-primary'
 
 type ItemContentProps = {
   /** Icon displayed above the item label. Decorative SVG icons are hidden automatically. */
-  icon: React.ReactNode;
+  icon: React.ReactNode
   /** Short visible label that also contributes to the item's accessible name. */
-  label: React.ReactNode;
-};
+  label: React.ReactNode
+}
 
 function MobileNavigationItemContent({ icon, label }: ItemContentProps) {
   return (
@@ -64,14 +64,14 @@ function MobileNavigationItemContent({ icon, label }: ItemContentProps) {
         {label}
       </span>
     </>
-  );
+  )
 }
 
-export type MobileNavigationItemProps = Omit<React.ComponentProps<typeof AriaLink>, "children"> &
+export type MobileNavigationItemProps = Omit<React.ComponentProps<typeof AriaLink>, 'children'> &
   ItemContentProps & {
     /** Marks this destination as the current page. */
-    active?: boolean;
-  };
+    active?: boolean
+  }
 
 /** An equally sized destination within a {@link MobileNavigation}. */
 export function MobileNavigationItem({
@@ -85,20 +85,20 @@ export function MobileNavigationItem({
     <AriaLink
       data-slot="mobile-navigation-item"
       data-active={active || undefined}
-      aria-current={active ? "page" : undefined}
+      aria-current={active ? 'page' : undefined}
       className={composeRenderProps(className, (value) => cn(itemClassName, value))}
       {...props}
     >
       <MobileNavigationItemContent icon={icon} label={label} />
     </AriaLink>
-  );
+  )
 }
 
 export type MobileNavigationButtonProps = Omit<
   React.ComponentProps<typeof AriaButton>,
-  "children"
+  'children'
 > &
-  ItemContentProps;
+  ItemContentProps
 
 /** Same look as {@link MobileNavigationItem} for actions that open UI, such as global search. */
 export function MobileNavigationButton({
@@ -115,5 +115,5 @@ export function MobileNavigationButton({
     >
       <MobileNavigationItemContent icon={icon} label={label} />
     </AriaButton>
-  );
+  )
 }

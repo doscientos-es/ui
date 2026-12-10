@@ -1,27 +1,27 @@
-import { Minus, Plus } from "lucide-react";
+import { Minus, Plus } from 'lucide-react'
 import {
   Button as AriaButton,
   Group as AriaGroup,
   Input as AriaInput,
   NumberField as AriaNumberField,
   type NumberFieldProps as AriaNumberFieldProps,
-} from "react-aria-components";
+} from 'react-aria-components'
 
-import { cn } from "../../lib/cn";
+import { cn } from '../../lib/cn'
 
-export type QuantityInputProps = Omit<AriaNumberFieldProps, "children" | "className"> & {
-  className?: string;
-  inputClassName?: string;
-  decrementAriaLabel?: string;
-  incrementAriaLabel?: string;
-};
+export type QuantityInputProps = Omit<AriaNumberFieldProps, 'children' | 'className'> & {
+  className?: string
+  inputClassName?: string
+  decrementAriaLabel?: string
+  incrementAriaLabel?: string
+}
 
 /** A compact quantity control with accessible stepper buttons and numeric keyboard support. */
 export function QuantityInput({
   className,
   inputClassName,
-  decrementAriaLabel = "Disminuir cantidad",
-  incrementAriaLabel = "Aumentar cantidad",
+  decrementAriaLabel = 'Disminuir cantidad',
+  incrementAriaLabel = 'Aumentar cantidad',
   minValue = 0,
   step = 1,
   ...props
@@ -33,7 +33,7 @@ export function QuantityInput({
       step={step}
       data-slot="quantity-input"
       className={cn(
-        "group/quantity-input inline-flex min-w-0 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        'group/quantity-input inline-flex min-w-0 data-disabled:cursor-not-allowed data-disabled:opacity-50',
         className,
       )}
     >
@@ -52,7 +52,7 @@ export function QuantityInput({
         <AriaInput
           data-slot="quantity-input-value"
           className={cn(
-            "w-14 min-w-0 bg-transparent px-1 text-center text-sm text-foreground tabular-nums outline-none",
+            'w-14 min-w-0 bg-transparent px-1 text-center text-sm text-foreground tabular-nums outline-none',
             inputClassName,
           )}
         />
@@ -66,5 +66,5 @@ export function QuantityInput({
         </AriaButton>
       </AriaGroup>
     </AriaNumberField>
-  );
+  )
 }

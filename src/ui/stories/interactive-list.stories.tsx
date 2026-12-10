@@ -1,19 +1,19 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
-import { useState } from "react";
-import { expect, userEvent, within } from "storybook/test";
+import type { Meta, StoryObj } from '@storybook/react-vite'
+import { useState } from 'react'
+import { expect, userEvent, within } from 'storybook/test'
 
-import { Button } from "../button/button";
-import { Card, CardContent } from "../card/card";
+import { Button } from '../button/button'
+import { Card, CardContent } from '../card/card'
 import {
   DataViewState,
   DataViewStateDescription,
   DataViewStateTitle,
-} from "../data-view-state/data-view-state";
-import { FormDialog } from "../form-dialog/form-dialog";
-import { FormRow } from "../form-row/form-row";
-import { Input } from "../input/input";
-import { PageHeader, PageStack } from "../page-header/page-header";
-import { SearchField } from "../search-field/search-field";
+} from '../data-view-state/data-view-state'
+import { FormDialog } from '../form-dialog/form-dialog'
+import { FormRow } from '../form-row/form-row'
+import { Input } from '../input/input'
+import { PageHeader, PageStack } from '../page-header/page-header'
+import { SearchField } from '../search-field/search-field'
 import {
   Table,
   TableBody,
@@ -22,30 +22,30 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "../table/table";
+} from '../table/table'
 
 const meta = {
-  title: "Application/Recipes/Interactive list",
-  tags: ["test:ui"],
+  title: 'Application/Recipes/Interactive list',
+  tags: ['test:ui'],
   parameters: {
     docs: {
       description: {
-        component: "Datos ficticios en memoria; la aplicación conecta su propia persistencia.",
+        component: 'Datos ficticios en memoria; la aplicación conecta su propia persistencia.',
       },
     },
   },
-} satisfies Meta;
+} satisfies Meta
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+export default meta
+type Story = StoryObj<typeof meta>
 
 function CustomerList() {
-  const [customers, setCustomers] = useState(["Ana García", "Bruno Pérez", "Celia Torres"]);
-  const [query, setQuery] = useState("");
-  const [open, setOpen] = useState(false);
+  const [customers, setCustomers] = useState(['Ana García', 'Bruno Pérez', 'Celia Torres'])
+  const [query, setQuery] = useState('')
+  const [open, setOpen] = useState(false)
   const visible = customers.filter((customer) =>
     customer.toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()),
-  );
+  )
 
   return (
     <PageStack>
@@ -94,12 +94,12 @@ function CustomerList() {
         title="Nuevo cliente"
         description="Añade un nombre al listado de ejemplo."
         onSubmit={(event) => {
-          const value = new FormData(event.currentTarget).get("name");
-          const name = typeof value === "string" ? value.trim() : "";
-          if (!name) return;
-          setCustomers((current) => [...current, name]);
-          setQuery("");
-          setOpen(false);
+          const value = new FormData(event.currentTarget).get('name')
+          const name = typeof value === 'string' ? value.trim() : ''
+          if (!name) return
+          setCustomers((current) => [...current, name])
+          setQuery('')
+          setOpen(false)
         }}
       >
         <FormRow label="Nombre" required description="Usa el nombre completo.">
@@ -107,21 +107,21 @@ function CustomerList() {
         </FormRow>
       </FormDialog>
     </PageStack>
-  );
+  )
 }
 
 export const Listado: Story = {
   render: () => <CustomerList />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement);
-    const search = canvas.getByRole("searchbox", { name: "Buscar clientes" });
-    await userEvent.type(search, "inexistente");
-    await expect(canvas.getByText("Sin resultados")).toBeVisible();
-    await userEvent.clear(search);
-    await userEvent.click(canvas.getByRole("button", { name: "Nuevo cliente" }));
-    const dialog = within(document.body).getByRole("dialog", { name: "Nuevo cliente" });
-    await userEvent.type(within(dialog).getByRole("textbox", { name: /Nombre/ }), "David Ruiz");
-    await userEvent.click(within(dialog).getByRole("button", { name: "Guardar" }));
-    await expect(canvas.getByText("David Ruiz")).toBeVisible();
+    const canvas = within(canvasElement)
+    const search = canvas.getByRole('searchbox', { name: 'Buscar clientes' })
+    await userEvent.type(search, 'inexistente')
+    await expect(canvas.getByText('Sin resultados')).toBeVisible()
+    await userEvent.clear(search)
+    await userEvent.click(canvas.getByRole('button', { name: 'Nuevo cliente' }))
+    const dialog = within(document.body).getByRole('dialog', { name: 'Nuevo cliente' })
+    await userEvent.type(within(dialog).getByRole('textbox', { name: /Nombre/ }), 'David Ruiz')
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Guardar' }))
+    await expect(canvas.getByText('David Ruiz')).toBeVisible()
   },
-};
+}

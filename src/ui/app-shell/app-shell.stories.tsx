@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import {
   AppShell,
@@ -6,15 +6,15 @@ import {
   AppShellMain,
   AppShellMobileHeader,
   AppShellSidebar,
-} from "./app-shell";
+} from './app-shell'
 
 const meta = {
-  title: "Application/AppShell",
+  title: 'Application/AppShell',
   component: AppShell,
-  parameters: { layout: "fullscreen" },
-} satisfies Meta<typeof AppShell>;
-export default meta;
-type Story = StoryObj<typeof meta>;
+  parameters: { layout: 'fullscreen' },
+} satisfies Meta<typeof AppShell>
+export default meta
+type Story = StoryObj<typeof meta>
 
 export const Default: Story = {
   render: () => (
@@ -56,4 +56,4 @@ export const Default: Story = {
       </AppShellMain>
     </AppShell>
   ),
-};
+}

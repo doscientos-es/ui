@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useMemo, useState, type ReactNode } from 'react'
 import {
   ComboBox as AriaComboBox,
   ComboBoxValue,
@@ -14,30 +14,30 @@ import {
   type Key,
   type ListBoxItemProps,
   type ListBoxProps,
-} from "react-aria-components";
+} from 'react-aria-components'
 
-import { cn } from "../../lib/cn";
-import { floatingSurfaceClassName } from "../../lib/floating-surface";
-import { rankSearchItems } from "../../lib/fuzzy-search";
-import { textControlClassName } from "../../lib/text-control";
-import { getTextMatchParts } from "../../lib/text-match";
-import type { ComboboxFilterMode } from "./combobox-filter-mode";
-import { useSelectedLabel } from "./use-selected-label";
+import { cn } from '../../lib/cn'
+import { floatingSurfaceClassName } from '../../lib/floating-surface'
+import { rankSearchItems } from '../../lib/fuzzy-search'
+import { textControlClassName } from '../../lib/text-control'
+import { getTextMatchParts } from '../../lib/text-match'
+import type { ComboboxFilterMode } from './combobox-filter-mode'
+import { useSelectedLabel } from './use-selected-label'
 
-export type { ComboboxFilterMode } from "./combobox-filter-mode";
+export type { ComboboxFilterMode } from './combobox-filter-mode'
 
-export const Combobox = AriaComboBox;
-export { ComboBoxValue as ComboboxValue };
-export type { ComboBoxProps };
+export const Combobox = AriaComboBox
+export { ComboBoxValue as ComboboxValue }
+export type { ComboBoxProps }
 
 export function ComboboxInput({ className, ...props }: InputProps) {
   return (
     <Input
       data-slot="combobox-input"
-      className={cn(textControlClassName, "h-9 px-2.5", className)}
+      className={cn(textControlClassName, 'h-9 px-2.5', className)}
       {...props}
     />
-  );
+  )
 }
 export function ComboboxContent({ className, ...props }: React.ComponentProps<typeof Popover>) {
   return (
@@ -46,13 +46,13 @@ export function ComboboxContent({ className, ...props }: React.ComponentProps<ty
       className={(state) =>
         cn(
           floatingSurfaceClassName,
-          "border-border bg-background text-foreground max-h-72 w-(--trigger-width) overflow-hidden rounded-xl border p-1.5",
-          typeof className === "function" ? className(state) : className,
+          'border-border bg-background text-foreground max-h-72 w-(--trigger-width) overflow-hidden rounded-xl border p-1.5',
+          typeof className === 'function' ? className(state) : className,
         )
       }
       {...props}
     />
-  );
+  )
 }
 export function ComboboxList<T extends object>({
   className,
@@ -64,14 +64,14 @@ export function ComboboxList<T extends object>({
       data-slot="combobox-list"
       className={(state) =>
         cn(
-          "max-h-64 overflow-y-auto",
-          typeof className === "function" ? className(state) : className,
+          'max-h-64 overflow-y-auto',
+          typeof className === 'function' ? className(state) : className,
         )
       }
       renderEmptyState={emptyState ? () => emptyState : undefined}
       {...props}
     />
-  );
+  )
 }
 export function ComboboxItem<T extends object>({
   className,
@@ -83,24 +83,24 @@ export function ComboboxItem<T extends object>({
       data-slot="combobox-item"
       className={(state) =>
         cn(
-          "data-focused:bg-muted data-focused:text-foreground data-hovered:bg-muted flex w-full cursor-default items-center justify-between rounded-md px-2 py-2 text-sm transition-colors outline-none data-disabled:pointer-events-none data-disabled:opacity-50",
-          typeof className === "function" ? className(state) : className,
+          'data-focused:bg-muted data-focused:text-foreground data-hovered:bg-muted flex w-full cursor-default items-center justify-between rounded-md px-2 py-2 text-sm transition-colors outline-none data-disabled:pointer-events-none data-disabled:opacity-50',
+          typeof className === 'function' ? className(state) : className,
         )
       }
       {...props}
     >
       {children}
     </ListBoxItem>
-  );
+  )
 }
 export function HighlightMatch({
   text,
   query,
   className,
 }: {
-  text: string;
-  query: string;
-  className?: string;
+  text: string
+  query: string
+  className?: string
 }) {
   return (
     <span className={className}>
@@ -117,44 +117,44 @@ export function HighlightMatch({
         ),
       )}
     </span>
-  );
+  )
 }
 
 export type AutocompleteComboboxProps<T extends object> = Omit<
   ComboBoxProps<T>,
-  | "children"
-  | "items"
-  | "inputValue"
-  | "onInputChange"
-  | "selectedKey"
-  | "defaultSelectedKey"
-  | "onSelectionChange"
-  | "value"
-  | "defaultValue"
-  | "onChange"
-  | "defaultFilter"
-  | "onKeyDown"
+  | 'children'
+  | 'items'
+  | 'inputValue'
+  | 'onInputChange'
+  | 'selectedKey'
+  | 'defaultSelectedKey'
+  | 'onSelectionChange'
+  | 'value'
+  | 'defaultValue'
+  | 'onChange'
+  | 'defaultFilter'
+  | 'onKeyDown'
 > & {
-  items: readonly T[];
-  getItemKey: (item: T) => Key;
-  getItemLabel: (item: T) => string;
-  renderItem?: (item: T, query: string) => ReactNode;
-  inputValue?: string;
-  onInputChange?: (value: string) => void;
-  value?: Key | null;
-  defaultValue?: Key | null;
-  onChange?: (value: Key | null, item?: T) => void;
-  label?: ReactNode;
-  description?: ReactNode;
-  errorMessage?: ReactNode;
-  emptyState?: ReactNode;
+  items: readonly T[]
+  getItemKey: (item: T) => Key
+  getItemLabel: (item: T) => string
+  renderItem?: (item: T, query: string) => ReactNode
+  inputValue?: string
+  onInputChange?: (value: string) => void
+  value?: Key | null
+  defaultValue?: Key | null
+  onChange?: (value: Key | null, item?: T) => void
+  label?: ReactNode
+  description?: ReactNode
+  errorMessage?: ReactNode
+  emptyState?: ReactNode
   /** Use external for results already filtered and ordered by the caller. Defaults to fuzzy. */
-  filterMode?: ComboboxFilterMode;
-  suggestion?: boolean;
-  placeholder?: string;
+  filterMode?: ComboboxFilterMode
+  suggestion?: boolean
+  placeholder?: string
   /** Keyboard handler for the underlying text input. */
-  onKeyDown?: InputProps["onKeyDown"];
-};
+  onKeyDown?: InputProps['onKeyDown']
+}
 
 /** A safe, keyboard-first autocomplete for users, contracts and other entities. */
 export function AutocompleteCombobox<T extends object>({
@@ -173,56 +173,56 @@ export function AutocompleteCombobox<T extends object>({
   emptyState = (
     <p className="text-muted-foreground px-3 py-7 text-center text-sm">No hay resultados.</p>
   ),
-  filterMode = "fuzzy",
+  filterMode = 'fuzzy',
   suggestion = true,
   placeholder,
   className,
   onKeyDown,
   ...props
 }: AutocompleteComboboxProps<T>) {
-  const [internalValue, setInternalValue] = useState<Key | null>(defaultValue ?? null);
+  const [internalValue, setInternalValue] = useState<Key | null>(defaultValue ?? null)
   const [internalInputValue, setInternalInputValue] = useState(() => {
-    const initialValue = value === undefined ? defaultValue : value;
-    const initialItem = items.find((item) => getItemKey(item) === initialValue);
-    return initialItem ? getItemLabel(initialItem) : "";
-  });
+    const initialValue = value === undefined ? defaultValue : value
+    const initialItem = items.find((item) => getItemKey(item) === initialValue)
+    return initialItem ? getItemLabel(initialItem) : ''
+  })
   const selectedItem =
-    value === undefined ? undefined : items.find((item) => getItemKey(item) === value);
-  const selectedLabel = selectedItem ? getItemLabel(selectedItem) : "";
-  const isInputControlled = controlledInputValue !== undefined;
+    value === undefined ? undefined : items.find((item) => getItemKey(item) === value)
+  const selectedLabel = selectedItem ? getItemLabel(selectedItem) : ''
+  const isInputControlled = controlledInputValue !== undefined
   const [previousSelection, setPreviousSelection] = useState({
     value,
     selectedLabel,
     isInputControlled,
-  });
+  })
   if (
     previousSelection.value !== value ||
     previousSelection.selectedLabel !== selectedLabel ||
     previousSelection.isInputControlled !== isInputControlled
   ) {
-    setPreviousSelection({ value, selectedLabel, isInputControlled });
+    setPreviousSelection({ value, selectedLabel, isInputControlled })
     if (
       value !== undefined &&
       !isInputControlled &&
-      (filterMode !== "external" || selectedItem || previousSelection.value !== value)
+      (filterMode !== 'external' || selectedItem || previousSelection.value !== value)
     )
-      setInternalInputValue(selectedLabel);
+      setInternalInputValue(selectedLabel)
   }
-  const inputValue = controlledInputValue ?? internalInputValue;
-  const currentKey = value === undefined ? internalValue : value;
-  const cachedSelectedLabel = useSelectedLabel(items, currentKey, getItemKey, getItemLabel);
+  const inputValue = controlledInputValue ?? internalInputValue
+  const currentKey = value === undefined ? internalValue : value
+  const cachedSelectedLabel = useSelectedLabel(items, currentKey, getItemKey, getItemLabel)
   const setInputValue = (value: string) => {
-    setInternalInputValue(value);
-    onInputChange?.(value);
-  };
-  const normalizedQuery = inputValue.trim().toLocaleLowerCase();
+    setInternalInputValue(value)
+    onInputChange?.(value)
+  }
+  const normalizedQuery = inputValue.trim().toLocaleLowerCase()
   const filteredItems = useMemo(
-    () => (filterMode === "external" ? items : rankSearchItems(items, inputValue, getItemLabel)),
+    () => (filterMode === 'external' ? items : rankSearchItems(items, inputValue, getItemLabel)),
     [filterMode, getItemLabel, items, inputValue],
-  );
+  )
   const suggestedItem = useMemo(
     () =>
-      filterMode === "external" || !suggestion || !normalizedQuery
+      filterMode === 'external' || !suggestion || !normalizedQuery
         ? undefined
         : items.find(
             (item) =>
@@ -230,63 +230,62 @@ export function AutocompleteCombobox<T extends object>({
               getItemLabel(item).length > inputValue.length,
           ),
     [filterMode, getItemLabel, inputValue.length, items, normalizedQuery, suggestion],
-  );
-  const suggestionLabel = suggestedItem ? getItemLabel(suggestedItem) : undefined;
+  )
+  const suggestionLabel = suggestedItem ? getItemLabel(suggestedItem) : undefined
   const selectItem = (key: Key | null, item?: T) => {
-    if (value === undefined) setInternalValue(key);
-    onChange?.(key, item);
-  };
+    if (value === undefined) setInternalValue(key)
+    onChange?.(key, item)
+  }
   const acceptSuggestion = () => {
-    if (!suggestedItem || !suggestionLabel) return false;
-    setInputValue(suggestionLabel);
-    selectItem(getItemKey(suggestedItem), suggestedItem);
-    return true;
-  };
-  const handleKeyDown = (event: Parameters<NonNullable<InputProps["onKeyDown"]>>[0]) => {
-    onKeyDown?.(event);
-    if (event.defaultPrevented) return;
-    if ((event.key === "Tab" || event.key === "Enter") && acceptSuggestion())
-      event.preventDefault();
-  };
+    if (!suggestedItem || !suggestionLabel) return false
+    setInputValue(suggestionLabel)
+    selectItem(getItemKey(suggestedItem), suggestedItem)
+    return true
+  }
+  const handleKeyDown = (event: Parameters<NonNullable<InputProps['onKeyDown']>>[0]) => {
+    onKeyDown?.(event)
+    if (event.defaultPrevented) return
+    if ((event.key === 'Tab' || event.key === 'Enter') && acceptSuggestion()) event.preventDefault()
+  }
   return (
     <AriaComboBox<T>
       {...props}
       className={(state) =>
         cn(
-          "group/combobox flex w-full flex-col gap-1.5",
-          typeof className === "function" ? className(state) : className,
+          'group/combobox flex w-full flex-col gap-1.5',
+          typeof className === 'function' ? className(state) : className,
         )
       }
       items={filteredItems}
-      allowsEmptyCollection={props.allowsEmptyCollection ?? filterMode === "external"}
+      allowsEmptyCollection={props.allowsEmptyCollection ?? filterMode === 'external'}
       selectedKey={value === undefined ? internalValue : value}
       inputValue={inputValue}
       onInputChange={setInputValue}
       onBlur={(event) => {
-        props.onBlur?.(event);
+        props.onBlur?.(event)
         if (
-          filterMode === "external" &&
-          inputValue === "" &&
+          filterMode === 'external' &&
+          inputValue === '' &&
           currentKey !== null &&
           !items.some((item) => getItemKey(item) === currentKey)
         )
-          selectItem(null);
+          selectItem(null)
       }}
       onSelectionChange={(key) => {
         if (
-          filterMode === "external" &&
+          filterMode === 'external' &&
           key === null &&
           currentKey !== null &&
-          inputValue !== "" &&
+          inputValue !== '' &&
           !items.some((item) => getItemKey(item) === currentKey)
         ) {
           if (cachedSelectedLabel !== undefined && cachedSelectedLabel !== inputValue)
-            setInputValue(cachedSelectedLabel);
-          return;
+            setInputValue(cachedSelectedLabel)
+          return
         }
-        const item = filteredItems.find((candidate) => getItemKey(candidate) === key);
-        if (item) setInputValue(getItemLabel(item));
-        selectItem(key, item);
+        const item = filteredItems.find((candidate) => getItemKey(candidate) === key)
+        if (item) setInputValue(getItemLabel(item))
+        selectItem(key, item)
       }}
     >
       {label && <Label className="text-foreground text-sm font-medium">{label}</Label>}
@@ -301,8 +300,8 @@ export function AutocompleteCombobox<T extends object>({
           </span>
         )}
         <ComboboxInput
-          aria-label={label ? undefined : props["aria-label"]}
-          aria-autocomplete={suggestionLabel ? "both" : "list"}
+          aria-label={label ? undefined : props['aria-label']}
+          aria-autocomplete={suggestionLabel ? 'both' : 'list'}
           placeholder={placeholder}
           onKeyDown={handleKeyDown}
           className="relative z-10 bg-transparent"
@@ -328,5 +327,5 @@ export function AutocompleteCombobox<T extends object>({
         </ComboboxList>
       </ComboboxContent>
     </AriaComboBox>
-  );
+  )
 }

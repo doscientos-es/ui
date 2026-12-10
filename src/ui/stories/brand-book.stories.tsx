@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from '@storybook/react-vite'
 import {
   CalendarDays,
   Check,
@@ -11,8 +11,8 @@ import {
   Settings,
   Users,
   X,
-} from "lucide-react";
-import type * as React from "react";
+} from 'lucide-react'
+import type * as React from 'react'
 
 import {
   Alert,
@@ -41,22 +41,22 @@ import {
   Eyebrow,
   MetricCard,
   cn,
-} from "../../index";
+} from '../../index'
 
 const meta = {
-  title: "Introducción/Brand Book",
-  parameters: { layout: "fullscreen", chromatic: { disableSnapshot: true } },
-} satisfies Meta;
+  title: 'Introducción/Brand Book',
+  parameters: { layout: 'fullscreen', chromatic: { disableSnapshot: true } },
+} satisfies Meta
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+export default meta
+type Story = StoryObj<typeof meta>
 
 function BookPage({ children }: { children: React.ReactNode }) {
   return (
     <main className="bg-background text-foreground min-h-screen px-6 py-10 sm:px-12 sm:py-14">
       <div className="mx-auto max-w-4xl space-y-16">{children}</div>
     </main>
-  );
+  )
 }
 
 function BookSection({
@@ -65,10 +65,10 @@ function BookSection({
   description,
   children,
 }: {
-  index: string;
-  title: string;
-  description: string;
-  children: React.ReactNode;
+  index: string
+  title: string
+  description: string
+  children: React.ReactNode
 }) {
   return (
     <section className="space-y-6">
@@ -81,7 +81,7 @@ function BookSection({
       </div>
       {children}
     </section>
-  );
+  )
 }
 
 function TokenRow({
@@ -90,21 +90,21 @@ function TokenRow({
   note,
   swatch,
 }: {
-  token: string;
-  value: string;
-  note: string;
-  swatch: string;
+  token: string
+  value: string
+  note: string
+  swatch: string
 }) {
   return (
     <div className="border-border/60 flex items-center gap-4 border-b py-3 last:border-0">
-      <span className={cn("size-9 shrink-0 rounded-lg border border-black/5", swatch)} />
+      <span className={cn('size-9 shrink-0 rounded-lg border border-black/5', swatch)} />
       <div className="min-w-0 flex-1">
         <p className="font-mono text-[0.8125rem] font-medium">{token}</p>
         <p className="text-muted-foreground text-xs">{note}</p>
       </div>
       <code className="text-muted-foreground shrink-0 text-xs">{value}</code>
     </div>
-  );
+  )
 }
 
 export const Portada: Story = {
@@ -132,10 +132,10 @@ export const Portada: Story = {
 
       <footer className="border-border bg-border grid grid-cols-2 gap-px border-t sm:grid-cols-4">
         {[
-          ["Foundation", "React Aria Components"],
-          ["Estilos", "Tailwind CSS v4 + tokens CSS"],
-          ["Temas", "Claro y oscuro"],
-          ["Idioma", "Español por defecto"],
+          ['Foundation', 'React Aria Components'],
+          ['Estilos', 'Tailwind CSS v4 + tokens CSS'],
+          ['Temas', 'Claro y oscuro'],
+          ['Idioma', 'Español por defecto'],
         ].map(([label, value]) => (
           <div key={label} className="bg-background px-6 py-5 sm:px-8">
             <p className="text-muted-foreground text-[0.6875rem] font-semibold tracking-[0.16em] uppercase">
@@ -147,7 +147,7 @@ export const Portada: Story = {
       </footer>
     </main>
   ),
-};
+}
 
 export const Marca: Story = {
   render: () => (
@@ -212,9 +212,9 @@ export const Marca: Story = {
       <BookSection index="04" title="Lo que no" description="Tres reglas que no se negocian.">
         <ul className="border-border/60 divide-border/60 divide-y border-y">
           {[
-            "No rotar, estirar ni contornear el símbolo.",
-            "No cambiar el fondo del símbolo: siempre el token primary.",
-            "No añadir sombras, brillos ni gradientes al logotipo.",
+            'No rotar, estirar ni contornear el símbolo.',
+            'No cambiar el fondo del símbolo: siempre el token primary.',
+            'No añadir sombras, brillos ni gradientes al logotipo.',
           ].map((rule) => (
             <li key={rule} className="flex items-center gap-3 py-3 text-sm">
               <X className="text-destructive size-4 shrink-0" aria-hidden="true" />
@@ -225,7 +225,7 @@ export const Marca: Story = {
       </BookSection>
     </BookPage>
   ),
-};
+}
 
 export const Color: Story = {
   render: () => (
@@ -305,32 +305,32 @@ export const Color: Story = {
           {(
             [
               {
-                variant: "success",
-                label: "Confirmada",
-                token: "--ui-success",
-                value: "#166534",
-                note: "Estados finales y buenas noticias",
+                variant: 'success',
+                label: 'Confirmada',
+                token: '--ui-success',
+                value: '#166534',
+                note: 'Estados finales y buenas noticias',
               },
               {
-                variant: "warning",
-                label: "Sin asignar",
-                token: "--ui-warning",
-                value: "#854d0e",
-                note: "Pide atención sin bloquear",
+                variant: 'warning',
+                label: 'Sin asignar',
+                token: '--ui-warning',
+                value: '#854d0e',
+                note: 'Pide atención sin bloquear',
               },
               {
-                variant: "info",
-                label: "Sincronizando",
-                token: "--ui-info",
-                value: "#0369a1",
-                note: "Contexto del sistema, neutral",
+                variant: 'info',
+                label: 'Sincronizando',
+                token: '--ui-info',
+                value: '#0369a1',
+                note: 'Contexto del sistema, neutral',
               },
               {
-                variant: "danger",
-                label: "Cancelada",
-                token: "--ui-destructive",
-                value: "#b91c1c",
-                note: "Errores y acciones irreversibles",
+                variant: 'danger',
+                label: 'Cancelada',
+                token: '--ui-destructive',
+                value: '#b91c1c',
+                note: 'Errores y acciones irreversibles',
               },
             ] as const
           ).map((item) => (
@@ -379,7 +379,7 @@ export const Color: Story = {
       </BookSection>
     </BookPage>
   ),
-};
+}
 
 export const Tipografia: Story = {
   render: () => (
@@ -392,34 +392,34 @@ export const Tipografia: Story = {
         <div>
           {[
             {
-              name: "Display",
-              spec: "30–36px · semibold · −0,04em",
-              sample: "Reservas de hoy",
-              className: "text-3xl font-semibold tracking-[-0.04em]",
+              name: 'Display',
+              spec: '30–36px · semibold · −0,04em',
+              sample: 'Reservas de hoy',
+              className: 'text-3xl font-semibold tracking-[-0.04em]',
             },
             {
-              name: "Título",
-              spec: "20px · semibold",
-              sample: "Detalle de reserva",
-              className: "text-xl font-semibold",
+              name: 'Título',
+              spec: '20px · semibold',
+              sample: 'Detalle de reserva',
+              className: 'text-xl font-semibold',
             },
             {
-              name: "Cuerpo",
-              spec: "14px · regular · interlineado 1.6",
-              sample: "La mesa 14 queda libre a las 22:00.",
-              className: "text-sm leading-6",
+              name: 'Cuerpo',
+              spec: '14px · regular · interlineado 1.6',
+              sample: 'La mesa 14 queda libre a las 22:00.',
+              className: 'text-sm leading-6',
             },
             {
-              name: "Metadata",
-              spec: "12px · regular · muted-foreground",
-              sample: "Actualizado hace 4 minutos",
-              className: "text-muted-foreground text-xs",
+              name: 'Metadata',
+              spec: '12px · regular · muted-foreground',
+              sample: 'Actualizado hace 4 minutos',
+              className: 'text-muted-foreground text-xs',
             },
             {
-              name: "Métrica",
-              spec: "28–36px · semibold · cifras tabulares",
-              sample: "28.640 €",
-              className: "text-3xl font-semibold tracking-[-0.03em] tabular-nums",
+              name: 'Métrica',
+              spec: '28–36px · semibold · cifras tabulares',
+              sample: '28.640 €',
+              className: 'text-3xl font-semibold tracking-[-0.03em] tabular-nums',
             },
           ].map((row) => (
             <div
@@ -445,10 +445,10 @@ export const Tipografia: Story = {
       <BookSection index="02" title="Reglas" description="Lo que mantiene la tipografía tranquila.">
         <ul className="border-border/60 divide-border/60 divide-y border-y">
           {[
-            "Titulares en oración, nunca En Title Case.",
-            "La negrita (700) no existe: el peso máximo es semibold (600).",
-            "El dinero y las métricas usan tabular-nums para que las columnas no bailen.",
-            "Lo secundario va en muted-foreground, no en un gris inventado.",
+            'Titulares en oración, nunca En Title Case.',
+            'La negrita (700) no existe: el peso máximo es semibold (600).',
+            'El dinero y las métricas usan tabular-nums para que las columnas no bailen.',
+            'Lo secundario va en muted-foreground, no en un gris inventado.',
           ].map((rule) => (
             <li key={rule} className="flex items-center gap-3 py-3 text-sm">
               <Check className="text-success size-4 shrink-0" aria-hidden="true" />
@@ -481,7 +481,7 @@ export const Tipografia: Story = {
       </BookSection>
     </BookPage>
   ),
-};
+}
 
 export const Aplicacion: Story = {
   render: () => (
@@ -493,15 +493,15 @@ export const Aplicacion: Story = {
           </AppShellSidebarHeader>
           <AppShellSidebarContent className="space-y-1">
             {[
-              { icon: LayoutDashboard, label: "Resumen", active: true },
-              { icon: CalendarDays, label: "Reservas", active: false },
-              { icon: Users, label: "Clientes", active: false },
-              { icon: Settings, label: "Configuración", active: false },
+              { icon: LayoutDashboard, label: 'Resumen', active: true },
+              { icon: CalendarDays, label: 'Reservas', active: false },
+              { icon: Users, label: 'Clientes', active: false },
+              { icon: Settings, label: 'Configuración', active: false },
             ].map((item) => (
               <a
                 key={item.label}
                 href={`#${item.label.toLowerCase()}`}
-                aria-current={item.active ? "page" : undefined}
+                aria-current={item.active ? 'page' : undefined}
                 className="text-muted-foreground flex items-center gap-3 rounded-lg px-3 py-2 text-sm"
               >
                 <item.icon className="size-4" aria-hidden="true" />
@@ -588,32 +588,32 @@ export const Aplicacion: Story = {
                   {(
                     [
                       {
-                        time: "13:30",
-                        name: "Marta Gil",
-                        note: "2 pax · terraza",
-                        variant: "success",
-                        status: "Confirmada",
+                        time: '13:30',
+                        name: 'Marta Gil',
+                        note: '2 pax · terraza',
+                        variant: 'success',
+                        status: 'Confirmada',
                       },
                       {
-                        time: "14:00",
-                        name: "Comida equipo Norte",
-                        note: "8 pax · sin mesa",
-                        variant: "warning",
-                        status: "Sin asignar",
+                        time: '14:00',
+                        name: 'Comida equipo Norte',
+                        note: '8 pax · sin mesa',
+                        variant: 'warning',
+                        status: 'Sin asignar',
                       },
                       {
-                        time: "20:30",
-                        name: "Aniversario Rovira",
-                        note: "2 pax · junto a la ventana",
-                        variant: "success",
-                        status: "Confirmada",
+                        time: '20:30',
+                        name: 'Aniversario Rovira',
+                        note: '2 pax · junto a la ventana',
+                        variant: 'success',
+                        status: 'Confirmada',
                       },
                       {
-                        time: "21:00",
-                        name: "Grupo Andanza",
-                        note: "12 pax · menú cerrado",
-                        variant: "neutral",
-                        status: "Pendiente",
+                        time: '21:00',
+                        name: 'Grupo Andanza',
+                        note: '12 pax · menú cerrado',
+                        variant: 'neutral',
+                        status: 'Pendiente',
                       },
                     ] as const
                   ).map((row) => (
@@ -639,7 +639,7 @@ export const Aplicacion: Story = {
       </AppShell>
     </div>
   ),
-};
+}
 
 export const Feedback: Story = {
   render: () => (
@@ -711,4 +711,4 @@ export const Feedback: Story = {
       </BookSection>
     </BookPage>
   ),
-};
+}

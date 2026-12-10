@@ -1,5 +1,5 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { render, screen } from '@testing-library/react'
+import { describe, expect, it } from 'vitest'
 
 import {
   Card,
@@ -10,10 +10,10 @@ import {
   CardHeader,
   CardTitle,
   CardToolbar,
-} from "./card";
+} from './card'
 
-describe("Card", () => {
-  it("composes its regions and size", () => {
+describe('Card', () => {
+  it('composes its regions and size', () => {
     render(
       <Card size="sm" variant="flat">
         <CardHeader>
@@ -25,13 +25,13 @@ describe("Card", () => {
         <CardToolbar>Filtros</CardToolbar>
         <CardFooter>Total</CardFooter>
       </Card>,
-    );
-    const card = screen.getByText("Factura").closest('[data-slot="card"]');
-    expect(card?.getAttribute("data-size")).toBe("sm");
-    expect(card?.getAttribute("data-variant")).toBe("flat");
-    expect(card?.className).toContain("border-border");
-    expect(screen.getByText("Acción").getAttribute("data-slot")).toBe("card-action");
-    expect(screen.getByText("Total").getAttribute("data-slot")).toBe("card-footer");
-    expect(screen.getByRole("toolbar").getAttribute("data-slot")).toBe("card-toolbar");
-  });
-});
+    )
+    const card = screen.getByText('Factura').closest('[data-slot="card"]')
+    expect(card?.getAttribute('data-size')).toBe('sm')
+    expect(card?.getAttribute('data-variant')).toBe('flat')
+    expect(card?.className).toContain('border-border')
+    expect(screen.getByText('Acción').getAttribute('data-slot')).toBe('card-action')
+    expect(screen.getByText('Total').getAttribute('data-slot')).toBe('card-footer')
+    expect(screen.getByRole('toolbar').getAttribute('data-slot')).toBe('card-toolbar')
+  })
+})

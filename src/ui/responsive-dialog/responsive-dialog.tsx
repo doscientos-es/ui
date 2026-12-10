@@ -1,9 +1,9 @@
-"use client";
+'use client'
 
-import { type ReactElement, useState } from "react";
+import { type ReactElement, useState } from 'react'
 
-import { useMobileViewport } from "../../hooks/use-mobile-viewport";
-import { BottomSheet, type BottomSheetProps } from "../bottom-sheet/bottom-sheet";
+import { useMobileViewport } from '../../hooks/use-mobile-viewport'
+import { BottomSheet, type BottomSheetProps } from '../bottom-sheet/bottom-sheet'
 import {
   DialogContent,
   type DialogContentProps,
@@ -11,30 +11,30 @@ import {
   type DialogRootProps,
   DialogTrigger,
   type DialogTriggerProps,
-} from "../dialog/dialog";
-import { useDialogContext } from "../dialog/dialog-context";
+} from '../dialog/dialog'
+import { useDialogContext } from '../dialog/dialog-context'
 
 type ResponsiveDialogSurfaceProps = Pick<
   BottomSheetProps,
-  | "title"
-  | "description"
-  | "headerClassName"
-  | "children"
-  | "className"
-  | "closeLabel"
-  | "expandLabel"
-  | "peekHeight"
-  | "preventDismissal"
-  | "showCloseButton"
+  | 'title'
+  | 'description'
+  | 'headerClassName'
+  | 'children'
+  | 'className'
+  | 'closeLabel'
+  | 'expandLabel'
+  | 'peekHeight'
+  | 'preventDismissal'
+  | 'showCloseButton'
 > &
-  Pick<DialogContentProps, "size">;
+  Pick<DialogContentProps, 'size'>
 
 export type ResponsiveDialogProps = ResponsiveDialogSurfaceProps &
-  Omit<DialogRootProps, "children"> & {
+  Omit<DialogRootProps, 'children'> & {
     /** Text for the default button, or an interactive element. Omit for programmatic opening. */
-    trigger?: string | ReactElement;
-    triggerProps?: Omit<DialogTriggerProps, "asChild" | "children">;
-  };
+    trigger?: string | ReactElement
+    triggerProps?: Omit<DialogTriggerProps, 'asChild' | 'children'>
+  }
 
 /** Centered dialog on desktop, draggable bottom sheet below `md`. Chosen on each opening. */
 export function ResponsiveDialog({
@@ -48,13 +48,13 @@ export function ResponsiveDialog({
   return (
     <DialogRoot open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {trigger !== undefined && (
-        <DialogTrigger {...triggerProps} asChild={typeof trigger !== "string"}>
+        <DialogTrigger {...triggerProps} asChild={typeof trigger !== 'string'}>
           {trigger}
         </DialogTrigger>
       )}
       <ResponsiveDialogSurface {...surfaceProps} />
     </DialogRoot>
-  );
+  )
 }
 
 function ResponsiveDialogSurface({
@@ -70,18 +70,18 @@ function ResponsiveDialogSurface({
   showCloseButton,
   size,
 }: ResponsiveDialogSurfaceProps) {
-  const { open, setOpen } = useDialogContext();
-  const viewport = useMobileViewport();
-  const [presentation, setPresentation] = useState<{ mobile: boolean; open: boolean } | null>(null);
+  const { open, setOpen } = useDialogContext()
+  const viewport = useMobileViewport()
+  const [presentation, setPresentation] = useState<{ mobile: boolean; open: boolean } | null>(null)
 
   // Keep the last surface on close so resizing cannot interrupt the sheet's exit animation.
   if (open && !presentation?.open && viewport !== null) {
-    setPresentation({ mobile: viewport, open: true });
+    setPresentation({ mobile: viewport, open: true })
   } else if (!open && presentation?.open) {
-    setPresentation({ ...presentation, open: false });
+    setPresentation({ ...presentation, open: false })
   }
 
-  if (presentation === null) return null;
+  if (presentation === null) return null
 
   if (presentation.mobile) {
     return (
@@ -100,7 +100,7 @@ function ResponsiveDialogSurface({
       >
         {children}
       </BottomSheet>
-    );
+    )
   }
 
   return (
@@ -117,5 +117,5 @@ function ResponsiveDialogSurface({
     >
       {children}
     </DialogContent>
-  );
+  )
 }

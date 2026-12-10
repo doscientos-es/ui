@@ -1,8 +1,8 @@
-import { Search } from "lucide-react";
-import type * as React from "react";
-import { Link as AriaLink, composeRenderProps } from "react-aria-components";
+import { Search } from 'lucide-react'
+import type * as React from 'react'
+import { Link as AriaLink, composeRenderProps } from 'react-aria-components'
 
-import { cn } from "../../lib/cn";
+import { cn } from '../../lib/cn'
 import {
   AppShell,
   AppShellContent,
@@ -12,67 +12,67 @@ import {
   AppShellSidebarContent,
   AppShellSidebarFooter,
   AppShellSidebarHeader,
-} from "../app-shell/app-shell";
-import { Button } from "../button/button";
-import { Kbd } from "../kbd/kbd";
+} from '../app-shell/app-shell'
+import { Button } from '../button/button'
+import { Kbd } from '../kbd/kbd'
 import {
   MobileNavigation,
   MobileNavigationButton,
   MobileNavigationItem,
-} from "../mobile-navigation/mobile-navigation";
-import { useUiMessages } from "../ui-messages/ui-messages";
+} from '../mobile-navigation/mobile-navigation'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type WorkspaceNavItem = {
   /** Stable key. */
-  id: string;
-  label: string;
+  id: string
+  label: string
   /** Short label for the phone tab bar. */
-  mobileLabel?: string;
-  href: string;
-  icon: React.ReactNode;
+  mobileLabel?: string
+  href: string
+  icon: React.ReactNode
   /** The app decides what is current; the shell never reads the router. */
-  active?: boolean;
-};
+  active?: boolean
+}
 
 export type WorkspaceNavGroup = {
-  id: string;
+  id: string
   /** Optional heading. Omit for a single ungrouped list. */
-  label?: string;
-  items: readonly WorkspaceNavItem[];
-};
+  label?: string
+  items: readonly WorkspaceNavItem[]
+}
 
 export type WorkspaceShellProps = {
-  groups: readonly WorkspaceNavGroup[];
+  groups: readonly WorkspaceNavGroup[]
   /** Brand block at the top of the sidebar and in the phone header. */
-  brand: React.ReactNode;
+  brand: React.ReactNode
   /** Account menu, settings, save status... pinned at the bottom of the sidebar. */
-  sidebarFooter?: React.ReactNode;
+  sidebarFooter?: React.ReactNode
   /** Right side of the phone header, e.g. the account avatar. */
-  mobileHeaderActions?: React.ReactNode;
+  mobileHeaderActions?: React.ReactNode
   /** Opens the app's global search. Enables the desktop field and the phone search tab. */
-  onSearch?: () => void;
-  searchLabel?: string;
+  onSearch?: () => void
+  searchLabel?: string
   /** Keyboard hint shown in the desktop search field. */
-  searchShortcut?: string;
+  searchShortcut?: string
   /** Destinations in the phone tab bar before the search tab. Defaults to the first four. */
-  mobileItemIds?: readonly string[];
+  mobileItemIds?: readonly string[]
   /** Maximum phone tabs when `mobileItemIds` is not given. */
-  mobileLimit?: number;
-  className?: string;
-  children: React.ReactNode;
-};
+  mobileLimit?: number
+  className?: string
+  children: React.ReactNode
+}
 
 function SidebarLink({ item }: { item: WorkspaceNavItem }) {
   return (
     <AriaLink
       href={item.href}
       data-active={item.active || undefined}
-      aria-current={item.active ? "page" : undefined}
-      className={composeRenderProps("", (value) =>
+      aria-current={item.active ? 'page' : undefined}
+      className={composeRenderProps('', (value) =>
         cn(
-          "text-muted-foreground flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors outline-none [&_svg]:size-[18px] [&_svg]:shrink-0",
-          "data-hovered:bg-muted data-hovered:text-foreground data-focus-visible:ring-ring/60 data-focus-visible:ring-2",
-          "data-[active=true]:bg-primary/10 data-[active=true]:text-primary",
+          'text-muted-foreground flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors outline-none [&_svg]:size-[18px] [&_svg]:shrink-0',
+          'data-hovered:bg-muted data-hovered:text-foreground data-focus-visible:ring-ring/60 data-focus-visible:ring-2',
+          'data-[active=true]:bg-primary/10 data-[active=true]:text-primary',
           value,
         ),
       )}
@@ -80,7 +80,7 @@ function SidebarLink({ item }: { item: WorkspaceNavItem }) {
       {item.icon}
       <span className="truncate">{item.label}</span>
     </AriaLink>
-  );
+  )
 }
 
 /**
@@ -95,21 +95,21 @@ export function WorkspaceShell({
   mobileHeaderActions,
   onSearch,
   searchLabel: searchLabelProp,
-  searchShortcut = "Ctrl K",
+  searchShortcut = 'Ctrl K',
   mobileItemIds,
   mobileLimit = 4,
   className,
   children,
 }: WorkspaceShellProps) {
-  const { common, workspaceShell } = useUiMessages();
-  const searchLabel = searchLabelProp ?? common.search;
-  const all = groups.flatMap((group) => group.items);
+  const { common, workspaceShell } = useUiMessages()
+  const searchLabel = searchLabelProp ?? common.search
+  const all = groups.flatMap((group) => group.items)
   const mobileItems = mobileItemIds
     ? mobileItemIds.flatMap((id) => all.find((item) => item.id === id) ?? [])
-    : all.slice(0, mobileLimit);
+    : all.slice(0, mobileLimit)
 
   return (
-    <AppShell className={cn("flex h-svh flex-col overflow-hidden md:flex-row", className)}>
+    <AppShell className={cn('flex h-svh flex-col overflow-hidden md:flex-row', className)}>
       <AppShellSidebar className="bg-sidebar hidden h-full w-64 flex-col md:flex">
         <AppShellSidebarHeader className="px-4 pt-5 pb-3">{brand}</AppShellSidebarHeader>
         {onSearch ? (
@@ -176,5 +176,5 @@ export function WorkspaceShell({
         ) : null}
       </MobileNavigation>
     </AppShell>
-  );
+  )
 }
