@@ -15,6 +15,7 @@ import { type OpenStateProps, resolveOpen } from '../../lib/open-state'
 import { Button } from '../button/button'
 import { OverlayHeader, type OverlayHeaderProps } from '../overlay-header'
 import { OverlayDescriptionContext } from '../overlay-header-shared'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type BottomSheetTriggerProps = Pick<ComponentProps<typeof SheetTrigger>, 'children'> &
   OpenStateProps
@@ -64,13 +65,16 @@ export function BottomSheet({
   className,
   peekHeight,
   preventDismissal,
-  closeLabel = 'Cerrar',
+  closeLabel: closeLabelProp,
   showCloseButton = true,
-  expandLabel = 'Expandir panel',
+  expandLabel: expandLabelProp,
   open,
   isOpen,
   ...openProps
 }: BottomSheetProps) {
+  const messages = useUiMessages()
+  const closeLabel = closeLabelProp ?? messages.common.close
+  const expandLabel = expandLabelProp ?? messages.bottomSheet.expand
   const snapPoints = peekHeight === undefined ? undefined : [peekHeight]
   const [descriptionId, setDescriptionId] = useState<string>()
 

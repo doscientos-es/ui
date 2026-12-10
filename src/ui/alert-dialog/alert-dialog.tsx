@@ -16,6 +16,7 @@ import {
   DialogTrigger,
 } from '../dialog/dialog'
 import { OverlayHeader, type OverlayHeaderProps } from '../overlay-header'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 /* oxlint-disable jsx-a11y/no-autofocus -- Focus the safe action inside a focus-managed confirmation modal, not on page load. */
 
@@ -134,10 +135,11 @@ export function AlertDialogAction({ className, ...props }: React.ComponentProps<
 }
 
 export function AlertDialogCancel({
-  children = 'Cancelar',
+  children,
   onClick,
   ...props
 }: Omit<React.ComponentProps<typeof Button>, 'onPress'>) {
+  const { common } = useUiMessages()
   return (
     <DialogClose asChild>
       <Button
@@ -147,7 +149,7 @@ export function AlertDialogCancel({
         onClick={onClick}
         {...props}
       >
-        {children}
+        {children ?? common.cancel}
       </Button>
     </DialogClose>
   )

@@ -24,6 +24,7 @@ import {
   OverlayTitle,
 } from '../overlay-header'
 import { OverlayDescriptionContext, overlayHeaderClassName } from '../overlay-header-shared'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 /** Props for {@link DrawerTrigger}. */
 export type DrawerTriggerProps = Omit<
@@ -108,6 +109,7 @@ function DrawerContent({
   isOpen,
   ...props
 }: DrawerContentProps) {
+  const { common } = useUiMessages()
   const [descriptionId, setDescriptionId] = useState<string>()
 
   return (
@@ -139,7 +141,7 @@ function DrawerContent({
           {showCloseButton && (
             <DrawerClose variant="ghost" className="absolute top-3 right-3" size="icon">
               <XIcon aria-hidden="true" />
-              <span className="sr-only">Cerrar</span>
+              <span className="sr-only">{common.close}</span>
             </DrawerClose>
           )}
         </DrawerPrimitive>

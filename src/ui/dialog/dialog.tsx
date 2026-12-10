@@ -18,6 +18,7 @@ import {
   OverlayTitle,
 } from '../overlay-header'
 import { OverlayDescriptionContext, overlayHeaderClassName } from '../overlay-header-shared'
+import { useUiMessages } from '../ui-messages/ui-messages'
 import { DialogContext, useDialogContext } from './dialog-context'
 
 type SlottableProps = React.HTMLAttributes<HTMLElement> & { 'data-slot'?: string }
@@ -210,7 +211,7 @@ export function Dialog(props: DialogProps) {
 export function DialogContent({
   children,
   className,
-  closeLabel = 'Cerrar diálogo',
+  closeLabel: closeLabelProp,
   contentSlot = 'dialog-content',
   description,
   headerClassName,
@@ -223,6 +224,8 @@ export function DialogContent({
   title,
   ...props
 }: DialogContentProps) {
+  const messages = useUiMessages()
+  const closeLabel = closeLabelProp ?? messages.dialog.close
   const { setOpen } = useDialogContext()
   const [descriptionId, setDescriptionId] = React.useState<string>()
 
@@ -330,6 +333,7 @@ export function DialogFooter({
   children,
   ...props
 }: React.ComponentProps<'div'> & { showCloseButton?: boolean }) {
+  const { common } = useUiMessages()
   return (
     <div
       data-slot="dialog-footer"
@@ -339,7 +343,7 @@ export function DialogFooter({
       )}
       {...props}
     >
-      {showCloseButton ? <DialogClose variant="outline">Cerrar</DialogClose> : null}
+      {showCloseButton ? <DialogClose variant="outline">{common.close}</DialogClose> : null}
       {children}
     </div>
   )
