@@ -1,43 +1,43 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { FileCheck, ShieldCheck } from 'lucide-react'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { FileCheck, ShieldCheck } from "lucide-react";
 
-import { Badge, BadgeLink } from './badge'
+import { Badge, BadgeLink } from "./badge";
 
 const meta = {
-  title: 'Components/Data Display/Badge',
+  title: "Components/Data Display/Badge",
   component: Badge,
-  tags: ['test:ui'],
-  args: { children: 'Badge' },
+  tags: ["test:ui"],
+  args: { children: "Badge" },
   argTypes: {
     icon: {
-      control: 'select',
-      options: ['auto', 'hidden', 'custom'],
+      control: "select",
+      options: ["auto", "hidden", "custom"],
       mapping: { auto: undefined, hidden: false, custom: <ShieldCheck /> },
-      description: 'Automático según variant; false/null lo oculta y un elemento lo sustituye.',
+      description: "Automático según variant; false/null lo oculta y un elemento lo sustituye.",
     },
     variant: {
-      control: 'select',
+      control: "select",
       options: [
-        'default',
-        'secondary',
-        'neutral',
-        'success',
-        'warning',
-        'info',
-        'danger',
-        'destructive',
-        'outline',
-        'ghost',
-        'link',
+        "default",
+        "secondary",
+        "neutral",
+        "success",
+        "warning",
+        "info",
+        "danger",
+        "destructive",
+        "outline",
+        "ghost",
+        "link",
       ],
     },
   },
-} satisfies Meta<typeof Badge>
+} satisfies Meta<typeof Badge>;
 
-export default meta
-type Story = StoryObj<typeof meta>
+export default meta;
+type Story = StoryObj<typeof meta>;
 
-export const Default: Story = {}
+export const Default: Story = {};
 export const Statuses: Story = {
   render: () => (
     <div className="flex flex-wrap gap-2">
@@ -48,27 +48,27 @@ export const Statuses: Story = {
       <Badge variant="neutral">Archivada</Badge>
     </div>
   ),
-}
+};
 export const TableStatuses: Story = {
   render: () => (
     <div className="divide-border border-border flex max-w-md flex-col divide-y rounded-lg border">
       {[
-        { label: 'GMT+3', status: 'Verificado', variant: 'success' },
-        { label: 'GMT+5', status: 'Revisión', variant: 'warning' },
-        { label: 'GMT+2', status: 'Pendiente', variant: 'info' },
-        { label: 'GMT+1', status: 'Riesgo alto', variant: 'danger' },
-        { label: 'GMT+0', status: 'Verificado', variant: 'success' },
+        { label: "GMT+3", status: "Verificado", variant: "success" },
+        { label: "GMT+5", status: "Revisión", variant: "warning" },
+        { label: "GMT+2", status: "Pendiente", variant: "info" },
+        { label: "GMT+1", status: "Riesgo alto", variant: "danger" },
+        { label: "GMT+0", status: "Verificado", variant: "success" },
       ].map(({ label, status, variant }) => (
         <div key={label} className="flex items-center justify-between px-4 py-3">
           <Badge variant="outline" icon={false}>
             {label}
           </Badge>
-          <Badge variant={variant as 'success' | 'warning' | 'info' | 'danger'}>{status}</Badge>
+          <Badge variant={variant as "success" | "warning" | "info" | "danger"}>{status}</Badge>
         </div>
       ))}
     </div>
   ),
-}
+};
 
 export const AsLink: Story = {
   render: () => (
@@ -76,7 +76,7 @@ export const AsLink: Story = {
       3 facturas pendientes
     </BadgeLink>
   ),
-}
+};
 
 export const IconOverrides: Story = {
   render: () => (
@@ -95,4 +95,4 @@ export const IconOverrides: Story = {
       </BadgeLink>
     </div>
   ),
-}
+};

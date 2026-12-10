@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CalendarDays, House, MoreHorizontal, Settings, Users } from 'lucide-react'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { CalendarDays, House, MoreHorizontal, Settings, Users } from "lucide-react";
 
-import { Avatar, AvatarFallback } from '../avatar/avatar'
-import { BrandMark } from '../brand/brand'
+import { Avatar, AvatarFallback } from "../avatar/avatar";
+import { BrandMark } from "../brand/brand";
 import {
   Sidebar,
   SidebarContent,
@@ -19,15 +19,15 @@ import {
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
-} from './sidebar'
+} from "./sidebar";
 
 const meta = {
-  title: 'Application/Sidebar',
+  title: "Application/Sidebar",
   component: Sidebar,
-  parameters: { layout: 'fullscreen' },
-} satisfies Meta<typeof Sidebar>
-export default meta
-type Story = StoryObj<typeof meta>
+  parameters: { layout: "fullscreen" },
+} satisfies Meta<typeof Sidebar>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 function SidebarNav() {
   return (
@@ -72,7 +72,7 @@ function SidebarNav() {
         </SidebarGroupContent>
       </SidebarGroup>
     </SidebarContent>
-  )
+  );
 }
 
 function SidebarProfile() {
@@ -95,7 +95,7 @@ function SidebarProfile() {
         </SidebarMenuItem>
       </SidebarMenu>
     </SidebarFooter>
-  )
+  );
 }
 
 function InsetContent() {
@@ -109,7 +109,7 @@ function InsetContent() {
         El contenido de la aplicación vive en SidebarInset.
       </div>
     </SidebarInset>
-  )
+  );
 }
 
 export const Default: Story = {
@@ -127,7 +127,7 @@ export const Default: Story = {
       <InsetContent />
     </SidebarProvider>
   ),
-}
+};
 
 export const IconCollapsible: Story = {
   render: () => (
@@ -143,4 +143,4 @@ export const IconCollapsible: Story = {
       <InsetContent />
     </SidebarProvider>
   ),
-}
+};

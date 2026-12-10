@@ -1,16 +1,16 @@
-import { XIcon } from 'lucide-react'
-import { useState } from 'react'
+import { XIcon } from "lucide-react";
+import { useState } from "react";
 import {
   Tag,
   TagGroup,
   TagList,
   type ComboBoxValueRenderProps,
   type Key,
-} from 'react-aria-components'
+} from "react-aria-components";
 
-import { Button } from '../button/button'
+import { Button } from "../button/button";
 
-export type SelectionItem<T> = { id: Key; label: string; item: T }
+export type SelectionItem<T> = { id: Key; label: string; item: T };
 
 /** Keep the labels of selected results when a remote search replaces the collection. */
 export function MultiSelectTags<T>({
@@ -21,24 +21,24 @@ export function MultiSelectTags<T>({
   selectedLabel,
   removeLabel,
 }: ComboBoxValueRenderProps<SelectionItem<T>> & {
-  locked?: boolean
-  isDisabled?: boolean
-  selectedLabel: string
-  removeLabel: string
+  locked?: boolean;
+  isDisabled?: boolean;
+  selectedLabel: string;
+  removeLabel: string;
 }) {
-  const [cache, setCache] = useState(() => new Map<Key, SelectionItem<T>>())
-  const keys = Array.isArray(state.value) ? state.value : []
+  const [cache, setCache] = useState(() => new Map<Key, SelectionItem<T>>());
+  const keys = Array.isArray(state.value) ? state.value : [];
   const current = new Map(
     selectedItems.filter((item) => item !== null).map((item) => [item.id, item]),
-  )
-  const next = new Map<Key, SelectionItem<T>>()
+  );
+  const next = new Map<Key, SelectionItem<T>>();
   for (const key of keys) {
-    const item = current.get(key) ?? cache.get(key)
-    if (item) next.set(key, item)
+    const item = current.get(key) ?? cache.get(key);
+    if (item) next.set(key, item);
   }
   if (next.size !== cache.size || [...next].some(([key, item]) => cache.get(key) !== item))
-    setCache(next)
-  const visible = [...next.values()]
+    setCache(next);
+  const visible = [...next.values()];
   return (
     <TagGroup
       aria-label={selectedLabel}
@@ -70,5 +70,5 @@ export function MultiSelectTags<T>({
         )}
       </TagList>
     </TagGroup>
-  )
+  );
 }

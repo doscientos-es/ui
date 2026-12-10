@@ -1,30 +1,30 @@
-import { useId, type ReactNode } from 'react'
+import { useId, type ReactNode } from "react";
 
-import { cn } from '../../lib/cn'
+import { cn } from "../../lib/cn";
 
 /** Accessibility props to spread onto the labelled native form control. */
 export type FormRowControlProps = {
-  id: string
-  required?: boolean
-  'aria-describedby'?: string
-  'aria-invalid'?: true
-}
+  id: string;
+  required?: boolean;
+  "aria-describedby"?: string;
+  "aria-invalid"?: true;
+};
 
 export type FormRowProps = {
   /** Visible label associated with the form control. */
-  label: ReactNode
+  label: ReactNode;
   /** Control identifier. Generated when omitted; required when passing a plain child. */
-  htmlFor?: string
+  htmlFor?: string;
   /** Marks the label and, with a render function, the control as required. */
-  required?: boolean
+  required?: boolean;
   /** Supplementary guidance displayed below the control. */
-  description?: ReactNode
+  description?: ReactNode;
   /** Validation message announced to the user. */
-  errorMessage?: ReactNode
-  className?: string
+  errorMessage?: ReactNode;
+  className?: string;
   /** Render function receives the ID and accessibility props for the control. */
-  children: ReactNode | ((controlProps: FormRowControlProps) => ReactNode)
-}
+  children: ReactNode | ((controlProps: FormRowControlProps) => ReactNode);
+};
 
 /** Labelled form-control row with optional help text and validation feedback. */
 export function FormRow({
@@ -36,18 +36,18 @@ export function FormRow({
   className,
   children,
 }: FormRowProps) {
-  const generatedId = useId()
-  const controlId = htmlFor ?? generatedId
-  const descriptionId = description ? `${controlId}-description` : undefined
-  const errorId = errorMessage ? `${controlId}-error` : undefined
+  const generatedId = useId();
+  const controlId = htmlFor ?? generatedId;
+  const descriptionId = description ? `${controlId}-description` : undefined;
+  const errorId = errorMessage ? `${controlId}-error` : undefined;
   const controlProps: FormRowControlProps = {
     id: controlId,
     required,
-    'aria-describedby': [descriptionId, errorId].filter(Boolean).join(' ') || undefined,
-    'aria-invalid': errorId ? true : undefined,
-  }
+    "aria-describedby": [descriptionId, errorId].filter(Boolean).join(" ") || undefined,
+    "aria-invalid": errorId ? true : undefined,
+  };
   return (
-    <div data-slot="form-row" className={cn('flex flex-col gap-1.5', className)}>
+    <div data-slot="form-row" className={cn("flex flex-col gap-1.5", className)}>
       <label htmlFor={controlId} className="text-foreground text-sm font-medium">
         {label}
         {required && (
@@ -59,7 +59,7 @@ export function FormRow({
           </>
         )}
       </label>
-      {typeof children === 'function' ? children(controlProps) : children}
+      {typeof children === "function" ? children(controlProps) : children}
       {description && (
         <p id={descriptionId} className="text-muted-foreground text-xs">
           {description}
@@ -71,5 +71,5 @@ export function FormRow({
         </p>
       )}
     </div>
-  )
+  );
 }

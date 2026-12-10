@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
-import { expect, userEvent, waitFor, within } from 'storybook/test'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
-import { Button } from '../button/button'
+import { Button } from "../button/button";
 import {
   Avatar,
   AvatarBadge,
@@ -10,12 +10,12 @@ import {
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage,
-} from './avatar'
-const meta = { title: 'Components/Data Display/Avatar', component: Avatar } satisfies Meta<
+} from "./avatar";
+const meta = { title: "Components/Data Display/Avatar", component: Avatar } satisfies Meta<
   typeof Avatar
->
-export default meta
-type Story = StoryObj<typeof meta>
+>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <Avatar>
@@ -24,7 +24,7 @@ export const Default: Story = {
       <AvatarBadge />
     </Avatar>
   ),
-}
+};
 export const Group: Story = {
   render: () => (
     <AvatarGroup>
@@ -37,7 +37,7 @@ export const Group: Story = {
       <AvatarGroupCount>+4</AvatarGroupCount>
     </AvatarGroup>
   ),
-}
+};
 export const BrokenImage: Story = {
   render: () => (
     <Avatar>
@@ -45,16 +45,16 @@ export const BrokenImage: Story = {
       <AvatarFallback>AN</AvatarFallback>
     </Avatar>
   ),
-}
+};
 
 const localPhoto = `data:image/svg+xml,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32"><rect width="32" height="32" fill="teal"/></svg>',
-)}`
+)}`;
 
 export const ImageTransition: Story = {
-  tags: ['test:ui'],
+  tags: ["test:ui"],
   render: function ImageTransitionExample() {
-    const [src, setSrc] = useState<string>()
+    const [src, setSrc] = useState<string>();
     return (
       <div className="flex items-center gap-3">
         <Avatar data-testid="avatar">
@@ -66,18 +66,18 @@ export const ImageTransition: Story = {
           Cargar foto
         </Button>
       </div>
-    )
+    );
   },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const avatar = canvas.getByTestId('avatar')
-    const initial = avatar.getBoundingClientRect()
-    const initials = canvas.getByText('AN')
-    await expect(initials).toBeVisible()
-    await userEvent.click(canvas.getByRole('button', { name: 'Cargar foto' }))
-    await waitFor(() => expect(canvas.getByRole('img', { name: 'Ana' })).toBeVisible())
-    await waitFor(() => expect(initials).not.toBeVisible())
-    const final = avatar.getBoundingClientRect()
-    await expect([final.width, final.height]).toEqual([initial.width, initial.height])
+    const canvas = within(canvasElement);
+    const avatar = canvas.getByTestId("avatar");
+    const initial = avatar.getBoundingClientRect();
+    const initials = canvas.getByText("AN");
+    await expect(initials).toBeVisible();
+    await userEvent.click(canvas.getByRole("button", { name: "Cargar foto" }));
+    await waitFor(() => expect(canvas.getByRole("img", { name: "Ana" })).toBeVisible());
+    await waitFor(() => expect(initials).not.toBeVisible());
+    const final = avatar.getBoundingClientRect();
+    await expect([final.width, final.height]).toEqual([initial.width, initial.height]);
   },
-}
+};

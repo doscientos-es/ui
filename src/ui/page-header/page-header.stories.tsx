@@ -1,18 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from '../button/button'
+import { Button } from "../button/button";
 import {
   PageHeader,
   PageHeaderActions,
   PageHeaderDescription,
   PageHeaderHeading,
   PageHeaderTitle,
-} from './page-header'
-const meta = { title: 'Application/PageHeader', component: PageHeader } satisfies Meta<
+} from "./page-header";
+const meta = { title: "Application/PageHeader", component: PageHeader } satisfies Meta<
   typeof PageHeader
->
-export default meta
-type Story = StoryObj<typeof meta>
+>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <PageHeader
@@ -21,7 +21,7 @@ export const Default: Story = {
       actions={<Button>Nuevo cliente</Button>}
     />
   ),
-}
+};
 export const Composed: Story = {
   render: () => (
     <PageHeader>
@@ -36,4 +36,4 @@ export const Composed: Story = {
       </PageHeaderActions>
     </PageHeader>
   ),
-}
+};

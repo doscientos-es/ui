@@ -1,24 +1,24 @@
-import { LoaderCircle } from 'lucide-react'
-import type * as React from 'react'
+import { LoaderCircle } from "lucide-react";
+import type * as React from "react";
 
-import { cn } from '../../lib/cn'
-import { useUiMessages } from '../ui-messages/ui-messages'
+import { cn } from "../../lib/cn";
+import { useUiMessages } from "../ui-messages/ui-messages";
 
 /** Props for {@link LoadingOverlay}. */
-export type LoadingOverlayProps = React.ComponentProps<'output'> & {
+export type LoadingOverlayProps = React.ComponentProps<"output"> & {
   /** Text announced to assistive technology and shown beside the spinner. */
-  label?: string
-}
+  label?: string;
+};
 
 /** Busy overlay that keeps the loading state available to assistive technology. */
 export function LoadingOverlay({ label, className, ...props }: LoadingOverlayProps) {
-  const { common } = useUiMessages()
+  const { common } = useUiMessages();
   return (
     <output
       data-slot="loading-overlay"
       aria-live="polite"
       className={cn(
-        'bg-background/70 absolute inset-0 z-10 flex items-center justify-center backdrop-blur-[2px]',
+        "bg-background/70 absolute inset-0 z-10 flex items-center justify-center backdrop-blur-[2px]",
         className,
       )}
       {...props}
@@ -28,5 +28,5 @@ export function LoadingOverlay({ label, className, ...props }: LoadingOverlayPro
         <span>{label ?? common.loading}</span>
       </div>
     </output>
-  )
+  );
 }

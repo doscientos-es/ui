@@ -1,18 +1,18 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { CircleHelp } from 'lucide-react'
-import { expect, userEvent, waitFor, within } from 'storybook/test'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { CircleHelp } from "lucide-react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
-import { Button } from '../button/button'
-import { Kbd } from '../kbd/kbd'
-import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip'
+import { Button } from "../button/button";
+import { Kbd } from "../kbd/kbd";
+import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 
 const meta = {
-  title: 'Components/Overlays/Tooltip',
+  title: "Components/Overlays/Tooltip",
   component: Tooltip,
-  args: { label: '', children: null },
-} satisfies Meta<typeof Tooltip>
-export default meta
-type Story = StoryObj<typeof meta>
+  args: { label: "", children: null },
+} satisfies Meta<typeof Tooltip>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
@@ -21,17 +21,17 @@ export const Default: Story = {
     </Tooltip>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const page = within(canvasElement.ownerDocument.body)
-    const trigger = canvas.getByRole('button', { name: 'Guardar' })
+    const canvas = within(canvasElement);
+    const page = within(canvasElement.ownerDocument.body);
+    const trigger = canvas.getByRole("button", { name: "Guardar" });
 
-    await userEvent.tab()
-    await expect(trigger).toHaveFocus()
-    await waitFor(() => expect(page.getByRole('tooltip')).toBeVisible())
-    await userEvent.keyboard('{Escape}')
-    await waitFor(() => expect(page.queryByRole('tooltip')).not.toBeInTheDocument())
+    await userEvent.tab();
+    await expect(trigger).toHaveFocus();
+    await waitFor(() => expect(page.getByRole("tooltip")).toBeVisible());
+    await userEvent.keyboard("{Escape}");
+    await waitFor(() => expect(page.queryByRole("tooltip")).not.toBeInTheDocument());
   },
-}
+};
 
 export const WithShortcut: Story = {
   render: () => (
@@ -45,7 +45,7 @@ export const WithShortcut: Story = {
       <Button variant="outline">Guardar cambios</Button>
     </Tooltip>
   ),
-}
+};
 
 export const IconAction: Story = {
   render: () => (
@@ -55,7 +55,7 @@ export const IconAction: Story = {
       </Button>
     </Tooltip>
   ),
-}
+};
 
 export const WithCustomPlacement: Story = {
   render: () => (
@@ -63,7 +63,7 @@ export const WithCustomPlacement: Story = {
       <Button variant="outline">Guardar</Button>
     </Tooltip>
   ),
-}
+};
 
 export const AdvancedComposition: Story = {
   render: () => (
@@ -74,4 +74,4 @@ export const AdvancedComposition: Story = {
       </TooltipContent>
     </TooltipTrigger>
   ),
-}
+};

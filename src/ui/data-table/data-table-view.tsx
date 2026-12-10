@@ -1,8 +1,8 @@
-import type { RowData } from '@tanstack/react-table'
-import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
-import type { ReactNode } from 'react'
+import type { RowData } from "@tanstack/react-table";
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import type { ReactNode } from "react";
 
-import { Button } from '../button/button'
+import { Button } from "../button/button";
 import {
   Table,
   TableBody,
@@ -14,22 +14,22 @@ import {
   TableLoading,
   TableRow,
   type TableProps,
-} from '../table/table'
-import { useUiMessages, type UiMessages } from '../ui-messages/ui-messages'
-import type { DataTableInstance } from './use-data-table'
+} from "../table/table";
+import { useUiMessages, type UiMessages } from "../ui-messages/ui-messages";
+import type { DataTableInstance } from "./use-data-table";
 
-export type DataTableLabels = UiMessages['dataTable']
+export type DataTableLabels = UiMessages["dataTable"];
 
-export type DataTableProps<T extends RowData> = Omit<TableProps, 'children' | 'aria-busy'> & {
-  table: DataTableInstance<T>
-  caption?: ReactNode
-  loading?: boolean
-  loadingContent?: ReactNode
-  emptyContent?: ReactNode
-  labels?: Partial<DataTableLabels>
+export type DataTableProps<T extends RowData> = Omit<TableProps, "children" | "aria-busy"> & {
+  table: DataTableInstance<T>;
+  caption?: ReactNode;
+  loading?: boolean;
+  loadingContent?: ReactNode;
+  emptyContent?: ReactNode;
+  labels?: Partial<DataTableLabels>;
   /** Replace the built-in pager or return null when paginating elsewhere. */
-  renderPagination?: (table: DataTableInstance<T>) => ReactNode
-}
+  renderPagination?: (table: DataTableInstance<T>) => ReactNode;
+};
 
 /** Renders a TanStack table with native table semantics and keyboard-operable controls. */
 export function DataTable<T extends RowData>({
@@ -42,9 +42,9 @@ export function DataTable<T extends RowData>({
   renderPagination,
   ...props
 }: DataTableProps<T>) {
-  const { dataTable } = useUiMessages()
-  const rows = table.getRowModel().rows
-  const colSpan = Math.max(1, table.getVisibleLeafColumns().length)
+  const { dataTable } = useUiMessages();
+  const rows = table.getRowModel().rows;
+  const colSpan = Math.max(1, table.getVisibleLeafColumns().length);
 
   return (
     <>
@@ -54,19 +54,19 @@ export function DataTable<T extends RowData>({
           {table.getHeaderGroups().map((group) => (
             <TableRow key={group.id}>
               {group.headers.map((header) => {
-                const sorted = header.column.getIsSorted()
+                const sorted = header.column.getIsSorted();
                 const canSort =
-                  !header.isPlaceholder && !header.subHeaders.length && header.column.getCanSort()
-                const primarySort = canSort && header.column.getSortIndex() === 0
+                  !header.isPlaceholder && !header.subHeaders.length && header.column.getCanSort();
+                const primarySort = canSort && header.column.getSortIndex() === 0;
                 const SortIcon =
-                  sorted === 'asc' ? ArrowUp : sorted === 'desc' ? ArrowDown : ArrowUpDown
+                  sorted === "asc" ? ArrowUp : sorted === "desc" ? ArrowDown : ArrowUpDown;
                 return (
                   <TableHead
                     key={header.id}
                     colSpan={header.colSpan}
-                    scope={!header.isPlaceholder && !header.subHeaders.length ? 'col' : undefined}
+                    scope={!header.isPlaceholder && !header.subHeaders.length ? "col" : undefined}
                     aria-sort={
-                      primarySort ? (sorted === 'asc' ? 'ascending' : 'descending') : undefined
+                      primarySort ? (sorted === "asc" ? "ascending" : "descending") : undefined
                     }
                   >
                     {canSort ? (
@@ -82,14 +82,14 @@ export function DataTable<T extends RowData>({
                       <table.FlexRender header={header} />
                     )}
                   </TableHead>
-                )
+                );
               })}
             </TableRow>
           ))}
         </TableHeader>
         <TableBody>
           {rows.map((row) => (
-            <TableRow key={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}>
+            <TableRow key={row.id} data-state={row.getIsSelected() ? "selected" : undefined}>
               {row.getVisibleCells().map((cell) => (
                 <TableCell key={cell.id}>
                   <table.FlexRender cell={cell} />
@@ -111,18 +111,18 @@ export function DataTable<T extends RowData>({
         <DataTablePagination table={table} labels={{ ...dataTable, ...labels }} />
       )}
     </>
-  )
+  );
 }
 
 function DataTablePagination<T extends RowData>({
   table,
   labels,
 }: {
-  table: DataTableInstance<T>
-  labels: DataTableLabels
+  table: DataTableInstance<T>;
+  labels: DataTableLabels;
 }) {
-  const pageCount = table.getPageCount()
-  if (pageCount >= 0 && pageCount <= 1 && !table.getCanPreviousPage()) return null
+  const pageCount = table.getPageCount();
+  if (pageCount >= 0 && pageCount <= 1 && !table.getCanPreviousPage()) return null;
   return (
     <nav
       aria-label={labels.pagination}
@@ -148,5 +148,5 @@ function DataTablePagination<T extends RowData>({
         {labels.next}
       </Button>
     </nav>
-  )
+  );
 }

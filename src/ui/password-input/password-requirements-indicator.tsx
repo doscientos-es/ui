@@ -4,12 +4,12 @@ export function PasswordRequirementsIndicator({
   label,
   progress,
 }: {
-  isValid: boolean
-  label: string
-  progress: number
+  isValid: boolean;
+  label: string;
+  progress: number;
 }) {
-  const normalizedProgress = Number.isFinite(progress) ? Math.max(0, Math.min(100, progress)) : 0
-  const color = isValid ? 'var(--ui-success)' : 'var(--ui-primary)'
+  const normalizedProgress = Number.isFinite(progress) ? Math.max(0, Math.min(100, progress)) : 0;
+  const color = isValid ? "var(--ui-success)" : "var(--ui-primary)";
 
   return (
     <output
@@ -27,5 +27,5 @@ export function PasswordRequirementsIndicator({
     >
       <span aria-hidden="true" className="bg-background size-2 rounded-full" />
     </output>
-  )
+  );
 }

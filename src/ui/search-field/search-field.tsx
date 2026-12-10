@@ -1,32 +1,32 @@
-import { Search, X } from 'lucide-react'
-import type { ReactNode, Ref } from 'react'
+import { Search, X } from "lucide-react";
+import type { ReactNode, Ref } from "react";
 import {
   FieldError,
   Label,
   SearchField as AriaSearchField,
   Text,
   type SearchFieldProps as AriaSearchFieldProps,
-} from 'react-aria-components'
+} from "react-aria-components";
 
-import { cn } from '../../lib/cn'
+import { cn } from "../../lib/cn";
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from '../input-group/input-group'
-import { useUiMessages } from '../ui-messages/ui-messages'
+} from "../input-group/input-group";
+import { useUiMessages } from "../ui-messages/ui-messages";
 
-export type SearchFieldProps = Omit<AriaSearchFieldProps, 'children' | 'className'> & {
-  label?: ReactNode
-  description?: ReactNode
-  errorMessage?: ReactNode
-  placeholder?: string
-  clearLabel?: string
-  className?: string
-  inputClassName?: string
-  inputRef?: Ref<HTMLInputElement>
-}
+export type SearchFieldProps = Omit<AriaSearchFieldProps, "children" | "className"> & {
+  label?: ReactNode;
+  description?: ReactNode;
+  errorMessage?: ReactNode;
+  placeholder?: string;
+  clearLabel?: string;
+  className?: string;
+  inputClassName?: string;
+  inputRef?: Ref<HTMLInputElement>;
+};
 
 /** Search input with an accessible clear action. Filtering remains the caller's responsibility. */
 export function SearchField({
@@ -40,16 +40,16 @@ export function SearchField({
   inputRef,
   ...props
 }: SearchFieldProps) {
-  const { common, searchField } = useUiMessages()
+  const { common, searchField } = useUiMessages();
   return (
     <AriaSearchField
       {...props}
       aria-label={
         label
           ? undefined
-          : (props['aria-label'] ?? (props['aria-labelledby'] ? undefined : common.search))
+          : (props["aria-label"] ?? (props["aria-labelledby"] ? undefined : common.search))
       }
-      className={cn('flex w-full min-w-0 flex-col gap-1.5', className)}
+      className={cn("flex w-full min-w-0 flex-col gap-1.5", className)}
     >
       {({ isEmpty, isDisabled, isReadOnly }) => (
         <>
@@ -61,7 +61,7 @@ export function SearchField({
             <InputGroupInput
               ref={inputRef}
               placeholder={placeholder}
-              className={cn('[&::-webkit-search-cancel-button]:appearance-none', inputClassName)}
+              className={cn("[&::-webkit-search-cancel-button]:appearance-none", inputClassName)}
             />
             {!isEmpty && !isDisabled && !isReadOnly && (
               <InputGroupAddon align="inline-end">
@@ -82,5 +82,5 @@ export function SearchField({
         </>
       )}
     </AriaSearchField>
-  )
+  );
 }

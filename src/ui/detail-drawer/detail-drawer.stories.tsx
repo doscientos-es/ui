@@ -1,24 +1,24 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, waitFor, within } from 'storybook/test'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
-import { Button } from '../button/button'
-import { DrawerDescription, DrawerTitle, DrawerTrigger } from '../drawer/drawer'
+import { Button } from "../button/button";
+import { DrawerDescription, DrawerTitle, DrawerTrigger } from "../drawer/drawer";
 import {
   DetailDrawer,
   DetailDrawerBody,
   DetailDrawerFooter,
   DetailDrawerHeader,
-} from './detail-drawer'
+} from "./detail-drawer";
 
 const meta = {
-  title: 'Application/DetailDrawer',
+  title: "Application/DetailDrawer",
   component: DetailDrawer,
-  tags: ['test:ui'],
+  tags: ["test:ui"],
   args: { children: null },
-} satisfies Meta<typeof DetailDrawer>
+} satisfies Meta<typeof DetailDrawer>;
 
-export default meta
-type Story = StoryObj<typeof meta>
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
@@ -39,10 +39,10 @@ export const Default: Story = {
     </DrawerTrigger>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const page = within(canvasElement.ownerDocument.body)
+    const canvas = within(canvasElement);
+    const page = within(canvasElement.ownerDocument.body);
 
-    await userEvent.click(canvas.getByRole('button', { name: 'Abrir cliente' }))
-    await waitFor(() => expect(page.getByRole('dialog', { name: 'Cliente · Acme' })).toBeVisible())
+    await userEvent.click(canvas.getByRole("button", { name: "Abrir cliente" }));
+    await waitFor(() => expect(page.getByRole("dialog", { name: "Cliente · Acme" })).toBeVisible());
   },
-}
+};

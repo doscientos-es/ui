@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useId, useState } from 'react'
-import { expect, userEvent, within } from 'storybook/test'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useId, useState } from "react";
+import { expect, userEvent, within } from "storybook/test";
 
 import {
   AuthCard,
@@ -9,22 +9,22 @@ import {
   AuthPasswordRequirements,
   AuthProviderButton,
   AuthShell,
-} from '../ui/auth/auth'
-import { Button } from '../ui/button/button'
-import { CardContent } from '../ui/card/card'
-import { FieldGroup } from '../ui/field/field'
-import { Input } from '../ui/input/input'
-import { PasswordInput } from '../ui/password-input/password-input'
+} from "../ui/auth/auth";
+import { Button } from "../ui/button/button";
+import { CardContent } from "../ui/card/card";
+import { FieldGroup } from "../ui/field/field";
+import { Input } from "../ui/input/input";
+import { PasswordInput } from "../ui/password-input/password-input";
 
 function GoogleMark() {
-  return <span className="text-xs font-bold">G</span>
+  return <span className="text-xs font-bold">G</span>;
 }
 
 function LoginRecipe() {
-  const emailId = useId()
-  const passwordId = useId()
-  const [email, setEmail] = useState('')
-  const [password, setPassword] = useState('')
+  const emailId = useId();
+  const passwordId = useId();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   return (
     <AuthShell
@@ -71,36 +71,36 @@ function LoginRecipe() {
         </CardContent>
       </AuthCard>
     </AuthShell>
-  )
+  );
 }
 
 const meta = {
-  title: 'Application/Auth',
-  tags: ['test:ui'],
-} satisfies Meta
+  title: "Application/Auth",
+  tags: ["test:ui"],
+} satisfies Meta;
 
-export default meta
+export default meta;
 
 export const Login: StoryObj<typeof meta> = {
   render: () => <LoginRecipe />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    await expect(canvas.getByRole('heading', { name: 'Bienvenido' })).toBeVisible()
-    await userEvent.type(canvas.getByRole('textbox', { name: 'Email' }), 'pol@example.com')
-    await userEvent.type(canvas.getByLabelText('Contraseña'), 'Secret123!')
-    await expect(canvas.getByRole('button', { name: 'Entrar' })).toBeEnabled()
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("heading", { name: "Bienvenido" })).toBeVisible();
+    await userEvent.type(canvas.getByRole("textbox", { name: "Email" }), "pol@example.com");
+    await userEvent.type(canvas.getByLabelText("Contraseña"), "Secret123!");
+    await expect(canvas.getByRole("button", { name: "Entrar" })).toBeEnabled();
   },
-}
+};
 
 export const PasswordPolicy: StoryObj<typeof meta> = {
   render: () => (
     <div className="max-w-sm">
       <AuthPasswordRequirements
         items={[
-          { id: 'length', label: 'Al menos 8 caracteres', met: true },
-          { id: 'number', label: 'Incluye un número', met: false },
+          { id: "length", label: "Al menos 8 caracteres", met: true },
+          { id: "number", label: "Incluye un número", met: false },
         ]}
       />
     </div>
   ),
-}
+};

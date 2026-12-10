@@ -1,18 +1,18 @@
-import type { RowData } from '@tanstack/react-table'
+import type { RowData } from "@tanstack/react-table";
 
-import { Checkbox } from '../checkbox/checkbox'
-import type { DataTableColumn } from './use-data-table'
+import { Checkbox } from "../checkbox/checkbox";
+import type { DataTableColumn } from "./use-data-table";
 
 /** Adds row selection without changing the native table into an ARIA grid. */
 export function createDataTableSelectionColumn<T extends RowData>({
-  pageLabel = 'Seleccionar esta página',
-  rowLabel = (_row: T) => 'Seleccionar fila',
+  pageLabel = "Seleccionar esta página",
+  rowLabel = (_row: T) => "Seleccionar fila",
 }: {
-  pageLabel?: string
-  rowLabel?: (row: T) => string
+  pageLabel?: string;
+  rowLabel?: (row: T) => string;
 } = {}): DataTableColumn<T> {
   return {
-    id: 'selection',
+    id: "selection",
     enableSorting: false,
     enableHiding: false,
     header: ({ table }) => (
@@ -32,5 +32,5 @@ export function createDataTableSelectionColumn<T extends RowData>({
         onChange={(selected) => row.toggleSelected(selected)}
       />
     ),
-  }
+  };
 }

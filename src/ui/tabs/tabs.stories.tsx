@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { expect, userEvent, within } from 'storybook/test'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { expect, userEvent, within } from "storybook/test";
 
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs";
 
-const meta = { title: 'Components/Navigation/Tabs', component: Tabs } satisfies Meta<typeof Tabs>
-export default meta
-type Story = StoryObj<typeof meta>
+const meta = { title: "Components/Navigation/Tabs", component: Tabs } satisfies Meta<typeof Tabs>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
@@ -19,18 +19,18 @@ export const Default: Story = {
     </Tabs>
   ),
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    canvas.getByRole('tab', { name: 'Resumen' }).focus()
-    await userEvent.keyboard('{ArrowRight}')
-    await expect(canvas.getByRole('tab', { name: 'Actividad' })).toHaveFocus()
-    await expect(canvas.getByRole('tab', { name: 'Actividad' })).toHaveAttribute(
-      'aria-selected',
-      'true',
-    )
-    await expect(canvas.getByRole('tabpanel', { name: 'Actividad' })).toHaveTextContent(
-      'No hay cambios pendientes.',
-    )
-    await userEvent.keyboard('{Home}')
-    await expect(canvas.getByRole('tab', { name: 'Resumen' })).toHaveFocus()
+    const canvas = within(canvasElement);
+    canvas.getByRole("tab", { name: "Resumen" }).focus();
+    await userEvent.keyboard("{ArrowRight}");
+    await expect(canvas.getByRole("tab", { name: "Actividad" })).toHaveFocus();
+    await expect(canvas.getByRole("tab", { name: "Actividad" })).toHaveAttribute(
+      "aria-selected",
+      "true",
+    );
+    await expect(canvas.getByRole("tabpanel", { name: "Actividad" })).toHaveTextContent(
+      "No hay cambios pendientes.",
+    );
+    await userEvent.keyboard("{Home}");
+    await expect(canvas.getByRole("tab", { name: "Resumen" })).toHaveFocus();
   },
-}
+};

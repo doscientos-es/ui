@@ -1,36 +1,36 @@
-'use client'
+"use client";
 
-import { ChevronDown, ShieldAlert } from 'lucide-react'
-import type * as React from 'react'
+import { ChevronDown, ShieldAlert } from "lucide-react";
+import type * as React from "react";
 import {
   Button as DisclosureButton,
   Disclosure,
   DisclosurePanel,
   Heading,
-} from 'react-aria-components'
+} from "react-aria-components";
 
-import { cn } from '../../lib/cn'
-import { Card, CardContent } from '../card/card'
+import { cn } from "../../lib/cn";
+import { Card, CardContent } from "../card/card";
 
 export type DangerZoneProps = {
-  children: React.ReactNode
-  className?: string
-  defaultOpen?: boolean
-  description?: string
-  title?: string
-}
+  children: React.ReactNode;
+  className?: string;
+  defaultOpen?: boolean;
+  description?: string;
+  title?: string;
+};
 
 /** Collapsed-by-default container for actions that are hard to reverse. */
 export function DangerZone({
-  title = 'Zona de peligro',
-  description = 'Acciones irreversibles. Ábrela solo si estás seguro.',
+  title = "Zona de peligro",
+  description = "Acciones irreversibles. Ábrela solo si estás seguro.",
   defaultOpen = false,
   className,
   children,
 }: DangerZoneProps) {
   return (
     <Disclosure defaultExpanded={defaultOpen}>
-      <Card className={cn('border-destructive/30', className)}>
+      <Card className={cn("border-destructive/30", className)}>
         <Heading className="flex">
           <DisclosureButton
             slot="trigger"
@@ -55,5 +55,5 @@ export function DangerZone({
         </DisclosurePanel>
       </Card>
     </Disclosure>
-  )
+  );
 }

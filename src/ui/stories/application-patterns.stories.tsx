@@ -1,26 +1,26 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from '../button/button'
+import { Button } from "../button/button";
 import {
   DataViewState,
   DataViewStateActions,
   DataViewStateDescription,
   DataViewStateTitle,
-} from '../data-view-state/data-view-state'
+} from "../data-view-state/data-view-state";
 import {
   DescriptionDetails,
   DescriptionItem,
   DescriptionList,
   DescriptionTerm,
-} from '../description-list/description-list'
-import { ActiveFilters, FilterBar, FilterChip } from '../filter-bar/filter-bar'
-import { MetricGrid } from '../metric-grid/metric-grid'
-import { SelectionToolbar } from '../selection-toolbar/selection-toolbar'
+} from "../description-list/description-list";
+import { ActiveFilters, FilterBar, FilterChip } from "../filter-bar/filter-bar";
+import { MetricGrid } from "../metric-grid/metric-grid";
+import { SelectionToolbar } from "../selection-toolbar/selection-toolbar";
 
-const meta = { title: 'Application/Patterns', tags: ['test:ui'] } satisfies Meta
+const meta = { title: "Application/Patterns", tags: ["test:ui"] } satisfies Meta;
 
-export default meta
-type Story = StoryObj<typeof meta>
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const FiltersAndSelection: Story = {
   render: () => (
@@ -42,7 +42,7 @@ export const FiltersAndSelection: Story = {
       </SelectionToolbar>
     </>
   ),
-}
+};
 
 export const Details: Story = {
   render: () => (
@@ -60,7 +60,7 @@ export const Details: Story = {
       </DescriptionList>
     </>
   ),
-}
+};
 
 export const Metrics: Story = {
   render: () => (
@@ -69,7 +69,7 @@ export const Metrics: Story = {
       <div className="rounded-lg border p-4">Pendientes: 3</div>
     </MetricGrid>
   ),
-}
+};
 
 export const EmptyDataView: Story = {
   render: () => (
@@ -83,4 +83,4 @@ export const EmptyDataView: Story = {
       </DataViewStateActions>
     </DataViewState>
   ),
-}
+};

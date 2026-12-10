@@ -1,36 +1,36 @@
-import { Minus, TrendingDown, TrendingUp } from 'lucide-react'
-import type * as React from 'react'
+import { Minus, TrendingDown, TrendingUp } from "lucide-react";
+import type * as React from "react";
 
-import { cn } from '../../lib/cn'
-import { Card, CardAction, CardContent, CardFooter, CardHeader } from '../card/card'
-import { useUiMessages } from '../ui-messages/ui-messages'
+import { cn } from "../../lib/cn";
+import { Card, CardAction, CardContent, CardFooter, CardHeader } from "../card/card";
+import { useUiMessages } from "../ui-messages/ui-messages";
 
-export type MetricCardProps = Omit<React.ComponentProps<typeof Card>, 'children'> & {
+export type MetricCardProps = Omit<React.ComponentProps<typeof Card>, "children"> & {
   /** Short name of the metric. */
-  label: React.ReactNode
+  label: React.ReactNode;
   /** Primary metric value. */
-  value: React.ReactNode
+  value: React.ReactNode;
   /** Optional supporting information, such as freshness or comparison. */
-  description?: React.ReactNode
+  description?: React.ReactNode;
   /** Decorative or labelled visual accompanying the metric. */
-  icon?: React.ReactNode
+  icon?: React.ReactNode;
   /** Optional action rendered in the top-right corner. */
-  action?: React.ReactNode
+  action?: React.ReactNode;
   /** Small data visual such as a sparkline or progress strip. */
-  visual?: React.ReactNode
+  visual?: React.ReactNode;
   /** Custom supporting row. Replaces the generated delta/description footer. */
-  footer?: React.ReactNode
+  footer?: React.ReactNode;
   /** Semantic emphasis without coupling the card to a product status. */
-  tone?: 'default' | 'success' | 'warning' | 'danger' | 'info'
+  tone?: "default" | "success" | "warning" | "danger" | "info";
   /** Direction of an optional comparison value. */
-  trend?: 'up' | 'down' | 'neutral'
+  trend?: "up" | "down" | "neutral";
   /** Optional comparison with a previous period. */
-  delta?: React.ReactNode
+  delta?: React.ReactNode;
   /** Replaces the value with an accessible loading placeholder. */
-  loading?: boolean
+  loading?: boolean;
   /** Accessible loading label when the metric label is not plain text. */
-  loadingLabel?: string
-}
+  loadingLabel?: string;
+};
 
 /** Compact, accessible summary of a labelled metric. */
 export function MetricCard({
@@ -42,14 +42,14 @@ export function MetricCard({
   action,
   visual,
   footer,
-  tone = 'default',
+  tone = "default",
   trend,
   delta,
   loading = false,
   loadingLabel,
   ...props
 }: MetricCardProps) {
-  const { metricCard } = useUiMessages()
+  const { metricCard } = useUiMessages();
   const support =
     footer ??
     (delta || description ? (
@@ -58,15 +58,15 @@ export function MetricCard({
           <span
             data-slot="metric-card-delta"
             className={cn(
-              'inline-flex shrink-0 items-center gap-1 text-xs font-medium',
-              trend === 'up' && 'text-success',
-              trend === 'down' && 'text-destructive',
-              trend === 'neutral' && 'text-muted-foreground',
+              "inline-flex shrink-0 items-center gap-1 text-xs font-medium",
+              trend === "up" && "text-success",
+              trend === "down" && "text-destructive",
+              trend === "neutral" && "text-muted-foreground",
             )}
           >
-            {trend === 'up' ? <TrendingUp aria-hidden="true" className="size-3.5" /> : null}
-            {trend === 'down' ? <TrendingDown aria-hidden="true" className="size-3.5" /> : null}
-            {trend === 'neutral' ? <Minus aria-hidden="true" className="size-3.5" /> : null}
+            {trend === "up" ? <TrendingUp aria-hidden="true" className="size-3.5" /> : null}
+            {trend === "down" ? <TrendingDown aria-hidden="true" className="size-3.5" /> : null}
+            {trend === "neutral" ? <Minus aria-hidden="true" className="size-3.5" /> : null}
             {delta}
           </span>
         ) : null}
@@ -79,7 +79,7 @@ export function MetricCard({
           </span>
         ) : null}
       </>
-    ) : null)
+    ) : null);
 
   return (
     <Card
@@ -87,7 +87,7 @@ export function MetricCard({
       data-tone={tone}
       data-trend={trend}
       aria-busy={loading || undefined}
-      className={cn('min-w-0 gap-4', className)}
+      className={cn("min-w-0 gap-4", className)}
       {...props}
     >
       <CardHeader className="flex flex-row items-center gap-2">
@@ -95,12 +95,12 @@ export function MetricCard({
           <div
             data-slot="metric-card-icon"
             className={cn(
-              'flex size-8 shrink-0 items-center justify-center rounded-lg [&>svg]:size-4',
-              tone === 'default' && 'bg-secondary text-muted-foreground',
-              tone === 'success' && 'bg-success/10 text-success',
-              tone === 'warning' && 'bg-warning/10 text-warning',
-              tone === 'danger' && 'bg-destructive/10 text-destructive',
-              tone === 'info' && 'bg-info/10 text-info',
+              "flex size-8 shrink-0 items-center justify-center rounded-lg [&>svg]:size-4",
+              tone === "default" && "bg-secondary text-muted-foreground",
+              tone === "success" && "bg-success/10 text-success",
+              tone === "warning" && "bg-warning/10 text-warning",
+              tone === "danger" && "bg-destructive/10 text-destructive",
+              tone === "info" && "bg-info/10 text-info",
             )}
           >
             {icon}
@@ -144,5 +144,5 @@ export function MetricCard({
         </CardFooter>
       ) : null}
     </Card>
-  )
+  );
 }

@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
 
-import { Button } from '../button/button'
-import { Checkbox } from '../checkbox/checkbox'
-import { Input } from '../input/input'
-import { Menu, MenuContent, MenuItem, MenuTrigger } from '../menu/menu'
+import { Button } from "../button/button";
+import { Checkbox } from "../checkbox/checkbox";
+import { Input } from "../input/input";
+import { Menu, MenuContent, MenuItem, MenuTrigger } from "../menu/menu";
 import {
   Select,
   SelectContent,
@@ -12,18 +12,18 @@ import {
   SelectList,
   SelectTrigger,
   SelectValue,
-} from '../select/select'
-import { Switch } from '../switch/switch'
+} from "../select/select";
+import { Switch } from "../switch/switch";
 
 const priorities = [
-  { id: 'low', name: 'Baja' },
-  { id: 'medium', name: 'Media' },
-  { id: 'high', name: 'Alta' },
-]
+  { id: "low", name: "Baja" },
+  { id: "medium", name: "Media" },
+  { id: "high", name: "Alta" },
+];
 
-const meta = { title: 'Patterns/Controls' } satisfies Meta
-export default meta
-type Story = StoryObj<typeof meta>
+const meta = { title: "Patterns/Controls" } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const Selection: Story = {
   render: () => (
@@ -32,11 +32,11 @@ export const Selection: Story = {
       <Switch defaultSelected>Activar notificaciones</Switch>
     </div>
   ),
-}
+};
 
 export const SelectField: Story = {
   render: function Render() {
-    const [value, setValue] = useState<string | number | null>('medium')
+    const [value, setValue] = useState<string | number | null>("medium");
     return (
       <Select aria-label="Prioridad" value={value} onChange={setValue} className="w-72">
         <SelectTrigger>
@@ -52,9 +52,9 @@ export const SelectField: Story = {
           </SelectList>
         </SelectContent>
       </Select>
-    )
+    );
   },
-}
+};
 
 export const Search: Story = {
   render: () => (
@@ -65,7 +65,7 @@ export const Search: Story = {
       type="search"
     />
   ),
-}
+};
 
 export const ActionsMenu: Story = {
   render: () => (
@@ -82,4 +82,4 @@ export const ActionsMenu: Story = {
       </MenuContent>
     </MenuTrigger>
   ),
-}
+};

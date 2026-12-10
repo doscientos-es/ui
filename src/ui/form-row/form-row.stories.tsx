@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Input } from '../input/input'
-import { FormRow } from './form-row'
+import { Input } from "../input/input";
+import { FormRow } from "./form-row";
 const meta = {
-  title: 'Components/Forms/Form Row',
+  title: "Components/Forms/Form Row",
   component: FormRow,
-  args: { label: 'Nombre', htmlFor: 'form-row-default', children: null },
-} satisfies Meta<typeof FormRow>
-export default meta
-type Story = StoryObj<typeof meta>
+  args: { label: "Nombre", htmlFor: "form-row-default", children: null },
+} satisfies Meta<typeof FormRow>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <FormRow
@@ -19,7 +19,7 @@ export const Default: Story = {
       <Input id="form-row-name" placeholder="Acme S.L." />
     </FormRow>
   ),
-}
+};
 export const Invalid: Story = {
   render: () => (
     <FormRow
@@ -31,4 +31,4 @@ export const Invalid: Story = {
       {(props) => <Input {...props} type="email" />}
     </FormRow>
   ),
-}
+};

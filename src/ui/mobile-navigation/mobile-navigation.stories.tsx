@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Bell, CalendarDays, House, Search, UserRound } from 'lucide-react'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Bell, CalendarDays, House, Search, UserRound } from "lucide-react";
 
-import { MobileNavigation, MobileNavigationItem } from './mobile-navigation'
+import { MobileNavigation, MobileNavigationItem } from "./mobile-navigation";
 
 const meta = {
-  title: 'Components/Navigation/Mobile Navigation',
+  title: "Components/Navigation/Mobile Navigation",
   component: MobileNavigation,
-  parameters: { layout: 'fullscreen', viewport: { defaultViewport: 'mobile1' } },
-} satisfies Meta<typeof MobileNavigation>
-export default meta
-type Story = StoryObj<typeof meta>
+  parameters: { layout: "fullscreen", viewport: { defaultViewport: "mobile1" } },
+} satisfies Meta<typeof MobileNavigation>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: () => (
@@ -26,4 +26,4 @@ export const Default: Story = {
       </MobileNavigation>
     </div>
   ),
-}
+};

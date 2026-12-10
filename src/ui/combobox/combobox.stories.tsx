@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
-import { expect, userEvent, waitFor, within } from 'storybook/test'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { expect, userEvent, waitFor, within } from "storybook/test";
 
 import {
   AutocompleteCombobox,
@@ -10,22 +10,22 @@ import {
   ComboboxItem,
   ComboboxList,
   HighlightMatch,
-} from './combobox'
+} from "./combobox";
 
-const fruits = ['Manzana', 'Mandarina', 'Melocotón', 'Pera', 'Plátano'].map((name) => ({
+const fruits = ["Manzana", "Mandarina", "Melocotón", "Pera", "Plátano"].map((name) => ({
   id: name.toLowerCase(),
   name,
-}))
-const meta = { title: 'Components/Forms/Combobox', tags: ['test:ui'] } satisfies Meta
-export default meta
-type Story = StoryObj<typeof meta>
+}));
+const meta = { title: "Components/Forms/Combobox", tags: ["test:ui"] } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const Suggestions: Story = {
   render: function Render() {
-    const [query, setQuery] = useState('')
+    const [query, setQuery] = useState("");
     const matchingFruits = fruits.filter((fruit) =>
-      fruit.name.toLocaleLowerCase('es').includes(query.toLocaleLowerCase('es')),
-    )
+      fruit.name.toLocaleLowerCase("es").includes(query.toLocaleLowerCase("es")),
+    );
 
     return (
       <Combobox
@@ -34,8 +34,8 @@ export const Suggestions: Story = {
         inputValue={query}
         onInputChange={setQuery}
         onChange={(key) => {
-          const selectedFruit = fruits.find((fruit) => fruit.id === key)
-          if (selectedFruit) setQuery(selectedFruit.name)
+          const selectedFruit = fruits.find((fruit) => fruit.id === key);
+          if (selectedFruit) setQuery(selectedFruit.name);
         }}
         autoFocus
       >
@@ -56,29 +56,29 @@ export const Suggestions: Story = {
           </ComboboxList>
         </ComboboxContent>
       </Combobox>
-    )
+    );
   },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const input = canvas.getByRole('combobox', { name: 'Buscar fruta' })
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("combobox", { name: "Buscar fruta" });
 
-    await userEvent.click(input)
-    await userEvent.type(input, 'melo')
+    await userEvent.click(input);
+    await userEvent.type(input, "melo");
 
-    const listbox = within(canvasElement.ownerDocument.body)
-    await waitFor(() => expect(listbox.getByRole('option', { name: 'Melocotón' })).toBeVisible())
-    await expect(listbox.queryByRole('option', { name: 'Manzana' })).not.toBeInTheDocument()
+    const listbox = within(canvasElement.ownerDocument.body);
+    await waitFor(() => expect(listbox.getByRole("option", { name: "Melocotón" })).toBeVisible());
+    await expect(listbox.queryByRole("option", { name: "Manzana" })).not.toBeInTheDocument();
 
-    await userEvent.keyboard('{ArrowDown}{Enter}')
-    await expect(input).toHaveValue('Melocotón')
+    await userEvent.keyboard("{ArrowDown}{Enter}");
+    await expect(input).toHaveValue("Melocotón");
   },
-}
+};
 
 const users = [
-  { id: 'ana', name: 'Ana García', email: 'ana@doscientos.com', role: 'Administración' },
-  { id: 'bruno', name: 'Bruno López', email: 'bruno@doscientos.com', role: 'Ventas' },
-  { id: 'carla', name: 'Carla Martín', email: 'carla@doscientos.com', role: 'Operaciones' },
-]
+  { id: "ana", name: "Ana García", email: "ana@doscientos.com", role: "Administración" },
+  { id: "bruno", name: "Bruno López", email: "bruno@doscientos.com", role: "Ventas" },
+  { id: "carla", name: "Carla Martín", email: "carla@doscientos.com", role: "Operaciones" },
+];
 export const EntitySearch: Story = {
   render: () => (
     <div className="w-96">
@@ -93,9 +93,9 @@ export const EntitySearch: Story = {
           <div className="flex min-w-0 items-center gap-2">
             <div className="bg-accent text-accent-foreground flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-medium">
               {user.name
-                .split(' ')
+                .split(" ")
                 .map((part) => part[0])
-                .join('')}
+                .join("")}
             </div>
             <div className="min-w-0">
               <p className="truncate font-medium">
@@ -110,12 +110,12 @@ export const EntitySearch: Story = {
       />
     </div>
   ),
-}
+};
 const contracts = [
-  { id: '1', number: 'CON-2026-001', price: '1.250,00 €' },
-  { id: '2', number: 'CON-2026-014', price: '4.800,00 €' },
-  { id: '3', number: 'CON-2025-088', price: '950,00 €' },
-]
+  { id: "1", number: "CON-2026-001", price: "1.250,00 €" },
+  { id: "2", number: "CON-2026-014", price: "4.800,00 €" },
+  { id: "3", number: "CON-2025-088", price: "950,00 €" },
+];
 export const ContractSearch: Story = {
   render: () => (
     <div className="w-96">
@@ -134,4 +134,4 @@ export const ContractSearch: Story = {
       />
     </div>
   ),
-}
+};

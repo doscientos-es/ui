@@ -1,17 +1,17 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it } from "vitest";
 
-import { actionRipple } from './action-ripple'
+import { actionRipple } from "./action-ripple";
 
-describe('actionRipple', () => {
-  it('provides reusable clipping and stacking styles', () => {
-    const className = actionRipple()
+describe("actionRipple", () => {
+  it("provides reusable clipping and stacking styles", () => {
+    const className = actionRipple();
 
-    expect(className).toContain('overflow-hidden')
-    expect(className).toContain('isolate')
-    expect(className).not.toContain('active:after')
-  })
+    expect(className).toContain("overflow-hidden");
+    expect(className).toContain("isolate");
+    expect(className).not.toContain("active:after");
+  });
 
-  it('accepts additional classes', () => {
-    expect(actionRipple({ className: 'rounded-xl' })).toContain('rounded-xl')
-  })
-})
+  it("accepts additional classes", () => {
+    expect(actionRipple({ className: "rounded-xl" })).toContain("rounded-xl");
+  });
+});

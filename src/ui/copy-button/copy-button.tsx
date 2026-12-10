@@ -1,18 +1,18 @@
-import { Check, Copy } from 'lucide-react'
-import type * as React from 'react'
+import { Check, Copy } from "lucide-react";
+import type * as React from "react";
 
-import { useClipboard } from '../../hooks/use-clipboard'
-import { Button, type ButtonProps } from '../button/button'
-import { useUiMessages } from '../ui-messages/ui-messages'
+import { useClipboard } from "../../hooks/use-clipboard";
+import { Button, type ButtonProps } from "../button/button";
+import { useUiMessages } from "../ui-messages/ui-messages";
 
-export type CopyButtonProps = Omit<ButtonProps, 'children' | 'onPress'> & {
-  value: string
-  children?: React.ReactNode
-  copiedLabel?: string
-  resetMs?: number
-  onCopied?: (value: string) => void
-  onCopyError?: (error: Error) => void
-}
+export type CopyButtonProps = Omit<ButtonProps, "children" | "onPress"> & {
+  value: string;
+  children?: React.ReactNode;
+  copiedLabel?: string;
+  resetMs?: number;
+  onCopied?: (value: string) => void;
+  onCopyError?: (error: Error) => void;
+};
 
 /** Copies a value with accessible success feedback and no dependency on a toast provider. */
 export function CopyButton({
@@ -24,18 +24,18 @@ export function CopyButton({
   onCopyError,
   ...props
 }: CopyButtonProps) {
-  const { copyButton } = useUiMessages()
-  const { copy, status } = useClipboard({ resetMs, onError: onCopyError })
-  const copied = status === 'copied'
-  const label = copied ? (copiedLabel ?? copyButton.copied) : (children ?? copyButton.copy)
+  const { copyButton } = useUiMessages();
+  const { copy, status } = useClipboard({ resetMs, onError: onCopyError });
+  const copied = status === "copied";
+  const label = copied ? (copiedLabel ?? copyButton.copied) : (children ?? copyButton.copy);
 
   return (
     <Button
-      aria-label={typeof label === 'string' ? label : undefined}
+      aria-label={typeof label === "string" ? label : undefined}
       onPress={() => {
         void copy(value).then((wasCopied) => {
-          if (wasCopied) onCopied?.(value)
-        })
+          if (wasCopied) onCopied?.(value);
+        });
       }}
       {...props}
     >
@@ -46,5 +46,5 @@ export function CopyButton({
       )}
       {label}
     </Button>
-  )
+  );
 }

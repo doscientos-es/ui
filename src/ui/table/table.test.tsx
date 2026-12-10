@@ -1,5 +1,5 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 
 import {
   Table,
@@ -13,10 +13,10 @@ import {
   TableLoading,
   TableNumber,
   TableRow,
-} from './table'
+} from "./table";
 
-describe('Table', () => {
-  it('preserves native table semantics and regions', () => {
+describe("Table", () => {
+  it("preserves native table semantics and regions", () => {
     render(
       <Table density="compact" containerClassName="table-frame">
         <TableCaption>Facturas recientes</TableCaption>
@@ -38,19 +38,19 @@ describe('Table', () => {
           </TableRow>
         </TableFooter>
       </Table>,
-    )
-    expect(screen.getByRole('table', { name: 'Facturas recientes' })).toBeTruthy()
-    expect(screen.getByRole('table').getAttribute('data-density')).toBe('compact')
-    expect(screen.getByRole('table').parentElement?.className).toContain('table-frame')
-    expect(screen.getByRole('columnheader', { name: 'Cliente' })).toBeTruthy()
-    expect(screen.getByText('Total: 1').closest('tfoot')?.getAttribute('data-slot')).toBe(
-      'table-footer',
-    )
-    expect(screen.getByText('1.200 €').getAttribute('data-slot')).toBe('table-number')
-  })
-})
+    );
+    expect(screen.getByRole("table", { name: "Facturas recientes" })).toBeTruthy();
+    expect(screen.getByRole("table").getAttribute("data-density")).toBe("compact");
+    expect(screen.getByRole("table").parentElement?.className).toContain("table-frame");
+    expect(screen.getByRole("columnheader", { name: "Cliente" })).toBeTruthy();
+    expect(screen.getByText("Total: 1").closest("tfoot")?.getAttribute("data-slot")).toBe(
+      "table-footer",
+    );
+    expect(screen.getByText("1.200 €").getAttribute("data-slot")).toBe("table-number");
+  });
+});
 
-it('provides semantic empty and loading rows', () => {
+it("provides semantic empty and loading rows", () => {
   render(
     <Table>
       <TableBody>
@@ -58,7 +58,7 @@ it('provides semantic empty and loading rows', () => {
         <TableLoading colSpan={2} />
       </TableBody>
     </Table>,
-  )
-  expect(screen.getByText('No hay resultados.').closest('td')?.getAttribute('colspan')).toBe('2')
-  expect(screen.getByText('Cargando…').closest('tr')?.getAttribute('aria-busy')).toBe('true')
-})
+  );
+  expect(screen.getByText("No hay resultados.").closest("td")?.getAttribute("colspan")).toBe("2");
+  expect(screen.getByText("Cargando…").closest("tr")?.getAttribute("aria-busy")).toBe("true");
+});

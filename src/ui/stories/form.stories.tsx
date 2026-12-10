@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Field, FieldDescription, FieldError, FieldLabel } from '../field/field'
-import { Input } from '../input/input'
-import { Textarea } from '../textarea/textarea'
+import { Field, FieldDescription, FieldError, FieldLabel } from "../field/field";
+import { Input } from "../input/input";
+import { Textarea } from "../textarea/textarea";
 
-const meta = { title: 'Patterns/Form States' } satisfies Meta
-export default meta
-type Story = StoryObj<typeof meta>
+const meta = { title: "Patterns/Form States" } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const TextInput: Story = {
   render: () => (
@@ -16,7 +16,7 @@ export const TextInput: Story = {
       <FieldDescription>Se mostrará a los miembros del equipo.</FieldDescription>
     </Field>
   ),
-}
+};
 
 export const Invalid: Story = {
   render: () => (
@@ -26,7 +26,7 @@ export const Invalid: Story = {
       <FieldError>Introduce un email válido.</FieldError>
     </Field>
   ),
-}
+};
 
 export const Multiline: Story = {
   render: () => (
@@ -35,4 +35,4 @@ export const Multiline: Story = {
       <Textarea id="description" placeholder="Añade contexto útil" />
     </Field>
   ),
-}
+};

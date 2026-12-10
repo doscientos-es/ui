@@ -1,15 +1,15 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button } from '../button/button'
-import { Kbd, KbdGroup } from '../kbd/kbd'
-import { Popover } from '../popover/popover'
-import { Separator } from '../separator/separator'
-import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from '../tabs/tabs'
-import { Tooltip } from '../tooltip/tooltip'
+import { Button } from "../button/button";
+import { Kbd, KbdGroup } from "../kbd/kbd";
+import { Popover } from "../popover/popover";
+import { Separator } from "../separator/separator";
+import { Tabs, TabsContent, TabsList, TabsPanels, TabsTrigger } from "../tabs/tabs";
+import { Tooltip } from "../tooltip/tooltip";
 
-const meta = { title: 'Patterns/Navigation' } satisfies Meta
-export default meta
-type Story = StoryObj<typeof meta>
+const meta = { title: "Patterns/Navigation" } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const TabsPattern: Story = {
   render: () => (
@@ -24,7 +24,7 @@ export const TabsPattern: Story = {
       </TabsPanels>
     </Tabs>
   ),
-}
+};
 
 export const Overlays: Story = {
   render: () => (
@@ -37,7 +37,7 @@ export const Overlays: Story = {
       </Popover>
     </div>
   ),
-}
+};
 
 export const DividerAndShortcut: Story = {
   render: () => (
@@ -45,7 +45,7 @@ export const DividerAndShortcut: Story = {
       <p className="text-sm">Guarda los cambios</p>
       <Separator />
       <p className="flex items-center justify-between text-sm">
-        Abrir búsqueda{' '}
+        Abrir búsqueda{" "}
         <KbdGroup>
           <Kbd>⌘</Kbd>
           <Kbd>K</Kbd>
@@ -53,4 +53,4 @@ export const DividerAndShortcut: Story = {
       </p>
     </div>
   ),
-}
+};

@@ -1,12 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { Funnel, Plus } from 'lucide-react'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { Funnel, Plus } from "lucide-react";
 
-import { Button } from '../button/button'
-import { Input } from '../input/input'
-import { Toolbar, ToolbarGroup, ToolbarSpacer } from './toolbar'
-const meta = { title: 'Application/Toolbar', component: Toolbar } satisfies Meta<typeof Toolbar>
-export default meta
-type Story = StoryObj<typeof meta>
+import { Button } from "../button/button";
+import { Input } from "../input/input";
+import { Toolbar, ToolbarGroup, ToolbarSpacer } from "./toolbar";
+const meta = { title: "Application/Toolbar", component: Toolbar } satisfies Meta<typeof Toolbar>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   render: () => (
     <Toolbar aria-label="Acciones de clientes">
@@ -24,4 +24,4 @@ export const Default: Story = {
       </ToolbarGroup>
     </Toolbar>
   ),
-}
+};

@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState, type FormEvent } from 'react'
-import { expect, userEvent, within } from 'storybook/test'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState, type FormEvent } from "react";
+import { expect, userEvent, within } from "storybook/test";
 
-import { Button } from '../button/button'
-import { Card, CardContent } from '../card/card'
-import { FormRow } from '../form-row/form-row'
-import { Input } from '../input/input'
+import { Button } from "../button/button";
+import { Card, CardContent } from "../card/card";
+import { FormRow } from "../form-row/form-row";
+import { Input } from "../input/input";
 import {
   PageHeader,
   PageStack,
@@ -13,37 +13,37 @@ import {
   SectionHeaderDescription,
   SectionHeaderHeading,
   SectionHeaderTitle,
-} from '../page-header/page-header'
+} from "../page-header/page-header";
 
 const meta = {
-  title: 'Application/Recipes/Settings form',
-  tags: ['test:ui'],
+  title: "Application/Recipes/Settings form",
+  tags: ["test:ui"],
   parameters: {
     docs: {
-      description: { component: 'Formulario con validación y guardado local de ejemplo, sin API.' },
+      description: { component: "Formulario con validación y guardado local de ejemplo, sin API." },
     },
   },
-} satisfies Meta
+} satisfies Meta;
 
-export default meta
-type Story = StoryObj<typeof meta>
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 function SettingsForm() {
-  const [name, setName] = useState('Estudio Doscientos')
-  const [error, setError] = useState<string>()
-  const [savedName, setSavedName] = useState<string>()
+  const [name, setName] = useState("Estudio Doscientos");
+  const [error, setError] = useState<string>();
+  const [savedName, setSavedName] = useState<string>();
 
   function save(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault()
-    const trimmed = name.trim()
+    event.preventDefault();
+    const trimmed = name.trim();
     if (!trimmed) {
-      setError('Introduce un nombre.')
-      setSavedName(undefined)
-      return
+      setError("Introduce un nombre.");
+      setSavedName(undefined);
+      return;
     }
-    setName(trimmed)
-    setError(undefined)
-    setSavedName(trimmed)
+    setName(trimmed);
+    setError(undefined);
+    setSavedName(trimmed);
   }
 
   return (
@@ -72,8 +72,8 @@ function SettingsForm() {
                   name="name"
                   value={name}
                   onChange={(event) => {
-                    setName(event.target.value)
-                    setSavedName(undefined)
+                    setName(event.target.value);
+                    setSavedName(undefined);
                   }}
                 />
               )}
@@ -86,21 +86,21 @@ function SettingsForm() {
         </CardContent>
       </Card>
     </PageStack>
-  )
+  );
 }
 
 export const Ajustes: Story = {
   render: () => <SettingsForm />,
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const input = canvas.getByRole('textbox', { name: /Nombre del espacio/ })
-    await userEvent.clear(input)
-    await userEvent.click(canvas.getByRole('button', { name: 'Guardar cambios' }))
-    await expect(canvas.getByRole('alert')).toHaveTextContent('Introduce un nombre.')
-    await expect(input).toHaveAttribute('aria-invalid', 'true')
-    await userEvent.type(input, 'Nuevo espacio')
-    await userEvent.click(canvas.getByRole('button', { name: 'Guardar cambios' }))
-    await expect(canvas.getByRole('status')).toHaveTextContent('Cambios guardados: Nuevo espacio.')
-    await expect(input).not.toHaveAttribute('aria-invalid')
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole("textbox", { name: /Nombre del espacio/ });
+    await userEvent.clear(input);
+    await userEvent.click(canvas.getByRole("button", { name: "Guardar cambios" }));
+    await expect(canvas.getByRole("alert")).toHaveTextContent("Introduce un nombre.");
+    await expect(input).toHaveAttribute("aria-invalid", "true");
+    await userEvent.type(input, "Nuevo espacio");
+    await userEvent.click(canvas.getByRole("button", { name: "Guardar cambios" }));
+    await expect(canvas.getByRole("status")).toHaveTextContent("Cambios guardados: Nuevo espacio.");
+    await expect(input).not.toHaveAttribute("aria-invalid");
   },
-}
+};

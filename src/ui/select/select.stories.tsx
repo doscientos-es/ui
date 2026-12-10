@@ -1,6 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
-import { expect, userEvent, within } from 'storybook/test'
+import type { Meta, StoryObj } from "@storybook/react-vite";
+import { useState } from "react";
+import { expect, userEvent, within } from "storybook/test";
 
 import {
   Select,
@@ -10,25 +10,25 @@ import {
   SelectList,
   SelectTrigger,
   SelectValue,
-} from './select'
+} from "./select";
 
 const priorities = [
-  { id: 'low', name: 'Baja' },
-  { id: 'medium', name: 'Media' },
-  { id: 'high', name: 'Alta' },
-]
+  { id: "low", name: "Baja" },
+  { id: "medium", name: "Media" },
+  { id: "high", name: "Alta" },
+];
 
 const meta = {
-  title: 'Components/Forms/Select',
+  title: "Components/Forms/Select",
   component: Select,
-  tags: ['test:ui'],
-} satisfies Meta<typeof Select>
-export default meta
-type Story = StoryObj<typeof meta>
+  tags: ["test:ui"],
+} satisfies Meta<typeof Select>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: function Render() {
-    const [value, setValue] = useState<string | number | null>('medium')
+    const [value, setValue] = useState<string | number | null>("medium");
     return (
       <SelectField
         label="Prioridad"
@@ -40,21 +40,21 @@ export const Default: Story = {
         onChange={setValue}
         className="w-72"
       />
-    )
+    );
   },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const page = within(canvasElement.ownerDocument.body)
-    const trigger = canvas.getByRole('button', { name: /Prioridad/ })
-    await userEvent.click(trigger)
-    await userEvent.click(page.getByRole('option', { name: 'Alta' }))
-    await expect(trigger).toHaveTextContent('Alta')
+    const canvas = within(canvasElement);
+    const page = within(canvasElement.ownerDocument.body);
+    const trigger = canvas.getByRole("button", { name: /Prioridad/ });
+    await userEvent.click(trigger);
+    await userEvent.click(page.getByRole("option", { name: "Alta" }));
+    await expect(trigger).toHaveTextContent("Alta");
   },
-}
+};
 
 export const Composed: Story = {
   render: function Render() {
-    const [value, setValue] = useState<string | number | null>('medium')
+    const [value, setValue] = useState<string | number | null>("medium");
     return (
       <Select aria-label="Prioridad" value={value} onChange={setValue} className="w-72">
         <SelectTrigger>
@@ -70,15 +70,15 @@ export const Composed: Story = {
           </SelectList>
         </SelectContent>
       </Select>
-    )
+    );
   },
   play: async ({ canvasElement }) => {
-    const canvas = within(canvasElement)
-    const page = within(canvasElement.ownerDocument.body)
-    const trigger = canvas.getByRole('button')
+    const canvas = within(canvasElement);
+    const page = within(canvasElement.ownerDocument.body);
+    const trigger = canvas.getByRole("button");
 
-    await userEvent.click(trigger)
-    await userEvent.click(page.getByRole('option', { name: 'Alta' }))
-    await expect(trigger).toHaveTextContent('Alta')
+    await userEvent.click(trigger);
+    await userEvent.click(page.getByRole("option", { name: "Alta" }));
+    await expect(trigger).toHaveTextContent("Alta");
   },
-}
+};

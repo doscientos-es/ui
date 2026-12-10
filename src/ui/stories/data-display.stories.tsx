@@ -1,14 +1,21 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Badge } from '../badge/badge'
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../card/card'
-import { EmptyState, EmptyStateDescription, EmptyStateTitle } from '../empty-state/empty-state'
-import { Skeleton } from '../skeleton/skeleton'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../table/table'
+import { Badge } from "../badge/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "../card/card";
+import { EmptyState, EmptyStateDescription, EmptyStateTitle } from "../empty-state/empty-state";
+import { Skeleton } from "../skeleton/skeleton";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "../table/table";
 
-const meta = { title: 'Patterns/Data Display' } satisfies Meta
-export default meta
-type Story = StoryObj<typeof meta>
+const meta = { title: "Patterns/Data Display" } satisfies Meta;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const CardPattern: Story = {
   render: () => (
@@ -23,7 +30,7 @@ export const CardPattern: Story = {
       <CardFooter className="text-muted-foreground text-sm">Facturación mensual</CardFooter>
     </Card>
   ),
-}
+};
 
 export const TablePattern: Story = {
   render: () => (
@@ -53,7 +60,7 @@ export const TablePattern: Story = {
       </TableBody>
     </Table>
   ),
-}
+};
 
 export const EmptyAndLoading: Story = {
   render: () => (
@@ -69,4 +76,4 @@ export const EmptyAndLoading: Story = {
       </div>
     </div>
   ),
-}
+};

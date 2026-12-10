@@ -1,24 +1,24 @@
-import { render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 
 import {
   DataViewState,
   DataViewStateActions,
   DataViewStateDescription,
   DataViewStateTitle,
-} from '../data-view-state/data-view-state'
+} from "../data-view-state/data-view-state";
 import {
   DescriptionDetails,
   DescriptionItem,
   DescriptionList,
   DescriptionTerm,
-} from '../description-list/description-list'
-import { ActiveFilters, FilterBar, FilterChip } from '../filter-bar/filter-bar'
-import { MetricGrid } from '../metric-grid/metric-grid'
-import { SelectionToolbar } from '../selection-toolbar/selection-toolbar'
+} from "../description-list/description-list";
+import { ActiveFilters, FilterBar, FilterChip } from "../filter-bar/filter-bar";
+import { MetricGrid } from "../metric-grid/metric-grid";
+import { SelectionToolbar } from "../selection-toolbar/selection-toolbar";
 
-describe('application patterns', () => {
-  it('preserves filter, selection, detail, state and metric semantics', () => {
+describe("application patterns", () => {
+  it("preserves filter, selection, detail, state and metric semantics", () => {
     render(
       <>
         <FilterBar>
@@ -40,12 +40,12 @@ describe('application patterns', () => {
         </DataViewState>
         <MetricGrid>Contenido</MetricGrid>
       </>,
-    )
+    );
 
-    expect(screen.getByLabelText('Filtros activos')).not.toBeNull()
-    expect(screen.getByRole('status').textContent).toContain('2 seleccionados')
-    expect(screen.getByText('Cliente').tagName).toBe('DT')
-    expect(screen.getByRole('heading', { name: 'Sin resultados' })).toBeTruthy()
-    expect(screen.getByText('Contenido').closest('[data-slot="metric-grid"]')).not.toBeNull()
-  })
-})
+    expect(screen.getByLabelText("Filtros activos")).not.toBeNull();
+    expect(screen.getByRole("status").textContent).toContain("2 seleccionados");
+    expect(screen.getByText("Cliente").tagName).toBe("DT");
+    expect(screen.getByRole("heading", { name: "Sin resultados" })).toBeTruthy();
+    expect(screen.getByText("Contenido").closest('[data-slot="metric-grid"]')).not.toBeNull();
+  });
+});

@@ -1,43 +1,43 @@
-import { useId, type ComponentPropsWithRef } from 'react'
+import { useId, type ComponentPropsWithRef } from "react";
 
-import { cn } from '../../lib/cn'
-import { useUiMessages } from '../ui-messages/ui-messages'
+import { cn } from "../../lib/cn";
+import { useUiMessages } from "../ui-messages/ui-messages";
 
-type SpinnerSize = 'sm' | 'default' | 'md' | 'lg'
-type SpinnerSpeed = 'slow' | 'normal' | 'fast'
+type SpinnerSize = "sm" | "default" | "md" | "lg";
+type SpinnerSpeed = "slow" | "normal" | "fast";
 
 const sizeClasses: Record<SpinnerSize, string> = {
-  sm: 'size-4',
-  default: 'size-5',
-  md: 'size-6',
-  lg: 'size-8',
-}
+  sm: "size-4",
+  default: "size-5",
+  md: "size-6",
+  lg: "size-8",
+};
 
 const speedClasses: Record<SpinnerSpeed, string> = {
-  slow: 'motion-safe:animate-[spin_2s_linear_infinite]',
-  normal: 'motion-safe:animate-spin',
-  fast: 'motion-safe:animate-[spin_0.5s_linear_infinite]',
-}
+  slow: "motion-safe:animate-[spin_2s_linear_infinite]",
+  normal: "motion-safe:animate-spin",
+  fast: "motion-safe:animate-[spin_0.5s_linear_infinite]",
+};
 
-export type SpinnerProps = Omit<ComponentPropsWithRef<'output'>, 'children'> & {
+export type SpinnerProps = Omit<ComponentPropsWithRef<"output">, "children"> & {
   /** Accessible text announced while the related content is loading. */
-  label?: string
+  label?: string;
   /** Visual scale of the indicator. */
-  size?: SpinnerSize
+  size?: SpinnerSize;
   /** Rotation speed of the indicator. */
-  speed?: SpinnerSpeed
-}
+  speed?: SpinnerSpeed;
+};
 
 /** Compact loading status that respects the user's reduced-motion preference. */
 export function Spinner({
   className,
   label,
-  size = 'md',
-  speed = 'normal',
+  size = "md",
+  speed = "normal",
   ...props
 }: SpinnerProps) {
-  const id = useId()
-  const { common } = useUiMessages()
+  const id = useId();
+  const { common } = useUiMessages();
 
   return (
     <output
@@ -45,11 +45,11 @@ export function Spinner({
       data-size={size}
       data-slot="spinner"
       {...props}
-      className={cn('inline-flex shrink-0', sizeClasses[size], className)}
+      className={cn("inline-flex shrink-0", sizeClasses[size], className)}
     >
       <svg
         aria-hidden="true"
-        className={cn('size-full', speedClasses[speed])}
+        className={cn("size-full", speedClasses[speed])}
         focusable="false"
         viewBox="0 0 24 24"
       >
@@ -77,5 +77,5 @@ export function Spinner({
         </g>
       </svg>
     </output>
-  )
+  );
 }

@@ -1,14 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react-vite'
+import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Separator } from './separator'
+import { Separator } from "./separator";
 
 const meta = {
-  title: 'Components/Layout/Separator',
+  title: "Components/Layout/Separator",
   component: Separator,
-  tags: ['test:ui'],
-} satisfies Meta<typeof Separator>
-export default meta
-type Story = StoryObj<typeof meta>
+  tags: ["test:ui"],
+} satisfies Meta<typeof Separator>;
+export default meta;
+type Story = StoryObj<typeof meta>;
 
 export const Horizontal: Story = {
   render: () => (
@@ -18,7 +18,7 @@ export const Horizontal: Story = {
       <p className="text-muted-foreground text-sm">Preferencias de facturación y acceso.</p>
     </div>
   ),
-}
+};
 export const Vertical: Story = {
   render: () => (
     <div className="flex h-5 items-center gap-3 text-sm">
@@ -29,4 +29,4 @@ export const Vertical: Story = {
       <span>Facturación</span>
     </div>
   ),
-}
+};
