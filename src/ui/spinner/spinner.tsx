@@ -1,6 +1,7 @@
 import { useId, type ComponentPropsWithRef } from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 type SpinnerSize = 'sm' | 'default' | 'md' | 'lg'
 type SpinnerSpeed = 'slow' | 'normal' | 'fast'
@@ -30,16 +31,17 @@ export type SpinnerProps = Omit<ComponentPropsWithRef<'output'>, 'children'> & {
 /** Compact loading status that respects the user's reduced-motion preference. */
 export function Spinner({
   className,
-  label = 'Cargando',
+  label,
   size = 'md',
   speed = 'normal',
   ...props
 }: SpinnerProps) {
   const id = useId()
+  const { common } = useUiMessages()
 
   return (
     <output
-      aria-label={label}
+      aria-label={label ?? common.loading}
       data-size={size}
       data-slot="spinner"
       {...props}

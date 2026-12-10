@@ -15,6 +15,7 @@ import {
   InputGroupButton,
   InputGroupInput,
 } from '../input-group/input-group'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type SearchFieldProps = Omit<AriaSearchFieldProps, 'children' | 'className'> & {
   label?: ReactNode
@@ -33,19 +34,20 @@ export function SearchField({
   description,
   errorMessage,
   placeholder,
-  clearLabel = 'Borrar búsqueda',
+  clearLabel,
   className,
   inputClassName,
   inputRef,
   ...props
 }: SearchFieldProps) {
+  const { common, searchField } = useUiMessages()
   return (
     <AriaSearchField
       {...props}
       aria-label={
         label
           ? undefined
-          : (props['aria-label'] ?? (props['aria-labelledby'] ? undefined : 'Buscar'))
+          : (props['aria-label'] ?? (props['aria-labelledby'] ? undefined : common.search))
       }
       className={cn('flex w-full min-w-0 flex-col gap-1.5', className)}
     >
@@ -63,7 +65,7 @@ export function SearchField({
             />
             {!isEmpty && !isDisabled && !isReadOnly && (
               <InputGroupAddon align="inline-end">
-                <InputGroupButton size="icon-sm" aria-label={clearLabel}>
+                <InputGroupButton size="icon-sm" aria-label={clearLabel ?? searchField.clear}>
                   <X aria-hidden="true" />
                 </InputGroupButton>
               </InputGroupAddon>

@@ -1,6 +1,7 @@
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type AppShellBreakpoint = 'sm' | 'md' | 'lg'
 
@@ -44,7 +45,7 @@ export function AppShellSidebar({ className, width = 'default', ...props }: AppS
       data-slot="app-shell-sidebar"
       data-width={width}
       className={cn(
-        'shrink-0 border-r border-border bg-sidebar text-sidebar-foreground',
+        'border-border bg-sidebar text-sidebar-foreground shrink-0 border-r',
         className,
       )}
       {...props}
@@ -64,10 +65,11 @@ export function AppShellSidebarHeader({ className, ...props }: React.ComponentPr
 }
 
 export function AppShellSidebarContent({ className, ...props }: React.ComponentProps<'nav'>) {
+  const { appShell } = useUiMessages()
   return (
     <nav
       data-slot="app-shell-sidebar-content"
-      aria-label="Navegación principal"
+      aria-label={appShell.mainNavigation}
       className={cn('min-h-0 flex-1 overflow-y-auto px-3 py-1', className)}
       {...props}
     />
@@ -79,7 +81,7 @@ export function AppShellSidebarFooter({ className, ...props }: React.ComponentPr
     <div
       data-slot="app-shell-sidebar-footer"
       className={cn(
-        'mt-auto flex shrink-0 flex-col gap-1 border-t border-border/70 px-3 py-4',
+        'border-border/70 mt-auto flex shrink-0 flex-col gap-1 border-t px-3 py-4',
         className,
       )}
       {...props}
@@ -95,7 +97,7 @@ export function AppShellHeader({ className, ...props }: React.ComponentProps<'he
   return (
     <header
       data-slot="app-shell-header"
-      className={cn('border-b border-border bg-background px-4', className)}
+      className={cn('border-border bg-background border-b px-4', className)}
       {...props}
     />
   )
@@ -126,7 +128,7 @@ export function AppShellMobileHeader({ className, ...props }: React.ComponentPro
     <header
       data-slot="app-shell-mobile-header"
       className={cn(
-        'h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-3',
+        'border-border bg-background h-14 shrink-0 items-center gap-2 border-b px-3',
         className,
       )}
       {...props}

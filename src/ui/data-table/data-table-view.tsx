@@ -15,22 +15,10 @@ import {
   TableRow,
   type TableProps,
 } from '../table/table'
+import { useUiMessages, type UiMessages } from '../ui-messages/ui-messages'
 import type { DataTableInstance } from './use-data-table'
 
-export type DataTableLabels = {
-  pagination: string
-  previous: string
-  next: string
-  page: (page: number, pageCount: number | null) => string
-}
-
-const defaultLabels: DataTableLabels = {
-  pagination: 'Paginación',
-  previous: 'Anterior',
-  next: 'Siguiente',
-  page: (page, pageCount) =>
-    pageCount === null ? `Página ${page}` : `Página ${page} de ${pageCount}`,
-}
+export type DataTableLabels = UiMessages['dataTable']
 
 export type DataTableProps<T extends RowData> = Omit<TableProps, 'children' | 'aria-busy'> & {
   table: DataTableInstance<T>
@@ -54,6 +42,7 @@ export function DataTable<T extends RowData>({
   renderPagination,
   ...props
 }: DataTableProps<T>) {
+  const { dataTable } = useUiMessages()
   const rows = table.getRowModel().rows
   const colSpan = Math.max(1, table.getVisibleLeafColumns().length)
 
@@ -119,7 +108,7 @@ export function DataTable<T extends RowData>({
       {renderPagination ? (
         renderPagination(table)
       ) : (
-        <DataTablePagination table={table} labels={{ ...defaultLabels, ...labels }} />
+        <DataTablePagination table={table} labels={{ ...dataTable, ...labels }} />
       )}
     </>
   )

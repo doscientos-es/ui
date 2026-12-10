@@ -2,6 +2,7 @@ import type * as React from 'react'
 
 import { AlertDialog, AlertDialogFooter } from '../alert-dialog/alert-dialog'
 import { Button } from '../button/button'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 /* oxlint-disable jsx-a11y/no-autofocus -- Focus the safe action inside a focus-managed confirmation modal, not on page load. */
 
@@ -24,13 +25,14 @@ export function ConfirmDialog({
   onOpenChange,
   title,
   description,
-  confirmLabel = 'Confirmar',
-  cancelLabel = 'Cancelar',
+  confirmLabel,
+  cancelLabel,
   destructive = false,
   isPending = false,
   pendingLabel,
   onConfirm,
 }: ConfirmDialogProps) {
+  const { common } = useUiMessages()
   return (
     <AlertDialog
       open={open}
@@ -47,7 +49,7 @@ export function ConfirmDialog({
           isDisabled={isPending}
           onPress={() => onOpenChange(false)}
         >
-          {cancelLabel}
+          {cancelLabel ?? common.cancel}
         </Button>
         <Button
           variant={destructive ? 'destructive' : 'default'}
@@ -55,7 +57,7 @@ export function ConfirmDialog({
           pendingLabel={pendingLabel}
           onPress={onConfirm}
         >
-          {confirmLabel}
+          {confirmLabel ?? common.confirm}
         </Button>
       </AlertDialogFooter>
     </AlertDialog>

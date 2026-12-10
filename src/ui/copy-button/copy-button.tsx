@@ -3,6 +3,7 @@ import type * as React from 'react'
 
 import { useClipboard } from '../../hooks/use-clipboard'
 import { Button, type ButtonProps } from '../button/button'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type CopyButtonProps = Omit<ButtonProps, 'children' | 'onPress'> & {
   value: string
@@ -17,15 +18,16 @@ export type CopyButtonProps = Omit<ButtonProps, 'children' | 'onPress'> & {
 export function CopyButton({
   value,
   children,
-  copiedLabel = 'Copiado',
+  copiedLabel,
   resetMs,
   onCopied,
   onCopyError,
   ...props
 }: CopyButtonProps) {
+  const { copyButton } = useUiMessages()
   const { copy, status } = useClipboard({ resetMs, onError: onCopyError })
   const copied = status === 'copied'
-  const label = copied ? copiedLabel : (children ?? 'Copiar')
+  const label = copied ? (copiedLabel ?? copyButton.copied) : (children ?? copyButton.copy)
 
   return (
     <Button

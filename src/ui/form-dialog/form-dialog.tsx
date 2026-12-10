@@ -14,6 +14,7 @@ import { ConfirmDialog } from '../confirm-dialog/confirm-dialog'
 import { DialogContent, DialogFooter, DialogRoot, type DialogSize } from '../dialog/dialog'
 import { OverlayHeader } from '../overlay-header'
 import { SubmitButton } from '../submit-button/submit-button'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type FormDialogProps = {
   open: boolean
@@ -56,8 +57,8 @@ export function FormDialog({
   description,
   children,
   onSubmit,
-  submitLabel = 'Guardar',
-  cancelLabel = 'Cancelar',
+  submitLabel: submitLabelProp,
+  cancelLabel: cancelLabelProp,
   pendingLabel,
   isPending = false,
   isSubmitDisabled = false,
@@ -69,6 +70,9 @@ export function FormDialog({
   isDismissable = false,
   formProps,
 }: FormDialogProps) {
+  const { common, formDialog } = useUiMessages()
+  const submitLabel = submitLabelProp ?? formDialog.submit
+  const cancelLabel = cancelLabelProp ?? common.cancel
   const [discardOpen, setDiscardOpen] = useState(false)
 
   useEffect(() => {
@@ -139,13 +143,10 @@ export function FormDialog({
       <ConfirmDialog
         open={open && isDirty && !isPending && discardOpen}
         onOpenChange={setDiscardOpen}
-        title={discardConfirmation?.title ?? '¿Descartar los cambios?'}
-        description={
-          discardConfirmation?.description ??
-          'Los cambios de este formulario todavía no se han guardado.'
-        }
-        confirmLabel={discardConfirmation?.confirmLabel ?? 'Descartar cambios'}
-        cancelLabel={discardConfirmation?.cancelLabel ?? 'Seguir editando'}
+        title={discardConfirmation?.title ?? formDialog.discardTitle}
+        description={discardConfirmation?.description ?? formDialog.discardDescription}
+        confirmLabel={discardConfirmation?.confirmLabel ?? formDialog.discardConfirm}
+        cancelLabel={discardConfirmation?.cancelLabel ?? formDialog.discardCancel}
         destructive
         onConfirm={() => {
           if (isPending) return

@@ -2,6 +2,7 @@ import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
 import { Button } from '../button/button'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 /** Flexible toolbar container for filter controls and active-filter chips. */
 export function FilterBar({ className, ...props }: React.ComponentProps<'div'>) {
@@ -29,11 +30,12 @@ export function FilterGroup({ className, ...props }: React.ComponentProps<'div'>
 
 /** Labels a group of currently active filters for assistive technology. */
 export function ActiveFilters({ className, ...props }: React.ComponentProps<'div'>) {
+  const { filterBar } = useUiMessages()
   return (
     <div
       role="group"
       data-slot="active-filters"
-      aria-label="Filtros activos"
+      aria-label={filterBar.active}
       className={cn('flex flex-wrap items-center gap-1.5', className)}
       {...props}
     />
@@ -49,11 +51,16 @@ export function FilterChip({
   children: React.ReactNode
   onRemove: () => void
 }) {
+  const { filterBar } = useUiMessages()
   return (
     <Button
       size="sm"
       variant="outline"
-      aria-label={typeof children === 'string' ? `Quitar filtro: ${children}` : 'Quitar filtro'}
+      aria-label={
+        typeof children === 'string'
+          ? filterBar.removeNamedFilter(children)
+          : filterBar.removeFilter
+      }
       onPress={onRemove}
       {...props}
     >

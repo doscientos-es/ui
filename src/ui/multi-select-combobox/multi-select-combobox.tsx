@@ -15,6 +15,7 @@ import {
   ComboboxValue,
   type ComboboxFilterMode,
 } from '../combobox/combobox'
+import { useUiMessages } from '../ui-messages/ui-messages'
 import { MultiSelectTags, type SelectionItem } from './multi-select-tags'
 
 export type MultiSelectComboboxProps<T extends object> = Omit<
@@ -46,11 +47,11 @@ export function MultiSelectCombobox<T extends object>({
   label,
   description,
   errorMessage,
-  placeholder = 'Buscar…',
-  emptyState = 'No hay resultados.',
+  placeholder,
+  emptyState,
   filterMode = 'fuzzy',
-  selectedLabel = 'Opciones seleccionadas',
-  removeLabel = 'Quitar',
+  selectedLabel,
+  removeLabel,
   className,
   inputValue: controlledInputValue,
   defaultInputValue,
@@ -58,6 +59,7 @@ export function MultiSelectCombobox<T extends object>({
   defaultFilter,
   ...props
 }: MultiSelectComboboxProps<T>) {
+  const { common, multiSelect } = useUiMessages()
   const [internalInputValue, setInternalInputValue] = useState(defaultInputValue ?? '')
   const inputValue = controlledInputValue ?? internalInputValue
   const options = useMemo(() => {
@@ -98,15 +100,15 @@ export function MultiSelectCombobox<T extends object>({
       }
     >
       {label && <Label className="text-foreground text-sm font-medium">{label}</Label>}
-      <ComboboxInput placeholder={placeholder} />
+      <ComboboxInput placeholder={placeholder ?? `${common.search}…`} />
       <ComboboxValue<SelectionItem<T>>>
         {(valueProps) => (
           <MultiSelectTags
             {...valueProps}
             locked={locked}
             isDisabled={props.isDisabled}
-            selectedLabel={selectedLabel}
-            removeLabel={removeLabel}
+            selectedLabel={selectedLabel ?? multiSelect.selected}
+            removeLabel={removeLabel ?? multiSelect.remove}
           />
         )}
       </ComboboxValue>
@@ -119,7 +121,9 @@ export function MultiSelectCombobox<T extends object>({
       <ComboboxContent>
         <ComboboxList<SelectionItem<T>>
           emptyState={
-            <p className="text-muted-foreground px-3 py-7 text-center text-sm">{emptyState}</p>
+            <p className="text-muted-foreground px-3 py-7 text-center text-sm">
+              {emptyState ?? common.noResults}
+            </p>
           }
         >
           {(option) => (

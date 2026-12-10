@@ -3,6 +3,7 @@ import { Autocomplete, TextField, type ListBoxItemRenderProps } from 'react-aria
 
 import { cn } from '../../lib/cn'
 import { CommandInput, CommandItem, CommandList } from '../command/command'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type GlobalSearchItem = { id: string; title: string }
 
@@ -37,13 +38,13 @@ export function GlobalSearch<T extends GlobalSearchItem>({
   onQueryChange,
   onAction,
   label,
-  resultsLabel = 'Resultados de búsqueda',
+  resultsLabel,
   placeholder,
   focusOnMount,
   maxLength,
   loading = false,
-  loadingMessage = 'Buscando…',
-  emptyMessage = 'No hay coincidencias.',
+  loadingMessage,
+  emptyMessage,
   status,
   feedback,
   leading,
@@ -51,7 +52,8 @@ export function GlobalSearch<T extends GlobalSearchItem>({
   fieldClassName,
   resultsClassName,
 }: GlobalSearchProps<T>) {
-  const message = loading ? loadingMessage : status
+  const { globalSearch } = useUiMessages()
+  const message = loading ? (loadingMessage ?? globalSearch.searching) : status
   const inputRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -86,13 +88,13 @@ export function GlobalSearch<T extends GlobalSearchItem>({
           {message}
         </output>
         <CommandList
-          aria-label={resultsLabel}
+          aria-label={resultsLabel ?? globalSearch.results}
           className="max-h-none overflow-visible"
           items={items}
           renderEmptyState={() =>
             loading ? null : (
               <div className="text-muted-foreground px-4 py-10 text-center text-sm">
-                {emptyMessage}
+                {emptyMessage ?? globalSearch.empty}
               </div>
             )
           }

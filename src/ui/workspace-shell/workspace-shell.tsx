@@ -20,6 +20,7 @@ import {
   MobileNavigationButton,
   MobileNavigationItem,
 } from '../mobile-navigation/mobile-navigation'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type WorkspaceNavItem = {
   /** Stable key. */
@@ -93,13 +94,15 @@ export function WorkspaceShell({
   sidebarFooter,
   mobileHeaderActions,
   onSearch,
-  searchLabel = 'Buscar',
+  searchLabel: searchLabelProp,
   searchShortcut = 'Ctrl K',
   mobileItemIds,
   mobileLimit = 4,
   className,
   children,
 }: WorkspaceShellProps) {
+  const { common, workspaceShell } = useUiMessages()
+  const searchLabel = searchLabelProp ?? common.search
   const all = groups.flatMap((group) => group.items)
   const mobileItems = mobileItemIds
     ? mobileItemIds.flatMap((id) => all.find((item) => item.id === id) ?? [])
@@ -152,7 +155,7 @@ export function WorkspaceShell({
         </AppShellContent>
       </AppShellMain>
 
-      <MobileNavigation className="md:hidden" aria-label="Navegación móvil">
+      <MobileNavigation className="md:hidden" aria-label={workspaceShell.mobileNavigation}>
         {mobileItems.map((item) => (
           <MobileNavigationItem
             key={item.id}
@@ -166,7 +169,7 @@ export function WorkspaceShell({
           <MobileNavigationButton
             icon={<Search />}
             label={searchLabel}
-            aria-label="Buscar y ver todas las secciones"
+            aria-label={workspaceShell.searchAll}
             aria-haspopup="dialog"
             onPress={onSearch}
           />

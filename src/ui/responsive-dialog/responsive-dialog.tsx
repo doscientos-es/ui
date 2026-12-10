@@ -63,7 +63,7 @@ function ResponsiveDialogSurface({
   headerClassName,
   children,
   className,
-  closeLabel = 'Cerrar',
+  closeLabel,
   expandLabel,
   peekHeight,
   preventDismissal = false,

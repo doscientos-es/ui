@@ -3,6 +3,7 @@ import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
 import { Card, CardAction, CardContent, CardFooter, CardHeader } from '../card/card'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type MetricCardProps = Omit<React.ComponentProps<typeof Card>, 'children'> & {
   /** Short name of the metric. */
@@ -45,9 +46,10 @@ export function MetricCard({
   trend,
   delta,
   loading = false,
-  loadingLabel = 'Cargando métrica',
+  loadingLabel,
   ...props
 }: MetricCardProps) {
+  const { metricCard } = useUiMessages()
   const support =
     footer ??
     (delta || description ? (
@@ -120,7 +122,7 @@ export function MetricCard({
           {loading ? (
             <span
               data-slot="metric-card-loading"
-              aria-label={loadingLabel}
+              aria-label={loadingLabel ?? metricCard.loading}
               className="bg-muted block h-8 w-28 animate-pulse rounded-lg motion-reduce:animate-none"
             />
           ) : (

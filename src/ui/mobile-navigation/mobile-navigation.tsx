@@ -2,6 +2,7 @@ import type * as React from 'react'
 import { Button as AriaButton, Link as AriaLink, composeRenderProps } from 'react-aria-components'
 
 import { cn } from '../../lib/cn'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type MobileNavigationProps = React.ComponentProps<'nav'> & {
   /** Keeps the navigation visible at the bottom of its nearest scrolling container. */
@@ -10,17 +11,18 @@ export type MobileNavigationProps = React.ComponentProps<'nav'> & {
 
 /** Bottom navigation landmark optimized for compact application layouts. */
 export function MobileNavigation({
-  'aria-label': ariaLabel = 'Navegación principal',
+  'aria-label': ariaLabel,
   className,
   sticky = true,
   children,
   ...props
 }: MobileNavigationProps) {
+  const { appShell } = useUiMessages()
   return (
     <nav
       data-slot="mobile-navigation"
       data-sticky={sticky || undefined}
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? appShell.mainNavigation}
       className={cn(
         'border-border/80 bg-background/95 text-foreground supports-backdrop-filter:bg-background/80 z-40 w-full border-t pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgb(0_0_0/0.08)] backdrop-blur-xl',
         sticky && 'sticky bottom-0',

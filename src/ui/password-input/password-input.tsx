@@ -8,6 +8,7 @@ import {
   InputGroupInput,
 } from '../input-group/input-group'
 import { type InputProps } from '../input/input'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type PasswordInputProps = Omit<InputProps, 'type'> & {
   /** Optional consumer-owned password feedback, such as a requirements indicator. */
@@ -22,6 +23,7 @@ export function PasswordInput({
   readOnly,
   ...props
 }: PasswordInputProps) {
+  const { passwordInput } = useUiMessages()
   const [isVisible, setIsVisible] = useState(false)
 
   return (
@@ -36,7 +38,7 @@ export function PasswordInput({
       {indicator ? <InputGroupAddon align="inline-end">{indicator}</InputGroupAddon> : null}
       <InputGroupAddon align="inline-end">
         <InputGroupButton
-          aria-label={isVisible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
+          aria-label={isVisible ? passwordInput.hide : passwordInput.show}
           aria-pressed={isVisible}
           isDisabled={disabled}
           onPress={() => setIsVisible((visible) => !visible)}

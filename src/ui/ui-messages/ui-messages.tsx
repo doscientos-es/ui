@@ -29,16 +29,16 @@ export type UiMessages = {
     page: (page: number, pageCount: number | null) => string
   }
   metricCard: { loading: string }
-  multiSelect: { placeholder: string; remove: string }
+  multiSelect: { selected: string; remove: string }
   searchField: { clear: string }
   table: { loading: string }
   workspaceShell: { mobileNavigation: string; searchAll: string }
   appShell: { mainNavigation: string }
   copyButton: { copy: string; copied: string }
-  filterBar: { removeFilter: string; removeNamedFilter: (name: string) => string }
-  globalSearch: { empty: string }
+  filterBar: { active: string; removeFilter: string; removeNamedFilter: (name: string) => string }
+  globalSearch: { results: string; searching: string; empty: string }
   passwordInput: { show: string; hide: string }
-  sidebar: { toggle: string }
+  sidebar: { toggle: string; collapse: string; expand: string }
 }
 
 export type UiMessagesOverride = { [Group in keyof UiMessages]?: Partial<UiMessages[Group]> }
@@ -69,7 +69,7 @@ export const defaultUiMessages: UiMessages = {
       pageCount === null ? `Página ${page}` : `Página ${page} de ${pageCount}`,
   },
   metricCard: { loading: 'Cargando métrica' },
-  multiSelect: { placeholder: 'Buscar…', remove: 'Quitar' },
+  multiSelect: { selected: 'Opciones seleccionadas', remove: 'Quitar' },
   searchField: { clear: 'Borrar búsqueda' },
   table: { loading: 'Cargando…' },
   workspaceShell: {
@@ -79,12 +79,21 @@ export const defaultUiMessages: UiMessages = {
   appShell: { mainNavigation: 'Navegación principal' },
   copyButton: { copy: 'Copiar', copied: 'Copiado' },
   filterBar: {
+    active: 'Filtros activos',
     removeFilter: 'Quitar filtro',
     removeNamedFilter: (name) => `Quitar filtro: ${name}`,
   },
-  globalSearch: { empty: 'No hay coincidencias.' },
+  globalSearch: {
+    results: 'Resultados de búsqueda',
+    searching: 'Buscando…',
+    empty: 'No hay coincidencias.',
+  },
   passwordInput: { show: 'Mostrar contraseña', hide: 'Ocultar contraseña' },
-  sidebar: { toggle: 'Alternar navegación' },
+  sidebar: {
+    toggle: 'Alternar navegación',
+    collapse: 'Colapsar navegación',
+    expand: 'Expandir navegación',
+  },
 }
 
 /** Overlays `override` on `base` one group at a time, so a partial group keeps its other texts. */
