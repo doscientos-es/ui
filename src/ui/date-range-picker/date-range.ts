@@ -1,3 +1,9 @@
+import {
+  dateRangeLabels,
+  type DateRangePresetKey,
+  type DateRangePresetLabels,
+} from './date-range-labels'
+
 export type DateRangePreset = { label: string; start: string; end: string }
 
 // Date-only values represent local calendar days, not UTC timestamps.
@@ -27,7 +33,11 @@ function moveDays(value: string, days: number): string {
   return dateValue(date)
 }
 
-export function dateRangePresets(today: string): DateRangePreset[] {
+export function dateRangePresets(
+  today: string,
+  labels: DateRangePresetLabels = dateRangeLabels('es-ES').presets,
+  keys?: readonly DateRangePresetKey[],
+): DateRangePreset[] {
   const monday = moveDays(today, -((calendarDate(today).getDay() + 6) % 7))
   const firstDay = `${today.slice(0, 7)}-01`
   const nextMonth = calendarDate(firstDay)
@@ -35,13 +45,17 @@ export function dateRangePresets(today: string): DateRangePreset[] {
   const lastMonthEnd = moveDays(firstDay, -1)
   const yesterday = moveDays(today, -1)
 
-  return [
-    { label: 'Hoy', start: today, end: today },
-    { label: 'Ayer', start: yesterday, end: yesterday },
-    { label: 'Esta semana', start: monday, end: moveDays(monday, 6) },
-    { label: 'Semana pasada', start: moveDays(monday, -7), end: moveDays(monday, -1) },
-    { label: 'La semana que viene', start: moveDays(monday, 7), end: moveDays(monday, 13) },
-    { label: 'Este mes', start: firstDay, end: moveDays(dateValue(nextMonth), -1) },
-    { label: 'Mes pasado', start: `${lastMonthEnd.slice(0, 7)}-01`, end: lastMonthEnd },
-  ]
+  const all: Record<DateRangePresetKey, Omit<DateRangePreset, 'label'>> = {
+    today: { start: today, end: today },
+    yesterday: { start: yesterday, end: yesterday },
+    thisWeek: { start: monday, end: moveDays(monday, 6) },
+    lastWeek: { start: moveDays(monday, -7), end: moveDays(monday, -1) },
+    nextWeek: { start: moveDays(monday, 7), end: moveDays(monday, 13) },
+    thisMonth: { start: firstDay, end: moveDays(dateValue(nextMonth), -1) },
+    lastMonth: { start: `${lastMonthEnd.slice(0, 7)}-01`, end: lastMonthEnd },
+  }
+  return (keys ?? (Object.keys(labels) as DateRangePresetKey[])).map((key) => ({
+    ...all[key],
+    label: labels[key],
+  }))
 }

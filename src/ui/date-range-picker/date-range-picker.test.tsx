@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { DateRangeCalendar } from './date-range-picker'
+import { DateRangeCalendar, DateRangePicker } from './date-range-picker'
 
 function Fixture({ start = '', end = '' }: { start?: string; end?: string }) {
   const [range, setRange] = useState({ start, end })
@@ -59,5 +59,50 @@ describe('DateRangeCalendar', () => {
     await userEvent.click(day)
     expect(screen.getByRole('button', { name: /31 de diciembre.*rango de un día/ })).toBeTruthy()
     expect(onSubmit).not.toHaveBeenCalled()
+  })
+})
+
+describe('Date range localization', () => {
+  it('lets the app rename shortcuts and the calendar controls independently', async () => {
+    const onChange = vi.fn()
+    render(
+      <DateRangeCalendar
+        start=""
+        end=""
+        locale="ca-ES"
+        label="Període"
+        today="2026-04-17"
+        presetKeys={['nextWeek', 'today']}
+        presetLabels={{ nextWeek: 'Proper torn' }}
+        labels={{ nextMonth: 'Mes posterior', shortcuts: 'Dreceres de període' }}
+        onChange={onChange}
+      />,
+    )
+    const shortcuts = within(screen.getByRole('group', { name: 'Dreceres de període' }))
+    const buttons = shortcuts.getAllByRole('button')
+    expect(buttons.map((button) => button.textContent?.trim())).toEqual(['Proper torn', 'Avui'])
+    expect(screen.getByRole('button', { name: 'Mes posterior' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /17.*abril.*avui/i })).toBeTruthy()
+
+    await userEvent.click(shortcuts.getByRole('button', { name: 'Proper torn' }))
+    expect(onChange).toHaveBeenCalledWith('2026-04-20', '2026-04-26')
+  })
+
+  it('localizes a single open bound and the reset icon in the closed input', () => {
+    render(
+      <DateRangePicker
+        start="2026-04-17"
+        end=""
+        locale="en-GB"
+        label="Reporting period"
+        allowOpenEnd
+        labels={{ noEnd: 'No deadline', clear: 'Reset period' }}
+        onChange={vi.fn()}
+      />,
+    )
+    expect(
+      screen.getByRole('button', { name: /Reporting period.*17 Apr 2026.*No deadline/ }),
+    ).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Reset period' })).toBeTruthy()
   })
 })

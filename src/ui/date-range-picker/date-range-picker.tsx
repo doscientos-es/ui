@@ -9,10 +9,10 @@ import {
   ChevronUp,
   X,
 } from 'lucide-react'
-import { useId, useRef, useState } from 'react'
+import { useId, useMemo, useRef, useState } from 'react'
 import { Dialog } from 'react-aria-components'
 import { DayPicker, getDefaultClassNames, type DayPickerProps } from 'react-day-picker'
-import { es } from 'react-day-picker/locale'
+import { ca, enUS, es } from 'react-day-picker/locale'
 
 import { cn } from '../../lib/cn'
 import { Button } from '../button/button'
@@ -25,8 +25,19 @@ import {
   selectRangeDay,
   type DateRangePreset,
 } from './date-range'
+import {
+  dateRangeLabels,
+  type DateRangePickerLabels,
+  type DateRangePresetKey,
+  type DateRangePresetLabels,
+} from './date-range-labels'
 
 export type { DateRangePreset } from './date-range'
+export type {
+  DateRangePickerLabels,
+  DateRangePresetKey,
+  DateRangePresetLabels,
+} from './date-range-labels'
 
 export type DateRangePickerProps = {
   /** Local `YYYY-MM-DD`, or an empty string if there is no start. */
@@ -39,38 +50,84 @@ export type DateRangePickerProps = {
   allowOpenEnd?: boolean
   /** Override the local day used by the calendar and the default shortcuts. */
   today?: string
-  /** Replace the default Spanish shortcuts; pass [] to hide them. */
+  /** BCP 47 locale used for dates and the built-in Spanish, Catalan or English copy. */
+  locale?: string
+  /** Override visible and screen-reader labels in the app. */
+  labels?: Partial<DateRangePickerLabels>
+  /** Override the text of the built-in shortcuts without reimplementing date arithmetic. */
+  presetLabels?: Partial<DateRangePresetLabels>
+  /** Choose and order the built-in shortcuts, or pass [] to hide them. */
+  presetKeys?: readonly DateRangePresetKey[]
+  /** Provide custom shortcuts; takes precedence over presetKeys and presetLabels. */
   presets?: readonly DateRangePreset[]
+  /** Override the formatted text in the trigger (including open bounds). */
+  formatSummary?: (range: { start: string; end: string }) => string
 }
 
-const dateFormat = new Intl.DateTimeFormat('es-ES', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-})
-const fullDateFormat = new Intl.DateTimeFormat('es-ES', { dateStyle: 'full' })
+function useDateRangeLocale({
+  locale = 'es-ES',
+  labels,
+  presetLabels,
+}: Pick<DateRangePickerProps, 'locale' | 'labels' | 'presetLabels'>) {
+  return useMemo(() => {
+    const language = locale.split('-')[0]?.toLowerCase()
+    const messages = dateRangeLabels(locale, labels, presetLabels)
+    const format = (options: Intl.DateTimeFormatOptions) =>
+      new Intl.DateTimeFormat(locale, { ...options, calendar: 'gregory' })
+    const dateFormat = format({
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    })
+    const fullDate = format({ dateStyle: 'full' })
+    const month = format({ month: 'long', year: 'numeric' })
+    const weekday = format({ weekday: 'long' })
+    const shortWeekday = format({ weekday: 'short' })
+    const day = format({ day: 'numeric' })
+    const calendarLabels: DayPickerProps['labels'] = {
+      labelNav: () => messages.navigation,
+      labelGrid: (date) => month.format(date),
+      labelWeekday: (date) => weekday.format(date),
+      labelPrevious: () => messages.previousMonth,
+      labelNext: () => messages.nextMonth,
+      labelDayButton: (date, modifiers) =>
+        [
+          fullDate.format(date),
+          modifiers.today && messages.today,
+          modifiers.range_start && modifiers.range_end
+            ? messages.singleDay
+            : modifiers.range_start || modifiers.openRangeStart
+              ? messages.rangeStart
+              : modifiers.range_end || modifiers.openRangeEnd
+                ? messages.rangeEnd
+                : modifiers.selected && messages.selected,
+        ]
+          .filter(Boolean)
+          .join(', '),
+    }
+
+    return {
+      lang: locale,
+      messages,
+      dateFormat,
+      calendarLocale: language === 'ca' ? ca : language === 'en' ? enUS : es,
+      calendarLabels,
+      formatters:
+        language === 'es'
+          ? undefined
+          : {
+              formatCaption: (date: Date) => month.format(date),
+              formatWeekdayName: (date: Date) => shortWeekday.format(date),
+              formatDay: (date: Date) => day.format(date),
+            },
+    }
+  }, [locale, labels, presetLabels])
+}
+
 // Isolate from the default DayPicker stylesheet used by some consumers.
 const calendarClassNames = Object.fromEntries(
   Object.entries(getDefaultClassNames()).map(([key, name]) => [key, `dsc-${name}`]),
 )
-const calendarLabels: DayPickerProps['labels'] = {
-  labelPrevious: () => 'Mes anterior',
-  labelNext: () => 'Mes siguiente',
-  labelDayButton: (date, modifiers) =>
-    [
-      fullDateFormat.format(date),
-      modifiers.today && 'hoy',
-      modifiers.range_start && modifiers.range_end
-        ? 'rango de un día'
-        : modifiers.range_start || modifiers.openRangeStart
-          ? 'inicio del rango'
-          : modifiers.range_end || modifiers.openRangeEnd
-            ? 'fin del rango'
-            : modifiers.selected && 'seleccionado',
-    ]
-      .filter(Boolean)
-      .join(', '),
-}
 
 const calendarComponents: DayPickerProps['components'] = {
   Chevron: ({ className, orientation }) => {
@@ -87,7 +144,17 @@ const calendarComponents: DayPickerProps['components'] = {
   },
 }
 
-function Boundary({ label, value, empty }: { label: string; value: string; empty: string }) {
+function Boundary({
+  label,
+  value,
+  empty,
+  dateFormat,
+}: {
+  label: string
+  value: string
+  empty: string
+  dateFormat: Intl.DateTimeFormat
+}) {
   return (
     <div>
       <dt>{label}</dt>
@@ -100,7 +167,8 @@ function Boundary({ label, value, empty }: { label: string; value: string; empty
 
 /** Inline range selection for filters and custom overlays. Changes are emitted as you select. */
 export function DateRangeCalendar(props: DateRangePickerProps) {
-  return <DateRangeContent {...props} />
+  const localization = useDateRangeLocale(props)
+  return <DateRangeContent {...props} localization={localization} />
 }
 
 function DateRangeContent({
@@ -111,9 +179,16 @@ function DateRangeContent({
   allowOpenStart = false,
   allowOpenEnd = false,
   today = dateValue(new Date()),
-  presets = dateRangePresets(today),
+  presets,
+  presetKeys,
   onDone,
-}: DateRangePickerProps & { onDone?: () => void }) {
+  localization,
+}: DateRangePickerProps & {
+  onDone?: () => void
+  localization: ReturnType<typeof useDateRangeLocale>
+}) {
+  const { messages, dateFormat, calendarLabels, calendarLocale, lang, formatters } = localization
+  const shortcuts = presets ?? dateRangePresets(today, messages.presets, presetKeys)
   const [month, setMonth] = useState(() => calendarDate(start || end || today))
   const selected =
     start || end
@@ -124,20 +199,27 @@ function DateRangeContent({
     <fieldset
       data-slot="date-range-calendar"
       data-layout={onDone ? 'popover' : 'inline'}
+      lang={lang}
       aria-label={label}
     >
       <dl className="sr-only" aria-live="polite">
-        <Boundary label="Desde" value={start} empty={end ? 'Sin inicio' : 'Sin seleccionar'} />
         <Boundary
-          label="Hasta"
+          label={messages.from}
+          value={start}
+          empty={end ? messages.noStart : messages.unselected}
+          dateFormat={dateFormat}
+        />
+        <Boundary
+          label={messages.to}
           value={end}
-          empty={start && allowOpenEnd ? 'Sin fin' : 'Sin seleccionar'}
+          empty={start && allowOpenEnd ? messages.noEnd : messages.unselected}
+          dateFormat={dateFormat}
         />
       </dl>
-      <div className="dsc-range-layout" data-has-presets={presets.length > 0}>
-        {presets.length > 0 && (
-          <fieldset className="dsc-range-presets" aria-label="Atajos de fecha">
-            {presets.map((preset) => {
+      <div className="dsc-range-layout" data-has-presets={shortcuts.length > 0}>
+        {shortcuts.length > 0 && (
+          <fieldset className="dsc-range-presets" aria-label={messages.shortcuts}>
+            {shortcuts.map((preset) => {
               const active = preset.start === start && preset.end === end
               return (
                 <Button
@@ -165,9 +247,10 @@ function DateRangeContent({
         <div className="dsc-range-main">
           <DayPicker
             mode="range"
-            locale={es}
+            locale={calendarLocale}
             weekStartsOn={1}
-            lang="es"
+            lang={lang}
+            {...(formatters ? { formatters } : {})}
             navLayout="around"
             showOutsideDays
             month={month}
@@ -187,16 +270,16 @@ function DateRangeContent({
             }}
           />
           <p data-slot="date-range-instructions" className="sr-only" aria-live="polite">
-            {start && !end
-              ? 'Elige el último día. Repite el primero para un solo día.'
-              : 'Elige el inicio y el fin del rango.'}
+            {start && !end ? messages.lastDayHint : messages.firstDayHint}
           </p>
         </div>
       </div>
       {(start || end || onDone) && (
         <div className="dsc-range-footer">
           <div className="dsc-range-actions">
-            {!onDone && (start || end) && <ClearDates onClear={() => onChange('', '')} />}
+            {!onDone && (start || end) && (
+              <ClearDates label={messages.clear} onClear={() => onChange('', '')} />
+            )}
             {allowOpenStart && start && (
               <Button
                 type="button"
@@ -205,7 +288,7 @@ function DateRangeContent({
                 className="dsc-range-action text-muted-foreground"
                 onPress={() => onChange('', end || start)}
               >
-                Filtrar solo hasta
+                {messages.onlyBefore}
               </Button>
             )}
             {allowOpenEnd && start && end && (
@@ -216,13 +299,13 @@ function DateRangeContent({
                 className="dsc-range-action text-muted-foreground"
                 onPress={() => onChange(start, '')}
               >
-                {allowOpenStart ? 'Filtrar solo desde' : 'Dejar fin desconocido'}
+                {allowOpenStart ? messages.onlyAfter : messages.unknownEnd}
               </Button>
             )}
           </div>
           {onDone && (
             <Button type="button" size="sm" className="dsc-range-action" onPress={onDone}>
-              Listo
+              {messages.done}
             </Button>
           )}
         </div>
@@ -231,15 +314,23 @@ function DateRangeContent({
   )
 }
 
-function ClearDates({ onClear, className }: { onClear: () => void; className?: string }) {
+function ClearDates({
+  label,
+  onClear,
+  className,
+}: {
+  label: string
+  onClear: () => void
+  className?: string
+}) {
   return (
-    <Tooltip label="Limpiar fechas">
+    <Tooltip label={label}>
       <Button
         type="button"
         variant="ghost"
         size="icon-sm"
         className={cn('dsc-range-clear text-muted-foreground', className)}
-        aria-label="Limpiar fechas"
+        aria-label={label}
         onPress={onClear}
       >
         <X aria-hidden="true" className="size-3.5" />
@@ -254,23 +345,28 @@ export function DateRangePicker(props: DateRangePickerProps) {
   const labelId = useId()
   const valueId = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const { start, end, label } = props
+  const { start, end, label, allowOpenStart, allowOpenEnd, formatSummary } = props
+  const localization = useDateRangeLocale(props)
+  const { messages, dateFormat } = localization
   const hasSelection = Boolean(start || end)
   const from = start ? dateFormat.format(calendarDate(start)) : ''
   const to = end ? dateFormat.format(calendarDate(end)) : ''
-  const summary =
+  const defaultSummary =
     from && to
       ? start === end
         ? from
         : `${from} – ${to}`
       : from
-        ? `Desde ${from}`
+        ? allowOpenEnd && !allowOpenStart
+          ? `${from} – ${messages.noEnd}`
+          : `${messages.from} ${from}`
         : to
-          ? `Hasta ${to}`
-          : 'Selecciona fechas'
+          ? `${messages.to} ${to}`
+          : messages.empty
+  const summary = formatSummary?.({ start: from, end: to }) ?? defaultSummary
 
   return (
-    <div data-slot="date-range-picker" className="grid min-w-0 gap-1.5">
+    <div data-slot="date-range-picker" lang={localization.lang} className="grid min-w-0 gap-1.5">
       <span id={labelId} className="text-sm font-medium">
         {label}
       </span>
@@ -281,7 +377,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
           placement="bottom start"
           className={cn(
             'dsc-range-popover bg-card p-0',
-            props.presets?.length === 0 && 'dsc-range-popover--calendar-only',
+            (props.presets ?? props.presetKeys)?.length === 0 && 'dsc-range-popover--calendar-only',
           )}
           trigger={
             <Button
@@ -311,11 +407,16 @@ export function DateRangePicker(props: DateRangePickerProps) {
           }
         >
           <Dialog aria-label={label} className="outline-none">
-            <DateRangeContent {...props} onDone={() => setIsOpen(false)} />
+            <DateRangeContent
+              {...props}
+              localization={localization}
+              onDone={() => setIsOpen(false)}
+            />
           </Dialog>
         </Popover>
         {hasSelection && (
           <ClearDates
+            label={messages.clear}
             className="dsc-range-trigger-clear"
             onClear={() => {
               props.onChange('', '')

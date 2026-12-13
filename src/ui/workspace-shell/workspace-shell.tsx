@@ -150,7 +150,11 @@ export function WorkspaceShell({
       </AppShellMobileHeader>
 
       <AppShellMain className="min-h-0 min-w-0 flex-1 overflow-y-auto">
-        <AppShellContent id="main-content" tabIndex={-1} className="mx-auto max-w-6xl p-4 md:p-6">
+        <AppShellContent
+          id="main-content"
+          tabIndex={0}
+          className="focus-visible:outline-ring mx-auto max-w-6xl p-4 focus-visible:outline-2 focus-visible:-outline-offset-2 md:p-6"
+        >
           {children}
         </AppShellContent>
       </AppShellMain>
