@@ -17,7 +17,7 @@ describe('ToastProvider', () => {
         <span>Contenido</span>
       </ToastProvider>,
     )
-    expect(screen.getByTestId('sileo-toaster').getAttribute('data-position')).toBeNull()
+    expect(screen.getByTestId('sileo-toaster').getAttribute('data-position')).toBe('bottom-right')
     expect(screen.getByTestId('sileo-toaster').getAttribute('data-fill')).toBe(
       'var(--ui-secondary)',
     )

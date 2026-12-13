@@ -31,7 +31,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
 }
 
 /** Viewport that renders notifications created with {@link toast}. */
-export function Toaster({ position }: { position?: ToastPosition }) {
+export function Toaster({ position = 'bottom-right' }: { position?: ToastPosition }) {
   return <SileoToaster position={position} options={{ fill: 'var(--ui-secondary)' }} />
 }
 

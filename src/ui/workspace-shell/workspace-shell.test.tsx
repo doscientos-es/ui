@@ -28,6 +28,13 @@ function renderShell(props: Partial<React.ComponentProps<typeof WorkspaceShell>>
 }
 
 describe('WorkspaceShell', () => {
+  it('lets keyboard users focus the scroll region even when its content is static', () => {
+    renderShell()
+    expect(screen.getByText('Contenido').closest('#main-content')?.getAttribute('tabindex')).toBe(
+      '0',
+    )
+  })
+
   it('shows every destination in the sidebar and only four plus search in the phone bar', () => {
     renderShell({ onSearch: () => {} })
 
