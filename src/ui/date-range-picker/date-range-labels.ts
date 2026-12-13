@@ -14,6 +14,9 @@ export type DateRangePickerLabels = {
   previousMonth: string
   nextMonth: string
   navigation: string
+  monthDropdown?: string
+  yearDropdown?: string
+  singleDayHint?: string
   firstDayHint: string
   lastDayHint: string
   today: string
@@ -34,7 +37,9 @@ export type DateRangePresetKey =
 
 export type DateRangePresetLabels = Record<DateRangePresetKey, string>
 
-const spanish: DateRangePickerLabels = {
+type CompleteDateRangePickerLabels = Required<DateRangePickerLabels>
+
+const spanish: CompleteDateRangePickerLabels = {
   from: 'Desde',
   to: 'Hasta',
   empty: 'Selecciona fechas',
@@ -50,6 +55,9 @@ const spanish: DateRangePickerLabels = {
   previousMonth: 'Mes anterior',
   nextMonth: 'Mes siguiente',
   navigation: 'Navegación del calendario',
+  monthDropdown: 'Mes',
+  yearDropdown: 'Año',
+  singleDayHint: 'Elige un día.',
   firstDayHint: 'Elige el inicio y el fin del rango.',
   lastDayHint: 'Elige el último día. Repite el primero para un solo día.',
   today: 'hoy',
@@ -59,7 +67,7 @@ const spanish: DateRangePickerLabels = {
   selected: 'seleccionado',
 }
 
-const catalan: DateRangePickerLabels = {
+const catalan: CompleteDateRangePickerLabels = {
   from: 'Des de',
   to: 'Fins a',
   empty: 'Selecciona les dates',
@@ -75,6 +83,9 @@ const catalan: DateRangePickerLabels = {
   previousMonth: 'Mes anterior',
   nextMonth: 'Mes següent',
   navigation: 'Navegació del calendari',
+  monthDropdown: 'Mes',
+  yearDropdown: 'Any',
+  singleDayHint: 'Tria un dia.',
   firstDayHint: 'Tria l’inici i la fi del període.',
   lastDayHint: 'Tria l’últim dia. Repeteix el primer per seleccionar un sol dia.',
   today: 'avui',
@@ -84,7 +95,7 @@ const catalan: DateRangePickerLabels = {
   selected: 'seleccionat',
 }
 
-const english: DateRangePickerLabels = {
+const english: CompleteDateRangePickerLabels = {
   from: 'From',
   to: 'Until',
   empty: 'Select dates',
@@ -100,6 +111,9 @@ const english: DateRangePickerLabels = {
   previousMonth: 'Previous month',
   nextMonth: 'Next month',
   navigation: 'Calendar navigation',
+  monthDropdown: 'Month',
+  yearDropdown: 'Year',
+  singleDayHint: 'Choose a day.',
   firstDayHint: 'Choose the start and end dates.',
   lastDayHint: 'Choose the last day. Choose the first day again for a single day.',
   today: 'today',

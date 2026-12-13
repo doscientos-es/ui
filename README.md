@@ -94,6 +94,13 @@ tooltip y accesible por teclado. No aparece con `isDisabled` o `isReadOnly`.
 />
 ```
 
+Para fechas acotadas (por ejemplo, solicitudes), `minDate` y `maxDate` son límites
+incluidos: deshabilitan días y atajos fuera de rango. `defaultMonth` permite abrir
+en un mes distinto de hoy. Usa `monthYearSelect` junto a esos límites para
+mostrar saltos directos de mes y año. `selectionMode="day"` guarda ambos límites
+al elegir un día; los atajos pueden seguir configurando rangos. Ambos componentes
+aceptan `isDisabled` para bloquear cambios y conservar la selección visible.
+
 Los proyectos pueden definir los tokens semánticos en `:root` o `.dark` para aplicar la marca del cliente; no deben modificar los componentes. `@doscientos/ui` no sobrescribe esos tokens y usa los valores del tema del backoffice como fallback cuando falte alguno.
 
 Además de los tokens shadcn habituales, el paquete expone capas de producto para evitar
