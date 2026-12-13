@@ -67,7 +67,7 @@ export const Calendar: Story = {
 }
 
 export const Popover: Story = {
-  args: { start: '', end: '' },
+  args: { start: '', end: '', clearable: true },
   render: (args) => (
     <div className="w-full max-w-72">
       <Example key={`${args.start}/${args.end}/${args.today}`} {...args} />
@@ -108,14 +108,34 @@ export const Popover: Story = {
     await waitFor(() => expect(dialog).not.toBeInTheDocument())
     await expect(trigger).toHaveFocus()
     await expect(trigger).toHaveAccessibleName(/13 abr 2026.*19 abr 2026/)
-    await userEvent.click(canvas.getByRole('button', { name: 'Limpiar fechas' }))
+    const clear = canvas.getByRole('button', { name: 'Limpiar fechas' })
+    const field = trigger.getBoundingClientRect()
+    const addon = clear.getBoundingClientRect()
+    await expect(clear.parentElement).toBe(trigger.parentElement)
+    await expect(addon.top).toBeGreaterThanOrEqual(field.top)
+    await expect(addon.bottom).toBeLessThanOrEqual(field.bottom)
+    await expect(addon.right).toBeLessThanOrEqual(field.right)
+    await expect(addon.left).toBeGreaterThanOrEqual(field.left + field.width / 2)
+    await expect(Number.parseFloat(getComputedStyle(trigger).paddingInlineEnd)).toBeGreaterThan(
+      addon.width,
+    )
+    if (
+      canvasElement.ownerDocument.defaultView?.matchMedia('(pointer: coarse), (width < 40rem)')
+        .matches
+    ) {
+      await expect(addon.width).toBeGreaterThanOrEqual(44)
+      await expect(addon.height).toBeGreaterThanOrEqual(44)
+    }
+    await userEvent.click(clear)
     await expect(trigger).toHaveAccessibleName(/Selecciona fechas/)
     await expect(trigger).toHaveFocus()
+    await expect(page.queryByRole('dialog')).toBeNull()
   },
 }
 
 export const WithSelection: Story = {
   render: Popover.render,
+  args: { clearable: true },
 }
 
 export const CalendarOnly: Story = {

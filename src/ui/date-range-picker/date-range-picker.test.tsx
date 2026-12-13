@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { DateRangeCalendar, DateRangePicker } from './date-range-picker'
+import { DateRangeCalendar, DateRangePicker, type DateRangePickerProps } from './date-range-picker'
 
 function Fixture({ start = '', end = '' }: { start?: string; end?: string }) {
   const [range, setRange] = useState({ start, end })
@@ -88,7 +88,7 @@ describe('Date range localization', () => {
     expect(onChange).toHaveBeenCalledWith('2026-04-20', '2026-04-26')
   })
 
-  it('localizes a single open bound and the reset icon in the closed input', () => {
+  it('localizes a single open bound and the opt-in reset icon in the closed input', () => {
     render(
       <DateRangePicker
         start="2026-04-17"
@@ -96,6 +96,7 @@ describe('Date range localization', () => {
         locale="en-GB"
         label="Reporting period"
         allowOpenEnd
+        clearable
         labels={{ noEnd: 'No deadline', clear: 'Reset period' }}
         onChange={vi.fn()}
       />,
@@ -104,5 +105,80 @@ describe('Date range localization', () => {
       screen.getByRole('button', { name: /Reporting period.*17 Apr 2026.*No deadline/ }),
     ).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Reset period' })).toBeTruthy()
+  })
+})
+
+describe('DateRangePicker clear action', () => {
+  const selected: DateRangePickerProps = {
+    start: '2026-04-17',
+    end: '2026-04-20',
+    label: 'Fechas',
+    onChange: () => {},
+  }
+
+  it('requires opt-in and does not render for an empty range', () => {
+    const { rerender } = render(<DateRangePicker {...selected} />)
+
+    expect(screen.queryByRole('button', { name: 'Limpiar fechas' })).toBeNull()
+    rerender(<DateRangePicker {...selected} start="" end="" clearable />)
+    expect(screen.queryByRole('button', { name: 'Limpiar fechas' })).toBeNull()
+  })
+
+  it.each([
+    ['2026-04-17', '2026-04-20'],
+    ['2026-04-17', ''],
+    ['', '2026-04-20'],
+  ])('clears %s to %s by keyboard, without opening or submitting', async (start, end) => {
+    const user = userEvent.setup()
+    const onChange = vi.fn()
+    const onSubmit = vi.fn((event: React.FormEvent) => event.preventDefault())
+
+    function Form() {
+      const [range, setRange] = useState({ start, end })
+      return (
+        <form onSubmit={onSubmit}>
+          <DateRangePicker
+            {...selected}
+            {...range}
+            clearable
+            allowOpenStart
+            allowOpenEnd
+            onChange={(nextStart, nextEnd) => {
+              onChange(nextStart, nextEnd)
+              setRange({ start: nextStart, end: nextEnd })
+            }}
+          />
+        </form>
+      )
+    }
+
+    render(<Form />)
+    const trigger = screen.getByRole('button', { name: /^Fechas/ })
+    const clear = screen.getByRole('button', { name: 'Limpiar fechas' })
+    expect(trigger.parentElement).toBe(clear.parentElement)
+    expect(clear.getAttribute('aria-haspopup')).toBeNull()
+    await user.tab()
+    expect(document.activeElement).toBe(trigger)
+    await user.tab()
+    expect(document.activeElement).toBe(clear)
+    await user.keyboard('{Enter}')
+
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('', '')
+    expect(onSubmit).not.toHaveBeenCalled()
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Limpiar fechas' })).toBeNull()
+    expect(document.activeElement).toBe(trigger)
+  })
+
+  it.each(['isDisabled', 'isReadOnly'] as const)('does not clear or open when %s', async (prop) => {
+    const onChange = vi.fn()
+    render(<DateRangePicker {...selected} onChange={onChange} clearable {...{ [prop]: true }} />)
+
+    expect(screen.queryByRole('button', { name: 'Limpiar fechas' })).toBeNull()
+    const trigger: HTMLButtonElement = screen.getByRole('button', { name: /^Fechas/ })
+    expect(trigger.disabled).toBe(true)
+    await userEvent.click(trigger)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(onChange).not.toHaveBeenCalled()
   })
 })

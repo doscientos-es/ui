@@ -39,7 +39,7 @@ export type {
   DateRangePresetLabels,
 } from './date-range-labels'
 
-export type DateRangePickerProps = {
+type DateRangeCalendarProps = {
   /** Local `YYYY-MM-DD`, or an empty string if there is no start. */
   start: string
   /** Inclusive local `YYYY-MM-DD`, or an empty string if there is no end. */
@@ -62,6 +62,15 @@ export type DateRangePickerProps = {
   presets?: readonly DateRangePreset[]
   /** Override the formatted text in the trigger (including open bounds). */
   formatSummary?: (range: { start: string; end: string }) => string
+}
+
+export type DateRangePickerProps = DateRangeCalendarProps & {
+  /** Show a clear action inside the closed field when it has a value. */
+  clearable?: boolean
+  /** Disable the field and all its actions. */
+  isDisabled?: boolean
+  /** Display the current dates without allowing edits. */
+  isReadOnly?: boolean
 }
 
 function useDateRangeLocale({
@@ -166,7 +175,7 @@ function Boundary({
 }
 
 /** Inline range selection for filters and custom overlays. Changes are emitted as you select. */
-export function DateRangeCalendar(props: DateRangePickerProps) {
+export function DateRangeCalendar(props: DateRangeCalendarProps) {
   const localization = useDateRangeLocale(props)
   return <DateRangeContent {...props} localization={localization} />
 }
@@ -183,7 +192,7 @@ function DateRangeContent({
   presetKeys,
   onDone,
   localization,
-}: DateRangePickerProps & {
+}: DateRangeCalendarProps & {
   onDone?: () => void
   localization: ReturnType<typeof useDateRangeLocale>
 }) {
@@ -345,10 +354,23 @@ export function DateRangePicker(props: DateRangePickerProps) {
   const labelId = useId()
   const valueId = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
-  const { start, end, label, allowOpenStart, allowOpenEnd, formatSummary } = props
+  const {
+    start,
+    end,
+    label,
+    allowOpenStart,
+    allowOpenEnd,
+    formatSummary,
+    clearable = false,
+    isDisabled = false,
+    isReadOnly = false,
+  } = props
   const localization = useDateRangeLocale(props)
   const { messages, dateFormat } = localization
   const hasSelection = Boolean(start || end)
+  const locked = isDisabled || isReadOnly
+  const showClear = clearable && hasSelection && !locked
+  if (locked && isOpen) setIsOpen(false)
   const from = start ? dateFormat.format(calendarDate(start)) : ''
   const to = end ? dateFormat.format(calendarDate(end)) : ''
   const defaultSummary =
@@ -372,7 +394,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
       </span>
       <div className="dsc-range-trigger-field">
         <Popover
-          isOpen={isOpen}
+          isOpen={isOpen && !locked}
           onOpenChange={setIsOpen}
           placement="bottom start"
           className={cn(
@@ -384,9 +406,10 @@ export function DateRangePicker(props: DateRangePickerProps) {
               type="button"
               variant="outline"
               ref={triggerRef}
+              isDisabled={locked}
               className={cn(
-                'w-full min-w-0 justify-start',
-                hasSelection && 'dsc-range-trigger-selected',
+                'dsc-range-trigger w-full min-w-0 justify-start',
+                showClear && 'pe-(--dsc-range-clear-padding)',
               )}
               aria-labelledby={`${labelId} ${valueId}`}
             >
@@ -394,7 +417,7 @@ export function DateRangePicker(props: DateRangePickerProps) {
               <span id={valueId} className="min-w-0 flex-1 truncate text-left">
                 {summary}
               </span>
-              {!hasSelection && (
+              {!showClear && !locked && (
                 <ChevronDown
                   aria-hidden="true"
                   className={cn(
@@ -414,11 +437,12 @@ export function DateRangePicker(props: DateRangePickerProps) {
             />
           </Dialog>
         </Popover>
-        {hasSelection && (
+        {showClear && (
           <ClearDates
             label={messages.clear}
             className="dsc-range-trigger-clear"
             onClear={() => {
+              setIsOpen(false)
               props.onChange('', '')
               triggerRef.current?.focus()
             }}

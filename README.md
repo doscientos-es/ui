@@ -76,6 +76,10 @@ cambiar el texto de los atajos con `presetLabels` y elegir su orden con `presetK
 Para otros idiomas, proporciona tus traducciones con esas mismas props. `formatSummary`
 permite personalizar la frase del campo: recibe los dos límites ya formateados.
 
+`clearable` añade una cruz al campo del selector cuando contiene al menos una fecha.
+Limpia el rango sin abrir el calendario y usa `labels.clear` como texto visible en el
+tooltip y accesible por teclado. No aparece con `isDisabled` o `isReadOnly`.
+
 ```tsx
 <DateRangePicker
   label="Període de l’informe"
@@ -83,6 +87,7 @@ permite personalizar la frase del campo: recibe los dos límites ya formateados.
   start={start}
   end={end}
   onChange={setRange}
+  clearable
   labels={{ empty: 'Tria un període', done: 'Aplica' }}
   presetKeys={['today', 'thisWeek', 'thisMonth']}
   presetLabels={{ thisMonth: 'Mes en curs' }}

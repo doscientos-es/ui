@@ -224,32 +224,39 @@
 }
 
 .dsc-range-trigger-field {
-  position: relative;
+  --dsc-range-clear-size: 2rem;
+  --dsc-range-clear-padding: calc(var(--dsc-range-clear-size) + 0.375rem);
+  display: grid;
+  min-inline-size: 0;
 }
 
-.dsc-range-trigger-selected[data-slot='button'] {
-  padding-inline-end: 2.5rem;
+/* Keep the actions as siblings in one cell. Button's ripple uses relative positioning. */
+.dsc-range-trigger-field > :is(.dsc-range-trigger, .dsc-range-trigger-clear) {
+  grid-area: 1 / 1;
 }
 
 .dsc-range-trigger-clear[data-slot='button'] {
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-end: 0.1875rem;
-  transform: translateY(-50%);
+  z-index: 1;
+  align-self: center;
+  justify-self: end;
+  min-inline-size: var(--dsc-range-clear-size);
+  min-block-size: var(--dsc-range-clear-size);
+  margin-inline-end: 0.125rem;
+}
+
+@media (pointer: coarse), (width < 40rem) {
+  .dsc-range-trigger-field {
+    --dsc-range-clear-size: 2.75rem;
+  }
+
+  .dsc-range-trigger[data-slot='button'] {
+    min-height: 2.75rem;
+  }
 }
 
 @media (pointer: coarse) {
-  .dsc-range-trigger-selected[data-slot='button'] {
-    min-height: 2.75rem;
-    padding-inline-end: 2.875rem;
-  }
-
-  .dsc-range-clear[data-slot='button'] {
+  [data-slot='date-range-calendar'] .dsc-range-clear[data-slot='button'] {
     inline-size: 2.5rem;
     block-size: 2.5rem;
-  }
-
-  .dsc-range-trigger-clear[data-slot='button'] {
-    inset-inline-end: 0.125rem;
   }
 }
