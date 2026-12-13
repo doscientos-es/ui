@@ -1,13 +1,23 @@
 'use client'
 
-import { CalendarDays, Check, ChevronDown } from 'lucide-react'
-import { useId, useState } from 'react'
+import {
+  CalendarDays,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  X,
+} from 'lucide-react'
+import { useId, useRef, useState } from 'react'
 import { Dialog } from 'react-aria-components'
 import { DayPicker, getDefaultClassNames, type DayPickerProps } from 'react-day-picker'
 import { es } from 'react-day-picker/locale'
 
+import { cn } from '../../lib/cn'
 import { Button } from '../button/button'
 import { Popover } from '../popover/popover'
+import { Tooltip } from '../tooltip/tooltip'
 import {
   calendarDate,
   dateRangePresets,
@@ -62,11 +72,26 @@ const calendarLabels: DayPickerProps['labels'] = {
       .join(', '),
 }
 
+const calendarComponents: DayPickerProps['components'] = {
+  Chevron: ({ className, orientation }) => {
+    const Icon =
+      orientation === 'left'
+        ? ChevronLeft
+        : orientation === 'right'
+          ? ChevronRight
+          : orientation === 'up'
+            ? ChevronUp
+            : ChevronDown
+
+    return <Icon className={className} aria-hidden="true" focusable="false" />
+  },
+}
+
 function Boundary({ label, value, empty }: { label: string; value: string; empty: string }) {
   return (
-    <div className="border-border bg-surface-subtle min-w-0 rounded-lg border px-2.5 py-2">
-      <dt className="text-muted-foreground text-xs">{label}</dt>
-      <dd className="m-0 font-medium tabular-nums">
+    <div>
+      <dt>{label}</dt>
+      <dd>
         {value ? <time dateTime={value}>{dateFormat.format(calendarDate(value))}</time> : empty}
       </dd>
     </div>
@@ -74,7 +99,11 @@ function Boundary({ label, value, empty }: { label: string; value: string; empty
 }
 
 /** Inline range selection for filters and custom overlays. Changes are emitted as you select. */
-export function DateRangeCalendar({
+export function DateRangeCalendar(props: DateRangePickerProps) {
+  return <DateRangeContent {...props} />
+}
+
+function DateRangeContent({
   start,
   end,
   onChange,
@@ -83,7 +112,8 @@ export function DateRangeCalendar({
   allowOpenEnd = false,
   today = dateValue(new Date()),
   presets = dateRangePresets(today),
-}: DateRangePickerProps) {
+  onDone,
+}: DateRangePickerProps & { onDone?: () => void }) {
   const [month, setMonth] = useState(() => calendarDate(start || end || today))
   const selected =
     start || end
@@ -91,7 +121,19 @@ export function DateRangeCalendar({
       : undefined
 
   return (
-    <fieldset data-slot="date-range-calendar" aria-label={label}>
+    <fieldset
+      data-slot="date-range-calendar"
+      data-layout={onDone ? 'popover' : 'inline'}
+      aria-label={label}
+    >
+      <dl className="sr-only" aria-live="polite">
+        <Boundary label="Desde" value={start} empty={end ? 'Sin inicio' : 'Sin seleccionar'} />
+        <Boundary
+          label="Hasta"
+          value={end}
+          empty={start && allowOpenEnd ? 'Sin fin' : 'Sin seleccionar'}
+        />
+      </dl>
       <div className="dsc-range-layout" data-has-presets={presets.length > 0}>
         {presets.length > 0 && (
           <fieldset className="dsc-range-presets" aria-label="Atajos de fecha">
@@ -101,16 +143,19 @@ export function DateRangeCalendar({
                 <Button
                   key={preset.label}
                   type="button"
-                  variant="ghost"
+                  variant={active ? 'secondary' : 'ghost'}
                   size="sm"
-                  className="dsc-range-preset"
+                  className={cn(
+                    'dsc-range-preset h-auto justify-between gap-1.5 whitespace-normal text-start',
+                    active && 'bg-primary/10 text-foreground hover:bg-primary/15',
+                  )}
                   aria-pressed={active}
                   onPress={() => {
                     onChange(preset.start, preset.end)
                     setMonth(calendarDate(preset.start || preset.end || today))
                   }}
                 >
-                  {preset.label}
+                  <span>{preset.label}</span>
                   {active && <Check aria-hidden="true" className="size-3.5" />}
                 </Button>
               )
@@ -118,27 +163,19 @@ export function DateRangeCalendar({
           </fieldset>
         )}
         <div className="dsc-range-main">
-          <dl className="m-0 grid grid-cols-2 gap-2 text-sm" aria-live="polite">
-            <Boundary label="Desde" value={start} empty={end ? 'Sin inicio' : 'Sin seleccionar'} />
-            <Boundary
-              label="Hasta"
-              value={end}
-              empty={start && allowOpenEnd ? 'Sin fin' : 'Sin seleccionar'}
-            />
-          </dl>
           <DayPicker
             mode="range"
             locale={es}
             weekStartsOn={1}
             lang="es"
             navLayout="around"
-            fixedWeeks
             showOutsideDays
             month={month}
             onMonthChange={setMonth}
             today={calendarDate(today)}
             labels={calendarLabels}
             classNames={calendarClassNames}
+            components={calendarComponents}
             modifiers={{
               openRangeStart: start && !end ? selected?.from : undefined,
               openRangeEnd: end && !start ? selected?.from : undefined,
@@ -149,48 +186,43 @@ export function DateRangeCalendar({
               onChange(next.start, next.end)
             }}
           />
-          <p
-            data-slot="date-range-instructions"
-            className="text-muted-foreground text-xs"
-            aria-live="polite"
-          >
+          <p data-slot="date-range-instructions" className="sr-only" aria-live="polite">
             {start && !end
-              ? 'Elige el último día. Para un solo día, repite el primero.'
-              : 'Elige el primer día y después el último.'}
+              ? 'Elige el último día. Repite el primero para un solo día.'
+              : 'Elige el inicio y el fin del rango.'}
           </p>
         </div>
       </div>
-      {(start || end) && (
-        <div className="border-border flex flex-wrap gap-x-4 gap-y-1 border-t px-3 py-2">
-          <Button
-            type="button"
-            variant="link"
-            size="sm"
-            className="min-h-10 px-0"
-            onPress={() => onChange('', '')}
-          >
-            Limpiar fechas
-          </Button>
-          {allowOpenStart && start && (
-            <Button
-              type="button"
-              variant="link"
-              size="sm"
-              className="min-h-10 px-0"
-              onPress={() => onChange('', end || start)}
-            >
-              Filtrar solo hasta
-            </Button>
-          )}
-          {allowOpenEnd && start && end && (
-            <Button
-              type="button"
-              variant="link"
-              size="sm"
-              className="min-h-10 px-0"
-              onPress={() => onChange(start, '')}
-            >
-              {allowOpenStart ? 'Filtrar solo desde' : 'Dejar fin desconocido'}
+      {(start || end || onDone) && (
+        <div className="dsc-range-footer">
+          <div className="dsc-range-actions">
+            {!onDone && (start || end) && <ClearDates onClear={() => onChange('', '')} />}
+            {allowOpenStart && start && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="dsc-range-action text-muted-foreground"
+                onPress={() => onChange('', end || start)}
+              >
+                Filtrar solo hasta
+              </Button>
+            )}
+            {allowOpenEnd && start && end && (
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                className="dsc-range-action text-muted-foreground"
+                onPress={() => onChange(start, '')}
+              >
+                {allowOpenStart ? 'Filtrar solo desde' : 'Dejar fin desconocido'}
+              </Button>
+            )}
+          </div>
+          {onDone && (
+            <Button type="button" size="sm" className="dsc-range-action" onPress={onDone}>
+              Listo
             </Button>
           )}
         </div>
@@ -199,12 +231,31 @@ export function DateRangeCalendar({
   )
 }
 
+function ClearDates({ onClear, className }: { onClear: () => void; className?: string }) {
+  return (
+    <Tooltip label="Limpiar fechas">
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon-sm"
+        className={cn('dsc-range-clear text-muted-foreground', className)}
+        aria-label="Limpiar fechas"
+        onPress={onClear}
+      >
+        <X aria-hidden="true" className="size-3.5" />
+      </Button>
+    </Tooltip>
+  )
+}
+
 /** Labeled button and popover for an inclusive range of local calendar dates. */
 export function DateRangePicker(props: DateRangePickerProps) {
   const [isOpen, setIsOpen] = useState(false)
   const labelId = useId()
   const valueId = useId()
+  const triggerRef = useRef<HTMLButtonElement>(null)
   const { start, end, label } = props
+  const hasSelection = Boolean(start || end)
   const from = start ? dateFormat.format(calendarDate(start)) : ''
   const to = end ? dateFormat.format(calendarDate(end)) : ''
   const summary =
@@ -223,35 +274,56 @@ export function DateRangePicker(props: DateRangePickerProps) {
       <span id={labelId} className="text-sm font-medium">
         {label}
       </span>
-      <Popover
-        isOpen={isOpen}
-        onOpenChange={setIsOpen}
-        placement="bottom start"
-        className="dsc-range-popover bg-card p-0"
-        trigger={
-          <Button
-            type="button"
-            variant="outline"
-            className="h-auto min-h-11 w-full justify-start px-3 py-2"
-            aria-labelledby={`${labelId} ${valueId}`}
-          >
-            <CalendarDays aria-hidden="true" className="text-muted-foreground size-4" />
-            <span id={valueId} className="min-w-0 flex-1 truncate text-left">
-              {summary}
-            </span>
-            <ChevronDown aria-hidden="true" className="text-muted-foreground size-4" />
-          </Button>
-        }
-      >
-        <Dialog aria-label={label} className="outline-none">
-          <DateRangeCalendar {...props} />
-          <div className="border-border flex justify-end border-t px-3 py-2">
-            <Button type="button" onPress={() => setIsOpen(false)}>
-              Listo
+      <div className="dsc-range-trigger-field">
+        <Popover
+          isOpen={isOpen}
+          onOpenChange={setIsOpen}
+          placement="bottom start"
+          className={cn(
+            'dsc-range-popover bg-card p-0',
+            props.presets?.length === 0 && 'dsc-range-popover--calendar-only',
+          )}
+          trigger={
+            <Button
+              type="button"
+              variant="outline"
+              ref={triggerRef}
+              className={cn(
+                'w-full min-w-0 justify-start',
+                hasSelection && 'dsc-range-trigger-selected',
+              )}
+              aria-labelledby={`${labelId} ${valueId}`}
+            >
+              <CalendarDays aria-hidden="true" className="text-muted-foreground size-4" />
+              <span id={valueId} className="min-w-0 flex-1 truncate text-left">
+                {summary}
+              </span>
+              {!hasSelection && (
+                <ChevronDown
+                  aria-hidden="true"
+                  className={cn(
+                    'text-muted-foreground size-4 motion-safe:transition-transform',
+                    isOpen && 'rotate-180',
+                  )}
+                />
+              )}
             </Button>
-          </div>
-        </Dialog>
-      </Popover>
+          }
+        >
+          <Dialog aria-label={label} className="outline-none">
+            <DateRangeContent {...props} onDone={() => setIsOpen(false)} />
+          </Dialog>
+        </Popover>
+        {hasSelection && (
+          <ClearDates
+            className="dsc-range-trigger-clear"
+            onClear={() => {
+              props.onChange('', '')
+              triggerRef.current?.focus()
+            }}
+          />
+        )}
+      </div>
     </div>
   )
 }

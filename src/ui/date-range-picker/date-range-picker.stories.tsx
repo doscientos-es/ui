@@ -48,7 +48,7 @@ export const Calendar: Story = {
     const grid = canvas.getByRole('grid')
     const shortcutBounds = shortcuts.getBoundingClientRect()
     const gridBounds = grid.getBoundingClientRect()
-    if (picker.getBoundingClientRect().width >= 29 * 16) {
+    if (picker.getBoundingClientRect().width >= 27 * 16) {
       await expect(shortcutBounds.right).toBeLessThan(gridBounds.left)
     } else {
       await expect(shortcutBounds.bottom).toBeLessThan(gridBounds.top)
@@ -79,14 +79,48 @@ export const Popover: Story = {
     const trigger = canvas.getByRole('button', { name: /Periodo del informe/ })
     await userEvent.click(trigger)
     const dialog = await page.findByRole('dialog', { name: 'Periodo del informe' })
-    const preset = within(dialog).getByRole('button', { name: 'Esta semana' })
+    const popover = dialog.closest<HTMLElement>('[data-slot="popover"]')
+    if (!popover) throw new Error('No se encontró el popover de fechas')
+    const surface = within(dialog)
+    const range = surface.getByRole('group', { name: 'Periodo del informe' })
+    const bounds = popover.getBoundingClientRect()
+    await expect(bounds.left).toBeGreaterThanOrEqual(0)
+    await expect(bounds.right).toBeLessThanOrEqual(
+      canvasElement.ownerDocument.documentElement.clientWidth,
+    )
+    await expect(popover.scrollWidth).toBeLessThanOrEqual(popover.clientWidth)
+    const shortcuts = surface.getByRole('group', { name: 'Atajos de fecha' })
+    const table = surface.getByRole('grid')
+    if (range.getBoundingClientRect().width >= 27 * 16) {
+      await expect(shortcuts.getBoundingClientRect().right).toBeLessThan(
+        table.getBoundingClientRect().left,
+      )
+    } else {
+      await expect(shortcuts.getBoundingClientRect().bottom).toBeLessThan(
+        table.getBoundingClientRect().top,
+      )
+    }
+    const preset = surface.getByRole('button', { name: 'Esta semana' })
     await userEvent.click(preset)
     await expect(preset).toHaveAttribute('aria-pressed', 'true')
+    await expect(surface.queryByRole('button', { name: 'Limpiar fechas' })).toBeNull()
     await userEvent.keyboard('{Escape}')
     await waitFor(() => expect(dialog).not.toBeInTheDocument())
     await expect(trigger).toHaveFocus()
     await expect(trigger).toHaveAccessibleName(/13 abr 2026.*19 abr 2026/)
+    await userEvent.click(canvas.getByRole('button', { name: 'Limpiar fechas' }))
+    await expect(trigger).toHaveAccessibleName(/Selecciona fechas/)
+    await expect(trigger).toHaveFocus()
   },
+}
+
+export const WithSelection: Story = {
+  render: Popover.render,
+}
+
+export const CalendarOnly: Story = {
+  args: { presets: [] },
+  render: Popover.render,
 }
 
 export const OpenBounds: Story = {
