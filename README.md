@@ -64,6 +64,12 @@ import { cn, getTextMatchParts } from '@doscientos/ui/utils' // helpers puros, v
 
 `utils` no lleva `"use client"` ni depende de React; `hooks` y los componentes sí.
 
+### Rangos de fechas
+
+`DateRangePicker` ofrece un botón con calendario desplegable; `DateRangeCalendar` usa la misma selección para integrarla directamente en un filtro. Ambos se exportan desde `@doscientos/ui/date-range-picker` y necesitan únicamente los estilos del paquete.
+
+Pasa `start` y `end` como fechas locales `YYYY-MM-DD` (el último día está incluido) o `''`. Los cambios se emiten al seleccionar, sin esperar al botón «Listo». Usa `allowOpenStart` y `allowOpenEnd` para habilitar límites abiertos, o `presets` para sustituir los atajos por los de tu aplicación.
+
 Los proyectos pueden definir los tokens semánticos en `:root` o `.dark` para aplicar la marca del cliente; no deben modificar los componentes. `@doscientos/ui` no sobrescribe esos tokens y usa los valores del tema del backoffice como fallback cuando falte alguno.
 
 Además de los tokens shadcn habituales, el paquete expone capas de producto para evitar
