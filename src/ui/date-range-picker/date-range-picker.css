@@ -80,6 +80,49 @@
   font-weight: 600;
 }
 
+.dsc-range-main .dsc-rdp-dropdowns {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.25rem;
+  min-inline-size: 0;
+}
+
+.dsc-range-main .dsc-rdp-dropdown_root {
+  min-inline-size: 0;
+}
+
+.dsc-range-main .dsc-rdp-dropdown_root .dsc-rdp-caption_label {
+  display: none;
+}
+
+.dsc-range-main .dsc-rdp-dropdown {
+  box-sizing: border-box;
+  min-block-size: 2rem;
+  max-inline-size: 100%;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--radius-md);
+  padding-inline: 0.375rem;
+  background: var(--ui-card);
+  color: var(--ui-foreground);
+  font: inherit;
+}
+
+.dsc-range-main .dsc-rdp-dropdown:focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: -2px;
+}
+
+.dsc-range-main :is(.dsc-rdp-dropdown, .dsc-rdp-day_button):disabled {
+  opacity: 0.5;
+}
+
+@media (pointer: coarse) {
+  .dsc-range-main .dsc-rdp-dropdown {
+    min-block-size: 2.75rem;
+  }
+}
+
 .dsc-range-main .dsc-rdp-month_grid {
   grid-column: 1 / -1;
   width: 100%;

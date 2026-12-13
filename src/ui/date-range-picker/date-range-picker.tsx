@@ -50,6 +50,18 @@ type DateRangeCalendarProps = {
   allowOpenEnd?: boolean
   /** Override the local day used by the calendar and the default shortcuts. */
   today?: string
+  /** Inclusive earliest selectable local date (YYYY-MM-DD). */
+  minDate?: string
+  /** Inclusive latest selectable local date (YYYY-MM-DD). */
+  maxDate?: string
+  /** Initial visible month (local YYYY-MM-DD); the day is ignored. */
+  defaultMonth?: string
+  /** Show accessible month and year dropdowns for quick navigation. */
+  monthYearSelect?: boolean
+  /** Select both bounds in one click for a single day; presets can still supply ranges. */
+  selectionMode?: 'range' | 'day'
+  /** Disable selection and navigation, keeping the selected range visible. */
+  isDisabled?: boolean
   /** BCP 47 locale used for dates and the built-in Spanish, Catalan or English copy. */
   locale?: string
   /** Override visible and screen-reader labels in the app. */
@@ -67,8 +79,6 @@ type DateRangeCalendarProps = {
 export type DateRangePickerProps = DateRangeCalendarProps & {
   /** Show a clear action inside the closed field when it has a value. */
   clearable?: boolean
-  /** Disable the field and all its actions. */
-  isDisabled?: boolean
   /** Display the current dates without allowing edits. */
   isReadOnly?: boolean
 }
@@ -99,6 +109,8 @@ function useDateRangeLocale({
       labelWeekday: (date) => weekday.format(date),
       labelPrevious: () => messages.previousMonth,
       labelNext: () => messages.nextMonth,
+      labelMonthDropdown: () => messages.monthDropdown,
+      labelYearDropdown: () => messages.yearDropdown,
       labelDayButton: (date, modifiers) =>
         [
           fullDate.format(date),
@@ -188,6 +200,12 @@ function DateRangeContent({
   allowOpenStart = false,
   allowOpenEnd = false,
   today = dateValue(new Date()),
+  minDate,
+  maxDate,
+  defaultMonth,
+  monthYearSelect = false,
+  selectionMode = 'range',
+  isDisabled = false,
   presets,
   presetKeys,
   onDone,
@@ -198,7 +216,14 @@ function DateRangeContent({
 }) {
   const { messages, dateFormat, calendarLabels, calendarLocale, lang, formatters } = localization
   const shortcuts = presets ?? dateRangePresets(today, messages.presets, presetKeys)
-  const [month, setMonth] = useState(() => calendarDate(start || end || today))
+  // A fixed-width local ISO day sorts chronologically without a UTC conversion.
+  const clampDay = (day: string) =>
+    minDate && day < minDate ? minDate : maxDate && day > maxDate ? maxDate : day
+  const isAllowed = (day: string) => !day || clampDay(day) === day
+  const [month, setMonth] = useState(() => calendarDate(defaultMonth || start || end || today))
+  const monthDay = dateValue(month)
+  const boundedMonthDay = clampDay(monthDay)
+  const visibleMonth = boundedMonthDay === monthDay ? month : calendarDate(boundedMonthDay)
   const selected =
     start || end
       ? { from: calendarDate(start || end), to: start && end ? calendarDate(end) : undefined }
@@ -208,6 +233,7 @@ function DateRangeContent({
     <fieldset
       data-slot="date-range-calendar"
       data-layout={onDone ? 'popover' : 'inline'}
+      disabled={isDisabled}
       lang={lang}
       aria-label={label}
     >
@@ -241,6 +267,7 @@ function DateRangeContent({
                     active && 'bg-primary/10 text-foreground hover:bg-primary/15',
                   )}
                   aria-pressed={active}
+                  isDisabled={isDisabled || !isAllowed(preset.start) || !isAllowed(preset.end)}
                   onPress={() => {
                     onChange(preset.start, preset.end)
                     setMonth(calendarDate(preset.start || preset.end || today))
@@ -261,9 +288,14 @@ function DateRangeContent({
             lang={lang}
             {...(formatters ? { formatters } : {})}
             navLayout="around"
+            captionLayout={monthYearSelect ? 'dropdown' : 'label'}
+            {...(minDate ? { startMonth: calendarDate(minDate.slice(0, 7) + '-01') } : {})}
+            {...(maxDate ? { endMonth: calendarDate(maxDate.slice(0, 7) + '-01') } : {})}
             showOutsideDays
-            month={month}
+            month={visibleMonth}
             onMonthChange={setMonth}
+            disabled={(day) => isDisabled || !isAllowed(dateValue(day))}
+            disableNavigation={isDisabled}
             today={calendarDate(today)}
             labels={calendarLabels}
             classNames={calendarClassNames}
@@ -274,12 +306,21 @@ function DateRangeContent({
             }}
             selected={selected}
             onSelect={(_range, day) => {
-              const next = selectRangeDay(start, end, dateValue(day))
+              const date = dateValue(day)
+              if (isDisabled || !isAllowed(date)) return
+              const next =
+                selectionMode === 'day'
+                  ? { start: date, end: date }
+                  : selectRangeDay(start, end, date)
               onChange(next.start, next.end)
             }}
           />
           <p data-slot="date-range-instructions" className="sr-only" aria-live="polite">
-            {start && !end ? messages.lastDayHint : messages.firstDayHint}
+            {selectionMode === 'day'
+              ? messages.singleDayHint
+              : start && !end
+                ? messages.lastDayHint
+                : messages.firstDayHint}
           </p>
         </div>
       </div>
@@ -287,7 +328,11 @@ function DateRangeContent({
         <div className="dsc-range-footer">
           <div className="dsc-range-actions">
             {!onDone && (start || end) && (
-              <ClearDates label={messages.clear} onClear={() => onChange('', '')} />
+              <ClearDates
+                label={messages.clear}
+                isDisabled={isDisabled}
+                onClear={() => onChange('', '')}
+              />
             )}
             {allowOpenStart && start && (
               <Button
@@ -295,6 +340,7 @@ function DateRangeContent({
                 variant="ghost"
                 size="sm"
                 className="dsc-range-action text-muted-foreground"
+                isDisabled={isDisabled}
                 onPress={() => onChange('', end || start)}
               >
                 {messages.onlyBefore}
@@ -306,6 +352,7 @@ function DateRangeContent({
                 variant="ghost"
                 size="sm"
                 className="dsc-range-action text-muted-foreground"
+                isDisabled={isDisabled}
                 onPress={() => onChange(start, '')}
               >
                 {allowOpenStart ? messages.onlyAfter : messages.unknownEnd}
@@ -313,7 +360,13 @@ function DateRangeContent({
             )}
           </div>
           {onDone && (
-            <Button type="button" size="sm" className="dsc-range-action" onPress={onDone}>
+            <Button
+              type="button"
+              size="sm"
+              className="dsc-range-action"
+              isDisabled={isDisabled}
+              onPress={onDone}
+            >
               {messages.done}
             </Button>
           )}
@@ -327,10 +380,12 @@ function ClearDates({
   label,
   onClear,
   className,
+  isDisabled,
 }: {
   label: string
   onClear: () => void
   className?: string
+  isDisabled?: boolean
 }) {
   return (
     <Tooltip label={label}>
@@ -340,6 +395,7 @@ function ClearDates({
         size="icon-sm"
         className={cn('dsc-range-clear text-muted-foreground', className)}
         aria-label={label}
+        isDisabled={isDisabled}
         onPress={onClear}
       >
         <X aria-hidden="true" className="size-3.5" />
