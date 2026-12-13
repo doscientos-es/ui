@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
@@ -23,7 +23,7 @@ describe('DateRangeCalendar', () => {
   it('selecciona ambos límites con teclado y acepta un rango en orden inverso', async () => {
     render(<Fixture />)
     const day = screen.getByRole('button', { name: /31 de diciembre/ })
-    day.focus()
+    act(() => day.focus())
     await userEvent.keyboard('{Enter}{ArrowLeft}{Enter}')
 
     const grid = within(screen.getByRole('grid'))
@@ -42,9 +42,7 @@ describe('DateRangeCalendar', () => {
     ).toBeTruthy()
     await userEvent.click(screen.getByRole('button', { name: 'Filtrar solo hasta' }))
     expect(screen.getByText('Sin inicio')).toBeTruthy()
-    expect(
-      screen.getByRole('button', { name: /10 de enero de 2027.*rango de un día/ }),
-    ).toBeTruthy()
+    expect(screen.getByRole('button', { name: /10 de enero de 2027.*fin del rango/ })).toBeTruthy()
     await userEvent.click(screen.getByRole('button', { name: 'Limpiar fechas' }))
     expect(screen.queryAllByRole('gridcell', { selected: true })).toHaveLength(0)
   })

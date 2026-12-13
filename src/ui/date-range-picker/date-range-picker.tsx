@@ -3,7 +3,7 @@
 import { CalendarDays, Check, ChevronDown } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Dialog } from 'react-aria-components'
-import { DayPicker, type DayPickerProps } from 'react-day-picker'
+import { DayPicker, getDefaultClassNames, type DayPickerProps } from 'react-day-picker'
 import { es } from 'react-day-picker/locale'
 
 import { Button } from '../button/button'
@@ -39,6 +39,10 @@ const dateFormat = new Intl.DateTimeFormat('es-ES', {
   year: 'numeric',
 })
 const fullDateFormat = new Intl.DateTimeFormat('es-ES', { dateStyle: 'full' })
+// Isolate from the default DayPicker stylesheet used by some consumers.
+const calendarClassNames = Object.fromEntries(
+  Object.entries(getDefaultClassNames()).map(([key, name]) => [key, `dsc-${name}`]),
+)
 const calendarLabels: DayPickerProps['labels'] = {
   labelPrevious: () => 'Mes anterior',
   labelNext: () => 'Mes siguiente',
@@ -48,9 +52,9 @@ const calendarLabels: DayPickerProps['labels'] = {
       modifiers.today && 'hoy',
       modifiers.range_start && modifiers.range_end
         ? 'rango de un día'
-        : modifiers.range_start
+        : modifiers.range_start || modifiers.openRangeStart
           ? 'inicio del rango'
-          : modifiers.range_end
+          : modifiers.range_end || modifiers.openRangeEnd
             ? 'fin del rango'
             : modifiers.selected && 'seleccionado',
     ]
@@ -83,14 +87,14 @@ export function DateRangeCalendar({
   const [month, setMonth] = useState(() => calendarDate(start || end || today))
   const selected =
     start || end
-      ? { from: calendarDate(start || end), to: end ? calendarDate(end) : undefined }
+      ? { from: calendarDate(start || end), to: start && end ? calendarDate(end) : undefined }
       : undefined
 
   return (
-    <div data-slot="date-range-calendar" role="group" aria-label={label}>
+    <fieldset data-slot="date-range-calendar" aria-label={label}>
       <div className="dsc-range-layout" data-has-presets={presets.length > 0}>
         {presets.length > 0 && (
-          <div className="dsc-range-presets" role="group" aria-label="Atajos de fecha">
+          <fieldset className="dsc-range-presets" aria-label="Atajos de fecha">
             {presets.map((preset) => {
               const active = preset.start === start && preset.end === end
               return (
@@ -111,7 +115,7 @@ export function DateRangeCalendar({
                 </Button>
               )
             })}
-          </div>
+          </fieldset>
         )}
         <div className="dsc-range-main">
           <dl className="m-0 grid grid-cols-2 gap-2 text-sm" aria-live="polite">
@@ -134,6 +138,11 @@ export function DateRangeCalendar({
             onMonthChange={setMonth}
             today={calendarDate(today)}
             labels={calendarLabels}
+            classNames={calendarClassNames}
+            modifiers={{
+              openRangeStart: start && !end ? selected?.from : undefined,
+              openRangeEnd: end && !start ? selected?.from : undefined,
+            }}
             selected={selected}
             onSelect={(_range, day) => {
               const next = selectRangeDay(start, end, dateValue(day))
@@ -186,7 +195,7 @@ export function DateRangeCalendar({
           )}
         </div>
       )}
-    </div>
+    </fieldset>
   )
 }
 

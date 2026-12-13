@@ -8,6 +8,10 @@
 [data-slot='date-range-calendar'] {
   --range-tint: color-mix(in srgb, var(--ui-primary) 12%, var(--ui-card));
   container-type: inline-size;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
   color: var(--ui-foreground);
 }
 
@@ -20,7 +24,10 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.125rem;
+  min-inline-size: 0;
+  margin: 0;
   padding: 0.5rem;
+  border: 0;
   border-bottom: 1px solid var(--ui-border);
   background: var(--ui-surface-subtle);
 }
@@ -58,21 +65,21 @@
   }
 }
 
-.dsc-range-main .rdp-month {
+.dsc-range-main .dsc-rdp-month {
   display: grid;
   grid-template-columns: 2.5rem minmax(0, 1fr) 2.5rem;
   align-items: center;
   gap: 0.125rem 0;
 }
 
-.dsc-range-main .rdp-month_caption {
+.dsc-range-main .dsc-rdp-month_caption {
   text-align: center;
   text-transform: capitalize;
   font-size: 0.875rem;
   font-weight: 600;
 }
 
-.dsc-range-main .rdp-month_grid {
+.dsc-range-main .dsc-rdp-month_grid {
   grid-column: 1 / -1;
   width: 100%;
   table-layout: fixed;
@@ -82,19 +89,19 @@
   font-variant-numeric: tabular-nums;
 }
 
-.dsc-range-main :is(.rdp-weekday, .rdp-day) {
+.dsc-range-main :is(.dsc-rdp-weekday, .dsc-rdp-day) {
   padding: 0;
   text-align: center;
 }
 
-.dsc-range-main .rdp-weekday {
+.dsc-range-main .dsc-rdp-weekday {
   height: 1.75rem;
   color: var(--ui-muted-foreground);
   font-size: 0.75rem;
   font-weight: 500;
 }
 
-.dsc-range-main :is(.rdp-button_previous, .rdp-button_next, .rdp-day_button) {
+.dsc-range-main :is(.dsc-rdp-button_previous, .dsc-rdp-button_next, .dsc-rdp-day_button) {
   display: grid;
   width: 100%;
   height: 2.5rem;
@@ -108,44 +115,46 @@
   cursor: pointer;
 }
 
-.dsc-range-main .rdp-chevron {
+.dsc-range-main .dsc-rdp-chevron {
   width: 1rem;
   height: 1rem;
   fill: currentColor;
 }
 
-.dsc-range-main .rdp-outside:not(.rdp-selected) {
+.dsc-range-main .dsc-rdp-outside:not(.dsc-rdp-selected) {
   color: var(--ui-muted-foreground);
 }
 
-.dsc-range-main .rdp-today .rdp-day_button {
+.dsc-range-main .dsc-rdp-today .dsc-rdp-day_button {
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 0.2em;
 }
 
-.dsc-range-main :is(.rdp-range_middle, .rdp-range_start, .rdp-range_end) {
+.dsc-range-main :is(.dsc-rdp-range_middle, .dsc-rdp-range_start, .dsc-rdp-range_end) {
   background: var(--range-tint);
 }
 
-.dsc-range-main .rdp-range_start {
+.dsc-range-main .dsc-rdp-range_start {
   border-radius: var(--radius-md) 0 0 var(--radius-md);
 }
-.dsc-range-main .rdp-range_end {
+.dsc-range-main .dsc-rdp-range_end {
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
-.dsc-range-main .rdp-range_start.rdp-range_end {
+.dsc-range-main .dsc-rdp-range_start.dsc-rdp-range_end {
   border-radius: var(--radius-md);
 }
 
-.dsc-range-main .rdp-selected:not(.rdp-range_middle) .rdp-day_button {
+.dsc-range-main .dsc-rdp-selected:not(.dsc-rdp-range_middle) .dsc-rdp-day_button {
   background: var(--ui-primary);
   color: var(--ui-primary-foreground);
   font-weight: 600;
 }
 
 .dsc-range-main
-  :is(.rdp-button_previous, .rdp-button_next, .rdp-day_button):hover:not([aria-disabled='true']) {
+  :is(.dsc-rdp-button_previous, .dsc-rdp-button_next, .dsc-rdp-day_button):hover:not(
+    [aria-disabled='true']
+  ) {
   box-shadow: inset 0 0 0 1px var(--ui-border-strong);
 }
 
@@ -154,6 +163,6 @@
   outline-offset: -2px;
 }
 
-.dsc-range-main .rdp-selected:not(.rdp-range_middle) .rdp-day_button:focus-visible {
+.dsc-range-main .dsc-rdp-selected:not(.dsc-rdp-range_middle) .dsc-rdp-day_button:focus-visible {
   outline-color: var(--ui-primary-foreground);
 }
