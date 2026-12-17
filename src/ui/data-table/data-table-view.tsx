@@ -79,7 +79,9 @@ export function DataTable<T extends RowData>({
   function spacer(count: number) {
     return count > 0 ? (
       <tr aria-hidden="true">
-        <td style={{ height: count * height, padding: 0, border: 0 }} colSpan={colSpan} />
+        <td style={{ height: count * height, padding: 0, border: 0 }} colSpan={colSpan}>
+          {null}
+        </td>
       </tr>
     ) : null
   }

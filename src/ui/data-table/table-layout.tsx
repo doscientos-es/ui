@@ -51,26 +51,28 @@ export function TableLayoutMenu({
         {order.map((id, index) => {
           const label = columns.find((c) => c.id === id)?.label ?? id
           return (
-            <fieldset
-              key={id}
-              className="grid gap-2 border-b pb-2"
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault()
-                if (drag) move(drag, index)
-                setDrag(undefined)
-              }}
-            >
-              <legend
-                className="cursor-grab font-medium"
-                draggable
-                onDragStart={(e) => {
-                  e.dataTransfer.setData('text/plain', id)
-                  setDrag(id)
-                }}
-                onDragEnd={() => setDrag(undefined)}
-              >
-                {label}
+            <fieldset key={id} className="grid gap-2 border-b pb-2">
+              <legend>
+                <button
+                  type="button"
+                  className="cursor-grab font-medium"
+                  aria-label={labels.move + ' ' + label}
+                  onClick={() => move(id, index === order.length - 1 ? 0 : index + 1)}
+                  onDragOver={(e) => e.preventDefault()}
+                  onDrop={(e) => {
+                    e.preventDefault()
+                    if (drag) move(drag, index)
+                    setDrag(undefined)
+                  }}
+                  draggable
+                  onDragStart={(e) => {
+                    e.dataTransfer.setData('text/plain', id)
+                    setDrag(id)
+                  }}
+                  onDragEnd={() => setDrag(undefined)}
+                >
+                  {label}
+                </button>
               </legend>
               <div className="flex items-center gap-1">
                 {([-1, 1] as const).map((delta) => (

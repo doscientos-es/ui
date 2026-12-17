@@ -76,7 +76,7 @@ export function matchesTableFilter(
 ) {
   const [first = '', second = ''] = values
   if (!values.some(Boolean)) return true
-  if (value == null) return false
+  if (value === null || value === undefined) return false
   switch (field.type) {
     case 'text': {
       const text = normalize(value),
