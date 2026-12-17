@@ -9,7 +9,7 @@ import {
   ChevronUp,
   X,
 } from 'lucide-react'
-import { useId, useMemo, useRef, useState } from 'react'
+import { useId, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { Dialog } from 'react-aria-components'
 import { DayPicker, getDefaultClassNames, type DayPickerProps } from 'react-day-picker'
 import { ca, enUS, es } from 'react-day-picker/locale'
@@ -220,6 +220,9 @@ function DateRangeContent({
   const clampDay = (day: string) =>
     minDate && day < minDate ? minDate : maxDate && day > maxDate ? maxDate : day
   const isAllowed = (day: string) => !day || clampDay(day) === day
+  const isAllowedShortcut = ({ start, end }: DateRangePreset) =>
+    [start, end].every((day) => !day || (dateValue(calendarDate(day)) === day && isAllowed(day))) &&
+    (!start || !end || start <= end)
   const [month, setMonth] = useState(() => calendarDate(defaultMonth || start || end || today))
   const monthDay = dateValue(month)
   const boundedMonthDay = clampDay(monthDay)
@@ -267,7 +270,7 @@ function DateRangeContent({
                     active && 'bg-primary/10 text-foreground hover:bg-primary/15',
                   )}
                   aria-pressed={active}
-                  isDisabled={isDisabled || !isAllowed(preset.start) || !isAllowed(preset.end)}
+                  isDisabled={isDisabled || !isAllowedShortcut(preset)}
                   onPress={() => {
                     onChange(preset.start, preset.end)
                     setMonth(calendarDate(preset.start || preset.end || today))
@@ -404,9 +407,45 @@ function ClearDates({
   )
 }
 
+// React Aria portals outside the trigger's DOM tree. Resolve the host's public
+// tokens first: an inherited --ui-* alias may already have resolved at :root.
+const popoverThemeTokens = [
+  'radius',
+  'background',
+  'foreground',
+  'card',
+  'primary',
+  'primary-foreground',
+  'secondary',
+  'secondary-foreground',
+  'muted',
+  'muted-foreground',
+  'border',
+  'input',
+  'ring',
+  'surface-subtle',
+] as const
+
+function readPopoverTheme(trigger: HTMLElement | null): CSSProperties | undefined {
+  const style = trigger?.ownerDocument.defaultView?.getComputedStyle(trigger)
+  if (!style) return undefined
+
+  const theme: Record<string, string> = {}
+  for (const token of popoverThemeTokens) {
+    const name = `--ui-${token}`
+    const value =
+      style.getPropertyValue(`--${token}`).trim() ||
+      (token === 'ring' && theme['--ui-primary']) ||
+      style.getPropertyValue(name).trim()
+    if (value) theme[name] = value
+  }
+  return theme
+}
+
 /** Labeled button and popover for an inclusive range of local calendar dates. */
 export function DateRangePicker(props: DateRangePickerProps) {
   const [isOpen, setIsOpen] = useState(false)
+  const [popoverTheme, setPopoverTheme] = useState<CSSProperties>()
   const labelId = useId()
   const valueId = useId()
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -451,7 +490,11 @@ export function DateRangePicker(props: DateRangePickerProps) {
       <div className="dsc-range-trigger-field">
         <Popover
           isOpen={isOpen && !locked}
-          onOpenChange={setIsOpen}
+          onOpenChange={(open) => {
+            if (open) setPopoverTheme(readPopoverTheme(triggerRef.current))
+            setIsOpen(open)
+          }}
+          style={popoverTheme}
           placement="bottom start"
           className={cn(
             'dsc-range-popover bg-card p-0',

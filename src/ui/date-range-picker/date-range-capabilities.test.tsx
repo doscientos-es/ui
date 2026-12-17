@@ -41,6 +41,34 @@ describe('Constrained date calendars', () => {
     expect(onChange).toHaveBeenCalledExactlyOnceWith('2026-12-13', '2026-12-20')
   })
 
+  it('rejects reversed and impossible preset ranges without blocking valid leap days', async () => {
+    const onChange = vi.fn()
+    render(
+      <DateRangeCalendar
+        label="Vacances"
+        start=""
+        end=""
+        today="2028-02-01"
+        onChange={onChange}
+        presets={[
+          { label: 'Reversed', start: '2028-02-29', end: '2028-02-01' },
+          { label: 'Impossible', start: '2028-02-30', end: '2028-03-01' },
+          { label: 'Leap day', start: '2028-02-29', end: '2028-02-29' },
+        ]}
+      />,
+    )
+
+    for (const name of ['Reversed', 'Impossible']) {
+      const shortcut = screen.getByRole<HTMLButtonElement>('button', { name })
+      expect(shortcut.disabled).toBe(true)
+      await userEvent.click(shortcut)
+    }
+    expect(onChange).not.toHaveBeenCalled()
+
+    await userEvent.click(screen.getByRole('button', { name: 'Leap day' }))
+    expect(onChange).toHaveBeenCalledExactlyOnceWith('2028-02-29', '2028-02-29')
+  })
+
   it('opens the supplied month and jumps by localized month and year dropdowns', async () => {
     const onChange = vi.fn()
     render(
