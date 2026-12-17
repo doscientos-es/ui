@@ -21,6 +21,7 @@ import { floatingSurfaceClassName } from '../../lib/floating-surface'
 import { rankSearchItems } from '../../lib/fuzzy-search'
 import { textControlClassName } from '../../lib/text-control'
 import { getTextMatchParts } from '../../lib/text-match'
+import { useUiMessages } from '../ui-messages/ui-messages'
 import type { ComboboxFilterMode } from './combobox-filter-mode'
 import { useSelectedLabel } from './use-selected-label'
 
@@ -170,9 +171,7 @@ export function AutocompleteCombobox<T extends object>({
   label,
   description,
   errorMessage,
-  emptyState = (
-    <p className="text-muted-foreground px-3 py-7 text-center text-sm">No hay resultados.</p>
-  ),
+  emptyState: empty,
   filterMode = 'fuzzy',
   suggestion = true,
   placeholder,
@@ -180,6 +179,13 @@ export function AutocompleteCombobox<T extends object>({
   onKeyDown,
   ...props
 }: AutocompleteComboboxProps<T>) {
+  const { common } = useUiMessages()
+  const emptyState =
+    empty === undefined ? (
+      <p className="text-muted-foreground px-3 py-7 text-center text-sm">{common.noResults}</p>
+    ) : (
+      empty
+    )
   const [internalValue, setInternalValue] = useState<Key | null>(defaultValue ?? null)
   const [internalInputValue, setInternalInputValue] = useState(() => {
     const initialValue = value === undefined ? defaultValue : value

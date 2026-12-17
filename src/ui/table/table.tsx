@@ -5,6 +5,7 @@ import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type TableProps = React.ComponentProps<'table'> & {
   containerClassName?: string
+  containerProps?: Pick<React.ComponentProps<'div'>, 'onScroll' | 'style' | 'ref'>
   density?: 'compact' | 'comfortable'
 }
 
@@ -12,12 +13,14 @@ export type TableProps = React.ComponentProps<'table'> & {
 export function Table({
   className,
   containerClassName,
+  containerProps,
   density = 'comfortable',
   ...props
 }: TableProps) {
   return (
     <div
       data-slot="table-container"
+      {...containerProps}
       className={cn('relative w-full overflow-x-auto', containerClassName)}
     >
       <table

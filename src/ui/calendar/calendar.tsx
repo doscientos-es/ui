@@ -11,6 +11,8 @@ import {
   type ReactNode,
 } from 'react'
 
+import { useUiLocale } from '../ui-messages/ui-messages'
+
 export type CalendarView = 'month' | 'week' | 'day' | 'agenda'
 
 export type CalendarItem = {
@@ -90,10 +92,16 @@ export function Calendar({
   onItemMove,
   renderItem,
   renderResource,
-  'aria-label': label = 'Calendario',
+  'aria-label': label,
   getItemLabel = (item) => String(item.title ?? item.id),
   className,
 }: CalendarProps) {
+  const { labels, region } = useUiLocale()
+  const formatDay = useMemo(
+    () =>
+      new Intl.DateTimeFormat(region, { weekday: 'long', day: 'numeric', month: 'long' }).format,
+    [region],
+  )
   const [draggingId, setDraggingId] = useState<string | null>(null)
   const [announcement, setAnnouncement] = useState('')
   const rootRef = useRef<HTMLDivElement>(null)
@@ -165,7 +173,7 @@ export function Calendar({
         type="button"
         key={item.id}
         data-calendar-item={item.id}
-        aria-label={`${getItemLabel(item)}, ${formatDay(item.start)}, ${item.allDay ? 'todo el día' : formatTime(item.start.getHours() * 60 + item.start.getMinutes())}`}
+        aria-label={`${getItemLabel(item)}, ${formatDay(item.start)}, ${item.allDay ? labels.day : formatTime(item.start.getHours() * 60 + item.start.getMinutes())}`}
         aria-describedby={editable ? instructionsId : undefined}
         className={
           timed
@@ -191,7 +199,7 @@ export function Calendar({
     <div
       ref={rootRef}
       role="region"
-      aria-label={label}
+      aria-label={label ?? labels.calendar}
       tabIndex={0}
       className={className}
       data-slot="calendar"
@@ -200,8 +208,7 @@ export function Calendar({
     >
       {onItemMove ? (
         <p id={instructionsId} className="dsc-calendar__instructions">
-          Para mover un evento: Alt + ↑/↓ cambia la hora, Alt + RePág/AvPág cambia el día y Alt +
-          ←/→ cambia el recurso.
+          {labels.instructions}
         </p>
       ) : null}
       <output className="sr-only" aria-live="polite" aria-atomic="true">
@@ -234,7 +241,7 @@ export function Calendar({
             className="dsc-calendar__time-scroll"
             tabIndex={0}
             role="region"
-            aria-label="Horario"
+            aria-label={labels.schedule}
           >
             <div className="dsc-calendar__time-grid">
               <div className="dsc-calendar__time-axis" aria-hidden="true">
@@ -334,13 +341,6 @@ function atMinutes(day: Date, minutes: number) {
   const next = new Date(day)
   next.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0)
   return next
-}
-function formatDay(date: Date) {
-  return new Intl.DateTimeFormat('es-ES', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-  }).format(date)
 }
 function formatTime(minutes: number) {
   return `${String(Math.floor(minutes / 60)).padStart(2, '0')}:${String(minutes % 60).padStart(2, '0')}`

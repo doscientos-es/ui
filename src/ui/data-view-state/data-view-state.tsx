@@ -1,6 +1,8 @@
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { Button } from '../button/button'
+import { useUiLocale, useUiMessages } from '../ui-messages/ui-messages'
 
 /** Composable empty, loading, or recoverable state for a data view. */
 export function DataViewState({ className, ...props }: React.ComponentProps<'section'>) {
@@ -26,7 +28,7 @@ export function DataViewStateDescription({ className, ...props }: React.Componen
   return (
     <p
       data-slot="data-view-state-description"
-      className={cn('text-sm text-muted-foreground', className)}
+      className={cn('text-muted-foreground text-sm', className)}
       {...props}
     />
   )
@@ -38,5 +40,39 @@ export function DataViewStateActions({ className, ...props }: React.ComponentPro
       className={cn('flex items-center gap-2', className)}
       {...props}
     />
+  )
+}
+
+export function DataState({
+  status,
+  children,
+  message,
+  onRetry,
+}: {
+  status: 'loading' | 'empty' | 'error' | 'denied' | 'ready'
+  children?: React.ReactNode
+  message?: React.ReactNode
+  onRetry?: () => void
+}) {
+  const { common } = useUiMessages()
+  const { labels } = useUiLocale()
+  if (status === 'ready') return <>{children}</>
+  const copy = {
+    loading: common.loading,
+    empty: common.noResults,
+    error: labels.error,
+    denied: labels.denied,
+  }
+  return (
+    <DataViewState aria-busy={status === 'loading'}>
+      <DataViewStateTitle role={status === 'error' ? 'alert' : 'status'}>
+        {message ?? copy[status]}
+      </DataViewStateTitle>
+      {status === 'error' && onRetry && (
+        <Button type="button" onPress={onRetry}>
+          {labels.retry}
+        </Button>
+      )}
+    </DataViewState>
   )
 }

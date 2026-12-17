@@ -8,6 +8,7 @@ import {
 } from 'react-aria-components'
 
 import { cn } from '../../lib/cn'
+import { useUiLocale } from '../ui-messages/ui-messages'
 
 export type QuantityInputProps = Omit<AriaNumberFieldProps, 'children' | 'className'> & {
   className?: string
@@ -20,12 +21,15 @@ export type QuantityInputProps = Omit<AriaNumberFieldProps, 'children' | 'classN
 export function QuantityInput({
   className,
   inputClassName,
-  decrementAriaLabel = 'Disminuir cantidad',
-  incrementAriaLabel = 'Aumentar cantidad',
+  decrementAriaLabel: decrementAriaLabelProp,
+  incrementAriaLabel: incrementAriaLabelProp,
   minValue = 0,
   step = 1,
   ...props
 }: QuantityInputProps) {
+  const { labels: copy } = useUiLocale()
+  const decrementAriaLabel = decrementAriaLabelProp ?? copy.decrease
+  const incrementAriaLabel = incrementAriaLabelProp ?? copy.increase
   return (
     <AriaNumberField
       {...props}
@@ -52,7 +56,7 @@ export function QuantityInput({
         <AriaInput
           data-slot="quantity-input-value"
           className={cn(
-            'w-14 min-w-0 bg-transparent px-1 text-center text-sm text-foreground tabular-nums outline-none',
+            'text-foreground w-14 min-w-0 bg-transparent px-1 text-center text-sm tabular-nums outline-none',
             inputClassName,
           )}
         />

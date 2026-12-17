@@ -1,22 +1,95 @@
-import type * as React from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 
-import { cn } from '../../lib/cn'
-import { DrawerContent, DrawerFooter, DrawerHeader } from '../drawer/drawer'
+import { LinkButton } from '../button/button'
+import { ConfirmDialog } from '../confirm-dialog/confirm-dialog'
+import { Drawer, DrawerFooter } from '../drawer/drawer'
+import { useUiLocale, useUiMessages } from '../ui-messages/ui-messages'
 
-/**
- * Drawer content frame for record details.
- * Use it as the content of `DrawerTrigger`, or control it directly with `open` and `onOpenChange`.
- */
-export function DetailDrawer({ children, ...props }: React.ComponentProps<typeof DrawerContent>) {
-  return <DrawerContent {...props}>{children}</DrawerContent>
+export function UnsavedChangesGuard({ dirty }: { dirty: boolean }) {
+  useEffect(() => {
+    if (!dirty) return
+    function warn(event: BeforeUnloadEvent) {
+      event.preventDefault()
+      event.returnValue = true
+    }
+    window.addEventListener('beforeunload', warn)
+    return () => window.removeEventListener('beforeunload', warn)
+  }, [dirty])
+  return null
 }
-export function DetailDrawerBody({ className, ...props }: React.ComponentProps<'div'>) {
+
+export type DetailDrawerProps = {
+  title: string
+  description?: ReactNode
+  children: ReactNode
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  href?: string
+  actions?: ReactNode
+  isDirty?: boolean
+  isPending?: boolean
+}
+export function DetailDrawer({ open, ...props }: DetailDrawerProps) {
+  return open ? <Panel {...props} /> : null
+}
+function Panel({
+  title,
+  description,
+  children,
+  onOpenChange,
+  href,
+  actions,
+  isDirty = false,
+  isPending = false,
+}: Omit<DetailDrawerProps, 'open'>) {
+  const [confirm, setConfirm] = useState(false)
+  const { formDialog } = useUiMessages()
+  const { labels } = useUiLocale()
   return (
-    <div
-      data-slot="detail-drawer-body"
-      className={cn('min-h-0 flex-1 overflow-y-auto px-4', className)}
-      {...props}
-    />
+    <>
+      <UnsavedChangesGuard dirty={isDirty} />
+      <Drawer
+        open
+        title={title}
+        description={description}
+        isDismissable={!isPending}
+        isKeyboardDismissDisabled={isPending}
+        showCloseButton={!isPending}
+        className="data-[side=right]:w-full data-[side=right]:max-w-3xl"
+        onOpenChange={(next) => {
+          if (next || isPending) return
+          if (isDirty) setConfirm(true)
+          else onOpenChange(false)
+        }}
+      >
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 pb-4">{children}</div>
+        {(actions || href) && (
+          <DrawerFooter>
+            <div className="flex flex-wrap justify-end gap-2">
+              {actions}
+              {href && (
+                <LinkButton href={href} isDisabled={isPending || isDirty} variant="outline">
+                  {labels.detail}
+                </LinkButton>
+              )}
+            </div>
+          </DrawerFooter>
+        )}
+      </Drawer>
+      <ConfirmDialog
+        open={confirm}
+        onOpenChange={setConfirm}
+        title={formDialog.discardTitle}
+        description={formDialog.discardDescription}
+        confirmLabel={formDialog.discardConfirm}
+        cancelLabel={formDialog.discardCancel}
+        destructive
+        isPending={isPending}
+        onConfirm={() => {
+          setConfirm(false)
+          onOpenChange(false)
+        }}
+      />
+    </>
   )
 }
-export { DrawerFooter as DetailDrawerFooter, DrawerHeader as DetailDrawerHeader }

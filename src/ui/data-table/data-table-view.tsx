@@ -1,7 +1,8 @@
 import type { RowData } from '@tanstack/react-table'
 import { ArrowDown, ArrowUp, ArrowUpDown } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 
+import { cn } from '../../lib/cn'
 import { Button } from '../button/button'
 import {
   Table,
@@ -16,6 +17,7 @@ import {
   type TableProps,
 } from '../table/table'
 import { useUiMessages, type UiMessages } from '../ui-messages/ui-messages'
+import { columnStyle, type TableLayout } from './column-layout'
 import type { DataTableInstance } from './use-data-table'
 
 export type DataTableLabels = UiMessages['dataTable']
@@ -23,6 +25,11 @@ export type DataTableLabels = UiMessages['dataTable']
 export type DataTableProps<T extends RowData> = Omit<TableProps, 'children' | 'aria-busy'> & {
   table: DataTableInstance<T>
   caption?: ReactNode
+  layout?: TableLayout
+  stickyHeader?: boolean
+  /** Opt-in fixed-height rows. Provide the actual rendered row height in pixels. */
+  virtualRows?: { rowHeight: number; viewportHeight: number }
+  renderColumnAction?: (id: string) => ReactNode
   loading?: boolean
   loadingContent?: ReactNode
   emptyContent?: ReactNode
@@ -35,6 +42,13 @@ export type DataTableProps<T extends RowData> = Omit<TableProps, 'children' | 'a
 export function DataTable<T extends RowData>({
   table,
   caption,
+  layout,
+  virtualRows,
+  containerProps,
+  stickyHeader = Boolean(virtualRows),
+  renderColumnAction,
+  containerClassName,
+  density,
   loading = false,
   loadingContent,
   emptyContent,
@@ -46,11 +60,63 @@ export function DataTable<T extends RowData>({
   const rows = table.getRowModel().rows
   const colSpan = Math.max(1, table.getVisibleLeafColumns().length)
 
+  const [offset, setOffset] = useState(0)
+  const virtual =
+    virtualRows &&
+    Number.isFinite(virtualRows.rowHeight) &&
+    virtualRows.rowHeight > 0 &&
+    Number.isFinite(virtualRows.viewportHeight) &&
+    virtualRows.viewportHeight > 0
+      ? virtualRows
+      : undefined
+  const height = virtual?.rowHeight ?? 1
+  const size = virtual ? Math.ceil(virtual.viewportHeight / height) + 12 : rows.length
+  const start = virtual
+    ? Math.min(Math.max(0, rows.length - size), Math.max(0, Math.floor(offset / height) - 6))
+    : 0
+  const end = Math.min(rows.length, start + size)
+  const headerCount = table.getHeaderGroups().length
+  function spacer(count: number) {
+    return count > 0 ? (
+      <tr aria-hidden="true">
+        <td style={{ height: count * height, padding: 0, border: 0 }} colSpan={colSpan} />
+      </tr>
+    ) : null
+  }
+  function cellProps(id: string) {
+    const side = layout?.left === id ? 'left' : layout?.right === id ? 'right' : undefined
+    return {
+      style: columnStyle(layout, id),
+      className: cn(
+        side && 'bg-background z-10 md:sticky',
+        side === 'left' && 'left-0',
+        side === 'right' && 'right-0',
+      ),
+    }
+  }
   return (
     <>
-      <Table aria-busy={loading || undefined} {...props}>
+      <Table
+        aria-rowcount={virtual ? rows.length + headerCount : undefined}
+        containerProps={
+          virtual
+            ? {
+                ...containerProps,
+                style: { ...containerProps?.style, maxHeight: virtual.viewportHeight },
+                onScroll: (event) => {
+                  setOffset(event.currentTarget.scrollTop)
+                  containerProps?.onScroll?.(event)
+                },
+              }
+            : containerProps
+        }
+        density={layout?.density ?? density}
+        containerClassName={cn(stickyHeader && 'max-h-[65dvh] overflow-auto', containerClassName)}
+        aria-busy={loading || undefined}
+        {...props}
+      >
         {caption !== undefined && caption !== null && <TableCaption>{caption}</TableCaption>}
-        <TableHeader>
+        <TableHeader className={stickyHeader ? 'bg-background sticky top-0 z-20' : undefined}>
           {table.getHeaderGroups().map((group) => (
             <TableRow key={group.id}>
               {group.headers.map((header) => {
@@ -63,6 +129,9 @@ export function DataTable<T extends RowData>({
                 return (
                   <TableHead
                     key={header.id}
+                    {...(!header.isPlaceholder && !header.subHeaders.length
+                      ? cellProps(header.column.id)
+                      : {})}
                     colSpan={header.colSpan}
                     scope={!header.isPlaceholder && !header.subHeaders.length ? 'col' : undefined}
                     aria-sort={
@@ -81,6 +150,9 @@ export function DataTable<T extends RowData>({
                     ) : header.isPlaceholder ? null : (
                       <table.FlexRender header={header} />
                     )}
+                    {!header.isPlaceholder &&
+                      !header.subHeaders.length &&
+                      renderColumnAction?.(header.column.id)}
                   </TableHead>
                 )
               })}
@@ -88,15 +160,22 @@ export function DataTable<T extends RowData>({
           ))}
         </TableHeader>
         <TableBody>
-          {rows.map((row) => (
-            <TableRow key={row.id} data-state={row.getIsSelected() ? 'selected' : undefined}>
+          {spacer(start)}
+          {(virtual ? rows.slice(start, end) : rows).map((row, index) => (
+            <TableRow
+              aria-rowindex={virtual ? start + index + headerCount + 1 : undefined}
+              style={virtual ? { height } : undefined}
+              key={row.id}
+              data-state={row.getIsSelected() ? 'selected' : undefined}
+            >
               {row.getVisibleCells().map((cell) => (
-                <TableCell key={cell.id}>
+                <TableCell key={cell.id} {...cellProps(cell.column.id)}>
                   <table.FlexRender cell={cell} />
                 </TableCell>
               ))}
             </TableRow>
           ))}
+          {spacer(rows.length - end)}
           {!rows.length &&
             (loading ? (
               <TableLoading colSpan={colSpan}>{loadingContent}</TableLoading>

@@ -18,6 +18,7 @@ import { cn } from '../../lib/cn'
 import { Button } from '../button/button'
 import { Popover } from '../popover/popover'
 import { Tooltip } from '../tooltip/tooltip'
+import { useUiLocale } from '../ui-messages/ui-messages'
 import {
   calendarDate,
   dateRangePresets,
@@ -84,10 +85,12 @@ export type DateRangePickerProps = DateRangeCalendarProps & {
 }
 
 function useDateRangeLocale({
-  locale = 'es-ES',
+  locale: localeProp,
   labels,
   presetLabels,
 }: Pick<DateRangePickerProps, 'locale' | 'labels' | 'presetLabels'>) {
+  const { region } = useUiLocale()
+  const locale = localeProp ?? region
   return useMemo(() => {
     const language = locale.split('-')[0]?.toLowerCase()
     const messages = dateRangeLabels(locale, labels, presetLabels)
@@ -266,7 +269,7 @@ function DateRangeContent({
                   variant={active ? 'secondary' : 'ghost'}
                   size="sm"
                   className={cn(
-                    'dsc-range-preset h-auto justify-between gap-1.5 whitespace-normal text-start',
+                    'dsc-range-preset h-auto justify-between gap-1.5 text-start whitespace-normal',
                     active && 'bg-primary/10 text-foreground hover:bg-primary/15',
                   )}
                   aria-pressed={active}

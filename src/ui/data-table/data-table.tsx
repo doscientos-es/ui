@@ -7,6 +7,8 @@ export {
   type DataTableInstance,
   type DataTableOptions,
 } from './use-data-table'
+export { TableColumnPicker, type TableColumnPickerProps } from './table-column-picker'
+export { useTableColumns, type TableColumnOption, type TableColumns } from './use-table-columns'
 export type {
   ColumnFiltersState,
   ColumnVisibilityState,
@@ -14,3 +16,10 @@ export type {
   RowSelectionState,
   SortingState,
 } from '@tanstack/react-table'
+
+export * from './table-query'
+export * from './table-filters'
+export { TableLayoutMenu } from './table-layout'
+export { tableColumnOrder, type TableLayout } from './column-layout'
+export * from './table-actions'
+export { useTableQuery } from './use-table-query'

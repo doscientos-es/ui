@@ -5,6 +5,7 @@ import { useId } from 'react'
 
 import { cn } from '../../lib/cn'
 import { Button } from '../button/button'
+import { useUiLocale } from '../ui-messages/ui-messages'
 import type { SignatureValue } from './signature-data'
 import { SignatureInk } from './signature-ink'
 import { useSignaturePad } from './use-signature-pad'
@@ -36,13 +37,19 @@ export function SignaturePad({
   defaultValue,
   onChange,
   disabled = false,
-  label = 'Firma',
-  description = 'Firma con el dedo, un lápiz o el ratón. Si no puedes dibujar, solicita una alternativa.',
-  clearLabel = 'Borrar firma',
-  emptyLabel = 'Firma aquí',
-  signedLabel = 'Firma dibujada',
+  label: labelProp,
+  description: descriptionProp,
+  clearLabel: clearLabelProp,
+  emptyLabel: emptyLabelProp,
+  signedLabel: signedLabelProp,
   className,
 }: SignaturePadProps) {
+  const { labels: copy } = useUiLocale()
+  const label = labelProp ?? copy.signature
+  const description = descriptionProp ?? copy.draw
+  const clearLabel = clearLabelProp ?? copy.erase
+  const emptyLabel = emptyLabelProp ?? copy.sign
+  const signedLabel = signedLabelProp ?? copy.signed
   const labelId = useId()
   const descriptionId = useId()
   const { strokes, clear, handlers } = useSignaturePad({ value, defaultValue, onChange, disabled })

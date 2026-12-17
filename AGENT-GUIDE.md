@@ -18,6 +18,10 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
   y, en comboboxes, la búsqueda con `inputValue` / `onInputChange`.
 - Los comboboxes usan fuzzy local por defecto. Para resultados de servidor o filtrados
   por la app, usa `filterMode="external"`: no filtra ni reordena los resultados.
+- Idioma: configura `UiMessagesProvider` una vez en la raíz. `SelectField` usa
+  `common.selectPlaceholder` salvo que reciba `placeholder`. `Pagination` usa
+  `dataTable.pagination`, `previousPage`, `nextPage` y `page(n, total)`. Cuando
+  `total` es `null`, devuelve solo el nombre de la página, por ejemplo «Pàgina 2».
 - Tablas: `useDataTable` y `DataTable`; pasa `loading`, `emptyContent` y etiquetas
   según el estado real. Para composición propia usa `Table` y sus componentes.
 - Formularios modales: `FormDialog` gestiona la superficie y el estado `isPending`;
@@ -42,3 +46,19 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
 - Comprueba teclado, foco y estados vacío, carga, error y deshabilitado.
 - Usa los ejemplos de Storybook en **Application / Recipes** como referencia, no como
   implementación de persistencia: sus datos son ficticios.
+
+## Listados y fichas
+
+- Usa `UiMessagesProvider locale="ca"` para un producto en catalán. También admite
+  `es` y `en`. Los textos explícitos de cada campo tienen prioridad.
+- Para un listado consulta la historia `DataTable/Interactive`. Declara ID estables,
+  columnas autorizadas, cabecera fija y un único `DataTableToolbar`. Para datos remotos
+  usa `useTableQuery` con el router y filtra en el servidor antes de paginar.
+- Separa las preferencias de columnas y las vistas guardadas. Si se permite persistir
+  búsquedas, usa claves distintas por aplicación, organización, usuario y listado.
+- `ExportMenu` y `BulkActions` reciben operaciones de la aplicación. Ofrece solo los
+  formatos, alcances y acciones autorizados. Revalida permisos en cada petición.
+- `DetailDrawer` abre la ficha lateral. Usa `isDirty` e `isPending` en edición.
+  `FormDialog` ya protege el envío y permite confirmar el descarte de cambios.
+- Para campos especializados importa `MoneyField`, `PercentageField`, `PhoneField`
+  y `NifField` desde `@doscientos/ui/business-fields`. Usa `QuantityInput` para cantidades.
