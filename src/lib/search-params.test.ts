@@ -23,6 +23,13 @@ describe('search params', () => {
     expect(next.get('page')).toBe('0')
   })
 
+  it('accepts null-prototype records and query wrappers', () => {
+    const record = Object.assign(Object.create(null), { tag: ['a', 'b'] })
+    expect(readSearchParamArray(record, 'tag')).toEqual(['a', 'b'])
+    expect(toSearchParams({ toString: 'value' }).get('toString')).toBe('value')
+    expect(readSearchParamInt({ toString: () => 'page=4' }, 'page')).toBe(4)
+  })
+
   it('reads params consistently from server-style records', () => {
     const params = toSearchParams({ status: ['active', 'pending'], page: '3', sort: 'name' })
 

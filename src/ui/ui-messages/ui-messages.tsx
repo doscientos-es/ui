@@ -13,6 +13,7 @@ export type UiMessages = {
     loading: string
     noResults: string
     search: string
+    selectPlaceholder?: string
   }
   dialog: { close: string }
   bottomSheet: { expand: string }
@@ -52,6 +53,7 @@ export const defaultUiMessages: UiMessages = {
     loading: 'Cargando',
     noResults: 'No hay resultados.',
     search: 'Buscar',
+    selectPlaceholder: 'Selecciona una opción',
   },
   dialog: { close: 'Cerrar diálogo' },
   bottomSheet: { expand: 'Expandir panel' },

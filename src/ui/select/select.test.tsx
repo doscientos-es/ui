@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { UiMessagesProvider } from '../ui-messages/ui-messages'
 import {
   Select,
   SelectContent,
@@ -73,6 +74,34 @@ describe('SelectField', () => {
     { id: 'ana', name: 'Ana' },
     { id: 'sara', name: 'Sara' },
   ]
+
+  it('uses the catalog placeholder unless the field supplies one', () => {
+    const field = (
+      <SelectField
+        label="Cliente"
+        items={items}
+        getItemKey={(item) => item.id}
+        getItemLabel={(item) => item.name}
+      />
+    )
+    const { rerender } = render(field)
+    expect(screen.getByRole('button').textContent).toContain('Selecciona una opción')
+    const messages = { common: { selectPlaceholder: 'Tria una opció' } }
+    rerender(<UiMessagesProvider messages={messages}>{field}</UiMessagesProvider>)
+    expect(screen.getByRole('button').textContent).toContain('Tria una opció')
+    rerender(
+      <UiMessagesProvider messages={messages}>
+        <SelectField
+          label="Cliente"
+          placeholder="Tria client"
+          items={items}
+          getItemKey={(item) => item.id}
+          getItemLabel={(item) => item.name}
+        />
+      </UiMessagesProvider>,
+    )
+    expect(screen.getByRole('button').textContent).toContain('Tria client')
+  })
 
   it('selects with the shared item API and associates its label and feedback', async () => {
     const onChange = vi.fn()
