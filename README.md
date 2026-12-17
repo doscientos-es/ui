@@ -623,6 +623,6 @@ function InvoiceFilters({
   21 %). `NifField` comprueba la estructura de nueve caracteres, sin validar la letra.
   `PhoneField` admite prefijos internacionales. La aplicación valida los datos de dominio.
 - `DataState` presenta carga, vacío, error recuperable, acceso denegado y contenido.
-  `DetailDrawer` protege el cierre y bloquea la apertura del detalle mientras hay
+  `RecordDrawer` protege el cierre y bloquea la apertura del detalle mientras hay
   cambios pendientes. `UnsavedChangesGuard` protege la salida del navegador. La
   navegación interna requiere el bloqueo del router de la aplicación.

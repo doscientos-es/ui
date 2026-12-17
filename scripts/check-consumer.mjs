@@ -33,10 +33,10 @@ import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
 import {DataTable,DataTableToolbar,TableColumnPicker} from '@doscientos/ui/data-table'
 import {MoneyField} from '@doscientos/ui/business-fields'
-import {DetailDrawer} from '@doscientos/ui/detail-drawer'
+import {RecordDrawer} from '@doscientos/ui/detail-drawer'
 import {readSearchParamInt} from '@doscientos/ui/utils'
 import * as ui from '@doscientos/ui'
-for(const [name,component] of Object.entries({DataTable,DataTableToolbar,TableColumnPicker,MoneyField,DetailDrawer})){
+for(const [name,component] of Object.entries({DataTable,DataTableToolbar,TableColumnPicker,MoneyField,RecordDrawer})){
 assert.equal(typeof component,'function')
 assert.equal(ui[name],component)
 }

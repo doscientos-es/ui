@@ -58,7 +58,7 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
   búsquedas, usa claves distintas por aplicación, organización, usuario y listado.
 - `ExportMenu` y `BulkActions` reciben operaciones de la aplicación. Ofrece solo los
   formatos, alcances y acciones autorizados. Revalida permisos en cada petición.
-- `DetailDrawer` abre la ficha lateral. Usa `isDirty` e `isPending` en edición.
+- `RecordDrawer` abre la ficha lateral. Usa `isDirty` e `isPending` en edición.
   `FormDialog` ya protege el envío y permite confirmar el descarte de cambios.
 - Para campos especializados importa `MoneyField`, `PercentageField`, `PhoneField`
   y `NifField` desde `@doscientos/ui/business-fields`. Usa `QuantityInput` para cantidades.
