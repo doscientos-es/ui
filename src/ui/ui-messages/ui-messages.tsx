@@ -26,6 +26,8 @@ export type UiMessages = {
   }
   dataTable: {
     pagination: string
+    previousPage?: string
+    nextPage?: string
     previous: string
     next: string
     page: (page: number, pageCount: number | null) => string
@@ -66,6 +68,8 @@ export const defaultUiMessages: UiMessages = {
   },
   dataTable: {
     pagination: 'Paginación',
+    previousPage: 'Página anterior',
+    nextPage: 'Página siguiente',
     previous: 'Anterior',
     next: 'Siguiente',
     page: (page, pageCount) =>

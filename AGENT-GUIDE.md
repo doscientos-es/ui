@@ -18,6 +18,10 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
   y, en comboboxes, la búsqueda con `inputValue` / `onInputChange`.
 - Los comboboxes usan fuzzy local por defecto. Para resultados de servidor o filtrados
   por la app, usa `filterMode="external"`: no filtra ni reordena los resultados.
+- Idioma: configura `UiMessagesProvider` una vez en la raíz. `SelectField` usa
+  `common.selectPlaceholder` salvo que reciba `placeholder`. `Pagination` usa
+  `dataTable.pagination`, `previousPage`, `nextPage` y `page(n, total)`. Cuando
+  `total` es `null`, devuelve solo el nombre de la página, por ejemplo «Pàgina 2».
 - Tablas: `useDataTable` y `DataTable`; pasa `loading`, `emptyContent` y etiquetas
   según el estado real. Para composición propia usa `Table` y sus componentes.
 - Formularios modales: `FormDialog` gestiona la superficie y el estado `isPending`;
