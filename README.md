@@ -603,7 +603,7 @@ function InvoiceFilters({
   En servidor envía la consulta y valida campos, tipos y permisos antes de filtrar.
 - `DataTableColumnFilter` se puede colocar en la barra o en `renderColumnAction`.
   Usa `choice` para estados y catálogos con identificadores. Para búsquedas remotas
-  usa `AutocompleteCombobox` en modo externo. Para periodos con atajos usa `DateRangePicker`.
+  usa `EntityPicker` con `search(term, signal)` y `scopeKey` por organización. Para periodos con atajos usa `DateRangePicker`.
 - `TableLayoutMenu` controla densidad, anchos de 80 a 640 px, orden por arrastre o
   botones y una columna fija en cada extremo desde escritorio. Pasa el mismo `layout`
   a `DataTable` y el resultado de `tableColumnOrder(ids, layout)` a `state.columnOrder`.

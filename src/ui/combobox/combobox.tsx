@@ -322,7 +322,11 @@ export function AutocompleteCombobox<T extends object>({
       <ComboboxContent>
         <ComboboxList<T> emptyState={emptyState}>
           {(item) => (
-            <ComboboxItem id={getItemKey(item)} textValue={getItemLabel(item)}>
+            <ComboboxItem
+              aria-label={renderItem ? undefined : getItemLabel(item)}
+              id={getItemKey(item)}
+              textValue={getItemLabel(item)}
+            >
               {renderItem ? (
                 renderItem(item, inputValue)
               ) : (
