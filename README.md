@@ -101,6 +101,11 @@ mostrar saltos directos de mes y año. `selectionMode="day"` guarda ambos límit
 al elegir un día; los atajos pueden seguir configurando rangos. Ambos componentes
 aceptan `isDisabled` para bloquear cambios y conservar la selección visible.
 
+Al abrir `DateRangePicker`, el calendario flotante toma los tokens semánticos del
+botón que lo abre, aunque el tema esté aplicado a un contenedor local. No hace falta
+copiar el tema del cliente al documento para este selector. Los atajos personalizados
+con una fecha imposible, límites fuera de rango o inicio posterior al fin se deshabilitan.
+
 Los proyectos pueden definir los tokens semánticos en `:root` o `.dark` para aplicar la marca del cliente; no deben modificar los componentes. `@doscientos/ui` no sobrescribe esos tokens y usa los valores del tema del backoffice como fallback cuando falte alguno.
 
 Además de los tokens shadcn habituales, el paquete expone capas de producto para evitar

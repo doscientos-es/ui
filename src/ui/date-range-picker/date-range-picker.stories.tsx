@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import { DateRangeCalendar, DateRangePicker, type DateRangePickerProps } from './date-range-picker'
@@ -146,4 +146,53 @@ export const CalendarOnly: Story = {
 export const OpenBounds: Story = {
   args: { allowOpenStart: true, allowOpenEnd: true, end: '' },
   render: Calendar.render,
+}
+
+export const ScopedBrand: Story = {
+  tags: ['test:ui'],
+  render: (args) => (
+    <div
+      className="w-full max-w-72 overflow-hidden"
+      style={
+        {
+          '--primary': '#ce8c2c',
+          '--primary-foreground': '#171717',
+          '--card': '#fff9ed',
+          '--foreground': '#171717',
+          '--muted': '#f5ead8',
+          '--muted-foreground': '#594a39',
+          '--surface-subtle': '#fcf2e3',
+          '--secondary': '#f5ead8',
+          '--secondary-foreground': '#171717',
+        } as CSSProperties
+      }
+    >
+      <Example {...args} />
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement)
+    const page = within(canvasElement.ownerDocument.body)
+    const trigger = canvas.getByRole('button', { name: /Periodo del informe/ })
+    await userEvent.click(trigger)
+    const dialog = await page.findByRole('dialog', { name: 'Periodo del informe' })
+    const surface = within(dialog)
+    const day = surface.getByRole('button', { name: /13 de abril.*inicio del rango/ })
+    const done = surface.getByRole('button', { name: 'Listo' })
+
+    await expect(canvasElement.contains(dialog)).toBe(false)
+    await expect(getComputedStyle(day).backgroundColor).toBe('rgb(206, 140, 44)')
+    await expect(getComputedStyle(day).color).toBe('rgb(23, 23, 23)')
+    await expect(getComputedStyle(done).backgroundColor).toBe('rgb(206, 140, 44)')
+    if (
+      canvasElement.ownerDocument.defaultView?.matchMedia('(pointer: coarse), (width < 40rem)')
+        .matches
+    ) {
+      await expect(day.getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
+      await expect(done.getBoundingClientRect().height).toBeGreaterThanOrEqual(44)
+    }
+    await userEvent.keyboard('{Escape}')
+    await waitFor(() => expect(dialog).not.toBeInTheDocument())
+    await expect(trigger).toHaveFocus()
+  },
 }

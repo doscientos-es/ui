@@ -117,7 +117,7 @@
   opacity: 0.5;
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (width < 40rem) {
   .dsc-range-main .dsc-rdp-dropdown {
     min-block-size: 2.75rem;
   }
@@ -256,9 +256,9 @@
   min-height: 2rem;
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (width < 40rem) {
   [data-slot='date-range-calendar'] {
-    --range-day-size: 2.5rem;
+    --range-day-size: 2.75rem;
   }
 
   :is(.dsc-range-preset, .dsc-range-action)[data-slot='button'] {
@@ -297,9 +297,9 @@
   }
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (width < 40rem) {
   [data-slot='date-range-calendar'] .dsc-range-clear[data-slot='button'] {
-    inline-size: 2.5rem;
-    block-size: 2.5rem;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
   }
 }
