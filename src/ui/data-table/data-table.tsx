@@ -7,6 +7,8 @@ export {
   type DataTableInstance,
   type DataTableOptions,
 } from './use-data-table'
+export { TableColumnPicker, type TableColumnPickerProps } from './table-column-picker'
+export { useTableColumns, type TableColumnOption, type TableColumns } from './use-table-columns'
 export type {
   ColumnFiltersState,
   ColumnVisibilityState,

@@ -5,7 +5,9 @@ import { TableNumber, TableToolbar } from '../table/table'
 import {
   createDataTableSelectionColumn,
   DataTable,
+  TableColumnPicker,
   useDataTable,
+  useTableColumns,
   type DataTableColumn,
 } from './data-table'
 
@@ -28,9 +30,15 @@ const columns: DataTableColumn<Invoice>[] = [
 ]
 
 function InvoiceTable({ empty = false, loading = false }) {
+  const visibility = useTableColumns([
+    { id: 'id', label: 'Factura', required: true },
+    { id: 'client', label: 'Cliente' },
+    { id: 'amount', label: 'Importe' },
+  ])
   const table = useDataTable({
     data: empty || loading ? emptyInvoices : invoices,
     columns,
+    state: { columnVisibility: visibility.columnVisibility },
     getRowId: (row) => row.id,
     initialState: { pagination: { pageIndex: 0, pageSize: 2 } },
   })
@@ -43,6 +51,7 @@ function InvoiceTable({ empty = false, loading = false }) {
           className="w-64"
           onChange={(event) => table.setGlobalFilter(event.target.value)}
         />
+        <TableColumnPicker columns={visibility} compactMobile />
       </TableToolbar>
       <DataTable
         table={table}

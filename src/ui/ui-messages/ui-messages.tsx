@@ -27,6 +27,9 @@ export type UiMessages = {
     pagination: string
     previous: string
     next: string
+    columns?: string
+    visibleColumns?: string
+    resetColumns?: string
     page: (page: number, pageCount: number | null) => string
   }
   metricCard: { loading: string }
@@ -66,6 +69,9 @@ export const defaultUiMessages: UiMessages = {
     pagination: 'Paginación',
     previous: 'Anterior',
     next: 'Siguiente',
+    columns: 'Columnas',
+    visibleColumns: 'Columnas visibles',
+    resetColumns: 'Restablecer columnas',
     page: (page, pageCount) =>
       pageCount === null ? `Página ${page}` : `Página ${page} de ${pageCount}`,
   },
