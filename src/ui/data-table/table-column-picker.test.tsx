@@ -32,18 +32,14 @@ describe('TableColumnPicker', () => {
     const key = 'ui.test.columns'
     localStorage.setItem(key, '{"name":false,"amount":false}')
     localStorage.setItem(key + '2', 'invalid')
-    const { result, rerender } = renderHook(
-      (scope) =>
-        useTableColumns(
-          [
-            { ...options[0], required: true },
-            options[1],
-            { id: 'new', label: 'Nueva' },
-          ],
-          scope,
-        ),
-      { initialProps: key },
-    )
+    const updated = [
+      { ...options[0], required: true },
+      options[1],
+      { id: 'new', label: 'Nueva' },
+    ]
+    const { result, rerender } = renderHook((scope: string) => useTableColumns(updated, scope), {
+      initialProps: key,
+    })
     expect(result.current.visible).toEqual(['name', 'new'])
     rerender(key + '2')
     expect(result.current.visible).toEqual(['name', 'amount', 'new'])

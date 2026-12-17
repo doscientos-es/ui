@@ -376,6 +376,15 @@ dominio ni a una librería de gráficas.
   `state` y sus callbacks `on…Change`, y pasa `rowCount` o `pageCount`. La app resuelve la
   consulta y decide cuándo volver a la primera página. `renderPagination` sustituye el pie
   predeterminado, no el modelo de paginación.
+- Para elegir columnas visibles, usa `useTableColumns(options, storageKey)` y pasa el
+  resultado a `<TableColumnPicker columns={visibility} compactMobile />` en `TableToolbar`.
+  Conecta `state: { columnVisibility: visibility.columnVisibility }` en `useDataTable`.
+  En una tabla propia usa `visibility.visible` para las cabeceras y las celdas.
+  Cada opción lleva `id` y `label`. Marca identificadores esenciales con `required: true`
+  y datos secundarios con `initiallyHidden: true`. Incluye solo campos autorizados.
+  Omite la clave para mantener la selección en memoria o usa una clave estable por app,
+  organización, usuario y vista. Se guardan únicamente diferencias respecto a los valores
+  iniciales. Ocultar campos no altera la consulta ni los permisos de exportación.
 - Compón controles con `table.setGlobalFilter`, `column.toggleVisibility` o
   `table.setColumnOrder`. `createDataTableSelectionColumn` añade casillas de fila y de la
   página actual; pasa `getRowId` para conservar la selección al cambiar de página o datos.
