@@ -31,12 +31,12 @@ try {
     `
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
-import {DataTable,DataTableToolbar,TableColumnPicker} from '@doscientos/ui/data-table'
+import {DataTable,DataTableToolbar,TableQueryProvider,useTableQuery,TableColumnPicker} from '@doscientos/ui/data-table'
 import {MoneyField} from '@doscientos/ui/business-fields'
 import {RecordDrawer} from '@doscientos/ui/detail-drawer'
 import {readSearchParamInt} from '@doscientos/ui/utils'
 import * as ui from '@doscientos/ui'
-for(const [name,component] of Object.entries({DataTable,DataTableToolbar,TableColumnPicker,MoneyField,RecordDrawer})){
+for(const [name,component] of Object.entries({DataTable,DataTableToolbar,TableQueryProvider,useTableQuery,TableColumnPicker,MoneyField,RecordDrawer})){
 assert.equal(typeof component,'function')
 assert.equal(ui[name],component)
 }

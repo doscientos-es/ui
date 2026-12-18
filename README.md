@@ -626,3 +626,79 @@ function InvoiceFilters({
   `RecordDrawer` protege el cierre y bloquea la apertura del detalle mientras hay
   cambios pendientes. `UnsavedChangesGuard` protege la salida del navegador. La
   navegación interna requiere el bloqueo del router de la aplicación.
+
+### Conectar el router una vez
+
+Monta `TableQueryProvider` desde `@doscientos/ui/data-table` en la ruta o layout que
+conoce los filtros. Los listados descendientes usan `useTableQuery(fields)`. La
+firma explícita con parámetros y callback sigue funcionando y tiene prioridad.
+El proveedor siempre lee la ubicación actual del router, también al volver atrás.
+No instala listeners globales ni modifica el historial por su cuenta.
+
+**TanStack Router y Start.** Si la ruta valida `q`, `state` (array de cadenas),
+`page` y ordenación, conserva el objeto de búsqueda nativo. Declara las claves en
+`validateSearch` y usa el tipo real de la ruta para validar los valores de escritura.
+
+```tsx
+function RouteLayout() {
+  const search = Route.useSearch()
+  const navigate = Route.useNavigate()
+  return (
+    <TableQueryProvider
+      router={{
+        read: () => ({ search: search.q ?? '', filters: { state: search.state ?? [] } }),
+        write: (next) => {
+          void navigate({
+            replace: true,
+            resetScroll: false,
+            search: (prev) => ({
+              ...prev,
+              q: next.search || undefined,
+              state: next.filters.state,
+              page: undefined,
+            }),
+          })
+        },
+      }}
+    >
+      <Invoices />
+    </TableQueryProvider>
+  )
+}
+```
+
+Con claves propias, traduce solo las de la tabla. Para un enum escalar como
+`estat` usa selección única y valida el valor antes de navegar. No conviertas
+objetos de búsqueda anidados en cadenas. Para varias tablas, usa proveedores
+por sección o discrimina por `prefix` dentro de `read` y `write`. El adaptador
+tipado decide cómo reiniciar la página.
+
+**Next App Router.** En un componente cliente que reciba `children` usa
+`usePathname`, `useRouter` y `useSearchParams` de `next/navigation`. Mantén
+el proveedor dentro del límite de Suspense que corresponda a ese listado.
+
+```tsx
+const pathname = usePathname()
+const router = useRouter()
+const params = useSearchParams()
+return (
+  <TableQueryProvider
+    router={{
+      params: params.toString(),
+      replace: (next) => {
+        const query = next.toString()
+        router.replace(pathname + (query ? '?' + query : '') + window.location.hash, {
+          scroll: false,
+        })
+      },
+    }}
+  >
+    {children}
+  </TableQueryProvider>
+)
+```
+
+**React Router.** Con `const [params, setParams] = useSearchParams()`, pasa
+`router={{ params, replace: (next) => setParams(next, { replace: true, preventScrollReset: true }) }}`.
+Con parámetros planos, cada tabla de la misma página debe usar claves distintas,
+por ejemplo `useTableQuery(fields, { prefix: 'invoices.', pageKey: 'invoices.page' })`.

@@ -62,3 +62,8 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
   `FormDialog` ya protege el envío y permite confirmar el descarte de cambios.
 - Para campos especializados importa `MoneyField`, `PercentageField`, `PhoneField`
   y `NifField` desde `@doscientos/ui/business-fields`. Usa `QuantityInput` para cantidades.
+
+- Conecta `TableQueryProvider` en la ruta o layout común y usa `useTableQuery(fields)`.
+  En TanStack Start o Router, adapta el objeto validado con `read` y `write` y conserva
+  los parámetros ajenos mediante el actualizador funcional de navegación. En Next o
+  React Router, usa `params` y `replace`. Hay ejemplos de las tres integraciones en README.
