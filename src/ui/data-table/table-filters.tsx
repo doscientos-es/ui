@@ -7,7 +7,13 @@ import { SearchField } from '../search-field/search-field'
 import { TableToolbar } from '../table/table'
 import { TextField } from '../text-field/text-field'
 import { useUiLocale, useUiMessages } from '../ui-messages/ui-messages'
-import { readTableQuery, writeTableQuery, type TableFilter, type TableQuery } from './table-query'
+import {
+  hasTableFilterValue,
+  readTableQuery,
+  writeTableQuery,
+  type TableFilter,
+  type TableQuery,
+} from './table-query'
 
 export type DataTableColumnFilterProps = {
   field: TableFilter
@@ -19,6 +25,9 @@ export function DataTableColumnFilter({ field, value, onChange }: DataTableColum
   const { labels } = useUiLocale()
   const [first = '', second = ''] = value
   const [search, setSearch] = useState('')
+  const [draftOperator, setDraftOperator] = useState('contains')
+  const active = hasTableFilterValue(field, value)
+  const operator = active ? second || 'contains' : draftOperator
   const title = labels.filter + ' · ' + field.label
   return (
     <Popover
@@ -27,14 +36,14 @@ export function DataTableColumnFilter({ field, value, onChange }: DataTableColum
       className="w-72 max-w-[calc(100vw-2rem)] p-3"
       trigger={
         <Button
-          variant={value.length ? 'secondary' : 'outline'}
+          variant={active ? 'secondary' : 'outline'}
           size="sm"
           type="button"
           aria-label={title}
-          aria-pressed={value.length > 0}
+          aria-pressed={active}
         >
           {field.label}
-          {value.length ? ' •' : ''}
+          {active ? ' •' : ''}
         </Button>
       }
     >
@@ -75,8 +84,12 @@ export function DataTableColumnFilter({ field, value, onChange }: DataTableColum
             <select
               className="bg-background rounded-md border p-2"
               aria-label={labels.filter}
-              value={second || 'contains'}
-              onChange={(e) => onChange([first, e.target.value])}
+              value={operator}
+              onChange={(e) => {
+                const next = e.target.value
+                setDraftOperator(next)
+                if (active) onChange([first, next])
+              }}
             >
               {(['contains', 'starts', 'equals'] as const).map((key) => (
                 <option key={key} value={key}>
@@ -87,7 +100,10 @@ export function DataTableColumnFilter({ field, value, onChange }: DataTableColum
             <TextField
               label={field.label}
               value={first}
-              onChange={(v) => onChange(v ? [v, second || 'contains'] : [])}
+              onChange={(v) => {
+                setDraftOperator(operator)
+                onChange(v.trim() ? [v, operator] : [])
+              }}
             />
           </>
         ) : (
@@ -116,6 +132,7 @@ export function DataTableColumnFilter({ field, value, onChange }: DataTableColum
           variant="ghost"
           onPress={() => {
             setSearch('')
+            setDraftOperator('contains')
             onChange([])
           }}
         >
@@ -185,7 +202,7 @@ export function DataTableToolbar({
           value={Object.hasOwn(query.filters, field.id) ? (query.filters[field.id] ?? []) : []}
           onChange={(values) => {
             const filters = { ...query.filters }
-            if (values.some(Boolean)) filters[field.id] = values
+            if (hasTableFilterValue(field, values)) filters[field.id] = values
             else delete filters[field.id]
             onChange({ ...query, filters })
           }}

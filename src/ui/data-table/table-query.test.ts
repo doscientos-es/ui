@@ -87,6 +87,17 @@ describe('table query', () => {
       expect(matchesTableFilter(field, null, [])).toBe(true)
     }
   })
+  it('ignores a draft text operator locally, including rows with missing values', () => {
+    const rows = [{ name: 'Ana' }, { name: null }]
+    const query = { search: '', filters: { name: [' ', 'equals'] } }
+    expect(filterTableRows(rows, fields, query, (row) => row.name)).toBe(rows)
+    expect(
+      matchesTableFilter({ id: 'name', label: 'Nombre', type: 'text' }, null, ['', 'equals']),
+    ).toBe(true)
+    expect(readTableQuery(writeTableQuery(new URLSearchParams(), query), fields).filters).toEqual(
+      {},
+    )
+  })
   it('orders known IDs only and clamps widths', () => {
     const layout = {
       density: 'compact' as const,

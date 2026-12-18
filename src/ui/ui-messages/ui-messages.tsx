@@ -120,6 +120,15 @@ function mergeMessages(base: UiMessages, override: UiMessagesOverride | undefine
   for (const group of Object.keys(base) as (keyof UiMessages)[]) {
     merged[group] = { ...base[group], ...override[group] }
   }
+  if (override.dataTable) {
+    const labels = override.dataTable
+    merged.dataTable = {
+      ...base.dataTable,
+      ...labels,
+      previousPage: labels.previousPage ?? labels.previous ?? base.dataTable.previousPage,
+      nextPage: labels.nextPage ?? labels.next ?? base.dataTable.nextPage,
+    }
+  }
   return merged as UiMessages
 }
 

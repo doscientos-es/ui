@@ -68,6 +68,10 @@ function normalize(value: FilterValue) {
     .toLowerCase()
 }
 
+export function hasTableFilterValue(field: TableFilter, values: readonly string[]) {
+  return field.type === 'text' ? Boolean(values[0]?.trim()) : values.some(Boolean)
+}
+
 /** Numeric and ISO calendar ranges include both endpoints. */
 export function matchesTableFilter(
   field: TableFilter,
@@ -75,7 +79,7 @@ export function matchesTableFilter(
   values: readonly string[],
 ) {
   const [first = '', second = ''] = values
-  if (!values.some(Boolean)) return true
+  if (!hasTableFilterValue(field, values)) return true
   if (value === null || value === undefined) return false
   switch (field.type) {
     case 'text': {
@@ -117,7 +121,9 @@ export function filterTableRows<T>(
   getValue: (row: T, id: string) => FilterValue,
 ) {
   const term = normalize(query.search)
-  const active = fields.filter((f) => Object.hasOwn(query.filters, f.id))
+  const active = fields.filter(
+    (f) => Object.hasOwn(query.filters, f.id) && hasTableFilterValue(f, query.filters[f.id] ?? []),
+  )
   if (!term && !active.length) return rows
   return rows.filter(
     (row) =>

@@ -26,6 +26,25 @@ describe('Pagination', () => {
     }
   })
 
+  it('uses legacy navigation translations and honors explicit page-level overrides', () => {
+    const labels = { previous: 'Enrere', next: 'Endavant' }
+    const { rerender } = render(
+      <UiMessagesProvider messages={{ dataTable: labels }}>
+        <Pagination page={2} pageCount={3} onPageChange={vi.fn()} />
+      </UiMessagesProvider>,
+    )
+    expect(screen.getByRole('button', { name: 'Enrere' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Endavant' })).toBeTruthy()
+
+    rerender(
+      <UiMessagesProvider messages={{ dataTable: { ...labels, nextPage: 'Pàgina següent' } }}>
+        <Pagination page={2} pageCount={3} onPageChange={vi.fn()} />
+      </UiMessagesProvider>,
+    )
+    expect(screen.getByRole('button', { name: 'Enrere' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Pàgina següent' })).toBeTruthy()
+  })
+
   it('labels pages, uses custom summaries and abbreviates long ranges', () => {
     render(
       <Pagination
