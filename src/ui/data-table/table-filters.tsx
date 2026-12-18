@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 
+import { useIsMobile } from '../../hooks/use-is-mobile'
 import { Button } from '../button/button'
 import { Checkbox } from '../checkbox/checkbox'
+import { FilterDisclosure, ActiveFilters, FilterChip } from '../filter-bar/filter-bar'
 import { Popover } from '../popover/popover'
 import { SearchField } from '../search-field/search-field'
 import { TableToolbar } from '../table/table'
@@ -148,6 +150,9 @@ export type DataTableToolbarProps = {
   query: TableQuery
   onChange: (query: TableQuery) => void
   debounceMs?: number
+  /** Group less frequently used filters; mobile groups all when set. */
+  primaryCount?: number
+  showActiveFilters?: boolean
   children?: ReactNode
 }
 
@@ -156,6 +161,8 @@ export function DataTableToolbar({
   query,
   onChange,
   debounceMs = 250,
+  primaryCount,
+  showActiveFilters = false,
   children,
 }: DataTableToolbarProps) {
   const { labels } = useUiLocale()
@@ -179,54 +186,107 @@ export function DataTableToolbar({
     )
     return () => clearTimeout(timer)
   }, [draft, query.search, debounceMs])
-  return (
-    <TableToolbar
-      onKeyDown={(event) => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-          event.preventDefault()
-          input.current?.focus()
-        }
+  const mobile = useIsMobile()
+  const limit = primaryCount === undefined ? fields.length : mobile ? 0 : Math.max(0, primaryCount)
+  const isActive = (field: TableFilter) =>
+    Object.hasOwn(query.filters, field.id) &&
+    hasTableFilterValue(field, query.filters[field.id] ?? [])
+  const active = fields.filter(isActive)
+  const controls = fields.map((field) => (
+    <DataTableColumnFilter
+      key={field.id}
+      field={field}
+      value={Object.hasOwn(query.filters, field.id) ? (query.filters[field.id] ?? []) : []}
+      onChange={(values) => {
+        const filters = { ...query.filters }
+        if (hasTableFilterValue(field, values)) filters[field.id] = values
+        else delete filters[field.id]
+        onChange({ ...query, filters })
       }}
-    >
-      <SearchField
-        inputRef={input}
-        placeholder={common.search}
-        value={draft}
-        onChange={setDraft}
-        className="min-w-0 flex-1 sm:min-w-48"
-      />
-      {fields.map((field) => (
-        <DataTableColumnFilter
-          key={field.id}
-          field={field}
-          value={Object.hasOwn(query.filters, field.id) ? (query.filters[field.id] ?? []) : []}
-          onChange={(values) => {
-            const filters = { ...query.filters }
-            if (hasTableFilterValue(field, values)) filters[field.id] = values
-            else delete filters[field.id]
-            onChange({ ...query, filters })
-          }}
+    />
+  ))
+  return (
+    <>
+      {' '}
+      <TableToolbar
+        onKeyDown={(event) => {
+          if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault()
+            input.current?.focus()
+          }
+        }}
+      >
+        <SearchField
+          inputRef={input}
+          placeholder={common.search}
+          value={draft}
+          onChange={setDraft}
+          className="min-w-0 flex-1 sm:min-w-48"
         />
-      ))}
-      {(draft || Object.keys(query.filters).length > 0) && (
-        <Button
-          type="button"
-          variant="ghost"
-          size="sm"
-          onPress={() => {
-            setDraft('')
-            onChange({ search: '', filters: {} })
-          }}
-        >
-          {labels.clear}
-        </Button>
+        {controls.slice(0, limit)}
+        {limit < fields.length && (
+          <FilterDisclosure activeCount={fields.slice(limit).filter(isActive).length}>
+            {controls.slice(limit)}
+          </FilterDisclosure>
+        )}
+        {(draft || Object.keys(query.filters).length > 0) && (
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onPress={() => {
+              setDraft('')
+              onChange({ search: '', filters: {} })
+            }}
+          >
+            {labels.clear}
+          </Button>
+        )}
+        {children}
+      </TableToolbar>
+      {showActiveFilters && active.length > 0 && (
+        <ActiveFilters>
+          {active.map((field) => {
+            const values = query.filters[field.id] ?? []
+            const content =
+              field.type === 'choice'
+                ? field.options
+                    .filter((o) => values.includes(o.id))
+                    .map((o) => o.label)
+                    .join(', ')
+                : field.type === 'boolean'
+                  ? values[0] === 'true'
+                    ? labels.yes
+                    : labels.no
+                  : field.type === 'text'
+                    ? values[0]
+                    : values.join(' – ')
+            return (
+              <FilterChip
+                key={field.id}
+                onRemove={() => {
+                  const filters = { ...query.filters }
+                  delete filters[field.id]
+                  onChange({ ...query, filters })
+                }}
+              >
+                {field.label + ': ' + content}
+              </FilterChip>
+            )
+          })}
+        </ActiveFilters>
       )}
-      {children}
-    </TableToolbar>
+    </>
   )
 }
 
-type SavedView = { name: string; params: string }
+type SavedView = { name: string; params: string; presentation?: string }
+export type SavedViewsProps = Pick<DataTableToolbarProps, 'fields' | 'query' | 'onChange'> & {
+  storageKey: string
+  /** Supply layout, visible columns and sorting only. Validate before applying stored values. */
+  presentation?: { snapshot: string; restore: (snapshot: string) => void }
+  persistSearch?: boolean
+}
 function readViews(key: string): SavedView[] {
   try {
     const values: unknown = JSON.parse(window.localStorage.getItem(key) ?? '[]')
@@ -239,9 +299,7 @@ function readViews(key: string): SavedView[] {
 }
 
 /** Opt in with an app/tenant/user/list key. Only filter state is persisted. */
-export function DataTableSavedViews(
-  props: Pick<DataTableToolbarProps, 'fields' | 'query' | 'onChange'> & { storageKey: string },
-) {
+export function DataTableSavedViews(props: SavedViewsProps) {
   return <Views key={props.storageKey} {...props} />
 }
 function Views({
@@ -249,7 +307,9 @@ function Views({
   query,
   onChange,
   storageKey,
-}: Pick<DataTableToolbarProps, 'fields' | 'query' | 'onChange'> & { storageKey: string }) {
+  presentation,
+  persistSearch = true,
+}: SavedViewsProps) {
   const { labels } = useUiLocale()
   const [open, setOpen] = useState(false)
   const [views, setViews] = useState<SavedView[]>([])
@@ -274,7 +334,11 @@ function Views({
             <Button
               variant="ghost"
               type="button"
-              onPress={() => onChange(readTableQuery(new URLSearchParams(v.params), fields))}
+              onPress={() => {
+                const next = readTableQuery(new URLSearchParams(v.params), fields)
+                onChange(persistSearch ? next : { ...next, search: query.search })
+                if (typeof v.presentation === 'string') presentation?.restore(v.presentation)
+              }}
             >
               {v.name}
             </Button>
@@ -297,7 +361,11 @@ function Views({
               ...views,
               {
                 name: name.trim(),
-                params: writeTableQuery(new URLSearchParams(), query).toString(),
+                params: writeTableQuery(
+                  new URLSearchParams(),
+                  persistSearch ? query : { ...query, search: '' },
+                ).toString(),
+                presentation: presentation?.snapshot,
               },
             ])
             setName('')

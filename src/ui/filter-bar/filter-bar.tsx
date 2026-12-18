@@ -2,14 +2,16 @@ import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
 import { Button } from '../button/button'
-import { useUiMessages } from '../ui-messages/ui-messages'
+import { Popover } from '../popover/popover'
+import { useUiLocale, useUiMessages } from '../ui-messages/ui-messages'
 
 /** Flexible toolbar container for filter controls and active-filter chips. */
 export function FilterBar({ className, ...props }: React.ComponentProps<'div'>) {
+  const { labels } = useUiLocale()
   return (
     <div
       role="group"
-      aria-label="Filtros"
+      aria-label={labels.filters}
       data-slot="filter-bar"
       className={cn('flex flex-wrap items-center gap-2', className)}
       {...props}
@@ -54,6 +56,7 @@ export function FilterChip({
   const { filterBar } = useUiMessages()
   return (
     <Button
+      data-filter-chip=""
       size="sm"
       variant="outline"
       aria-label={
@@ -66,5 +69,33 @@ export function FilterChip({
     >
       {children} <span aria-hidden="true">×</span>
     </Button>
+  )
+}
+
+export function FilterDisclosure({
+  activeCount = 0,
+  children,
+  label,
+}: {
+  activeCount?: number
+  children: React.ReactNode
+  label?: string
+}) {
+  const { labels } = useUiLocale()
+  const title = label ?? labels.filters
+  return (
+    <Popover
+      placement="bottom start"
+      title={title}
+      className="w-80 max-w-[calc(100vw-2rem)] p-3"
+      trigger={
+        <Button type="button" size="sm" variant="outline" className="max-md:min-h-11">
+          {title}
+          {activeCount > 0 ? ' (' + activeCount + ')' : ''}
+        </Button>
+      }
+    >
+      <div className="flex max-h-[60dvh] flex-wrap gap-2 overflow-auto py-2">{children}</div>
+    </Popover>
   )
 }

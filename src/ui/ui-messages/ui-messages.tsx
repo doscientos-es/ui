@@ -3,7 +3,7 @@ import { I18nProvider } from 'react-aria-components'
 
 import { operations, translatedMessages, type UiLocale } from './locales'
 export type { UiLocale } from './locales'
-import { createContext, useContext, useMemo, type ReactNode } from 'react'
+import { createContext, useContext, useMemo, type CSSProperties, type ReactNode } from 'react'
 
 /**
  * Built-in texts of the components, grouped by component. Spanish is the default; an app in
@@ -174,4 +174,76 @@ const LocaleContext = createContext<UiLocale>('es')
 export function useUiLocale() {
   const locale = useContext(LocaleContext)
   return { locale, region: regions[locale], labels: operations[locale] }
+}
+export { useUiSettings, type UiSettings } from '../../lib/ui-settings'
+import { UiSettingsContext, useUiSettings, type UiSettings } from '../../lib/ui-settings'
+import { TableQueryProvider } from '../data-table/table-query-provider'
+import type { TableRouter } from '../data-table/table-router'
+
+export type UiTheme = Partial<
+  Record<
+    | 'primary'
+    | 'primary-foreground'
+    | 'ring'
+    | 'radius'
+    | 'background'
+    | 'foreground'
+    | 'border'
+    | 'muted'
+    | 'muted-foreground'
+    | 'card'
+    | 'card-foreground',
+    string
+  >
+>
+export type DoscientosProviderProps = Partial<UiSettings> & {
+  children: ReactNode
+  theme?: UiTheme
+  locale?: UiLocale
+  messages?: UiMessagesOverride
+  tableRouter?: TableRouter
+}
+
+/** CSS overrides stay scoped to the subtree. For portals apply brand tokens at the document root. */
+export function DoscientosProvider({
+  children,
+  locale,
+  messages,
+  theme,
+  tableRouter,
+  density,
+  currency,
+  motion,
+}: DoscientosProviderProps) {
+  const parent = useUiSettings()
+  const settings = useMemo(
+    () => ({
+      density: density ?? parent.density,
+      currency: currency ?? parent.currency,
+      motion: motion ?? parent.motion,
+    }),
+    [density, currency, motion, parent],
+  )
+  const style: CSSProperties = Object.fromEntries(
+    Object.entries(theme ?? {}).map(([name, value]) => ['--ui-' + name, value]),
+  )
+  const content = tableRouter ? (
+    <TableQueryProvider router={tableRouter}>{children}</TableQueryProvider>
+  ) : (
+    children
+  )
+  return (
+    <UiSettingsContext.Provider value={settings}>
+      <UiMessagesProvider locale={locale} messages={messages}>
+        <div
+          data-slot="ui-provider"
+          data-ui-motion={settings.motion}
+          className="contents"
+          style={style}
+        >
+          {content}
+        </div>
+      </UiMessagesProvider>
+    </UiSettingsContext.Provider>
+  )
 }

@@ -22,3 +22,10 @@ export function DetailDrawerBody({ className, ...props }: React.ComponentProps<'
 export { DrawerFooter as DetailDrawerFooter, DrawerHeader as DetailDrawerHeader }
 
 export { RecordDrawer, UnsavedChangesGuard, type RecordDrawerProps } from './record-drawer'
+export {
+  EntityDetail,
+  EntityField,
+  EntitySection,
+  InlineEdit,
+  type EntityDetailProps,
+} from './entity-detail'

@@ -1,7 +1,9 @@
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUiSettings } from '../../lib/ui-settings'
 import { useUiMessages } from '../ui-messages/ui-messages'
+import { activateTableRow } from './row-activation'
 
 export type TableProps = React.ComponentProps<'table'> & {
   containerClassName?: string
@@ -14,9 +16,10 @@ export function Table({
   className,
   containerClassName,
   containerProps,
-  density = 'comfortable',
+  density,
   ...props
 }: TableProps) {
+  const settings = useUiSettings()
   return (
     <div
       data-slot="table-container"
@@ -25,7 +28,7 @@ export function Table({
     >
       <table
         data-slot="table"
-        data-density={density}
+        data-density={density ?? settings.density}
         className={cn('w-full caption-bottom text-sm', className)}
         {...props}
       />
@@ -45,11 +48,25 @@ export function TableBody({ className, ...props }: React.ComponentProps<'tbody'>
     />
   )
 }
-export function TableRow({ className, ...props }: React.ComponentProps<'tr'>) {
+export type TableRowProps = React.ComponentProps<'tr'> & {
+  onOpen?: () => void
+  highlighted?: boolean
+}
+export function TableRow({ className, onClick, onOpen, highlighted, ...props }: TableRowProps) {
   return (
     <tr
       data-slot="table-row"
+      data-highlighted={highlighted || undefined}
+      onClick={
+        onOpen
+          ? (event) => {
+              onClick?.(event)
+              activateTableRow(event, onOpen)
+            }
+          : onClick
+      }
       className={cn(
+        onOpen && 'focus-within:bg-muted/50 cursor-pointer',
         'border-border hover:bg-muted/50 has-aria-expanded:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors',
         className,
       )}
@@ -165,4 +182,8 @@ export function TableLoading({
       </TableCell>
     </TableRow>
   )
+}
+
+export function NavigableTableRow(props: TableRowProps & { onOpen: () => void }) {
+  return <TableRow {...props} />
 }

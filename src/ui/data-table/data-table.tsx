@@ -1,5 +1,10 @@
 /* oxlint-disable react/only-export-components -- This package entrypoint only re-exports modules. */
-export { DataTable, type DataTableLabels, type DataTableProps } from './data-table-view'
+export {
+  DataTable,
+  DataTablePagination,
+  type DataTableLabels,
+  type DataTableProps,
+} from './data-table-view'
 export { createDataTableSelectionColumn } from './selection-column'
 export {
   useDataTable,
@@ -25,3 +30,5 @@ export * from './table-actions'
 export { useTableQuery } from './use-table-query'
 export { TableQueryProvider } from './table-query-provider'
 export type { TableQueryOptions, TableRouter } from './table-router'
+export * from './use-table-preferences'
+export * from './resource-list'

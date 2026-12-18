@@ -76,3 +76,4 @@ export function DataState({
     </DataViewState>
   )
 }
+export { SyncIndicator } from './sync-indicator'

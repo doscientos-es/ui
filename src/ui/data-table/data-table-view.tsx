@@ -30,6 +30,10 @@ export type DataTableProps<T extends RowData> = Omit<TableProps, 'children' | 'a
   /** Opt-in fixed-height rows. Provide the actual rendered row height in pixels. */
   virtualRows?: { rowHeight: number; viewportHeight: number }
   renderColumnAction?: (id: string) => ReactNode
+  onRowOpen?: (record: T) => void
+  highlightedRowId?: string
+  /** Summary is rendered as a single spanning footer. The app supplies scoped totals. */
+  summary?: ReactNode
   loading?: boolean
   loadingContent?: ReactNode
   emptyContent?: ReactNode
@@ -49,6 +53,9 @@ export function DataTable<T extends RowData>({
   renderColumnAction,
   containerClassName,
   density,
+  onRowOpen,
+  highlightedRowId,
+  summary,
   loading = false,
   loadingContent,
   emptyContent,
@@ -168,6 +175,8 @@ export function DataTable<T extends RowData>({
               aria-rowindex={virtual ? start + index + headerCount + 1 : undefined}
               style={virtual ? { height } : undefined}
               key={row.id}
+              highlighted={highlightedRowId === row.id}
+              onOpen={onRowOpen ? () => onRowOpen(row.original) : undefined}
               data-state={row.getIsSelected() ? 'selected' : undefined}
             >
               {row.getVisibleCells().map((cell) => (
@@ -185,6 +194,15 @@ export function DataTable<T extends RowData>({
               <TableEmpty colSpan={colSpan}>{emptyContent}</TableEmpty>
             ))}
         </TableBody>
+        {summary !== null && summary !== undefined && (
+          <tfoot>
+            <TableRow>
+              <TableCell className="font-medium tabular-nums" colSpan={colSpan}>
+                {summary}
+              </TableCell>
+            </TableRow>
+          </tfoot>
+        )}
       </Table>
       {renderPagination ? (
         renderPagination(table)
@@ -195,7 +213,7 @@ export function DataTable<T extends RowData>({
   )
 }
 
-function DataTablePagination<T extends RowData>({
+export function DataTablePagination<T extends RowData>({
   table,
   labels,
 }: {
