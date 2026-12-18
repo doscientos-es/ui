@@ -30,6 +30,7 @@ jobs:
       - run: pnpm format:check && pnpm lint && pnpm typecheck && pnpm test:package
       - run: pnpm exec vitest run --project unit --coverage
       - run: pnpm build
+      - run: node scripts/check-consumer.mjs
       - run: pnpm build-storybook
 
   ui-tests:

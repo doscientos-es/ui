@@ -3,6 +3,7 @@ import * as React from 'react'
 
 import { cn } from '../../lib/cn'
 import { Button } from '../button/button'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 export type PaginationProps = {
   /** Currently selected page, starting at one. */
@@ -51,11 +52,12 @@ export function Pagination({
   page,
   pageCount,
   onPageChange,
-  ariaLabel = 'Paginación',
+  ariaLabel,
   summary,
   siblingCount = 1,
   className,
 }: PaginationProps) {
+  const { dataTable } = useUiMessages()
   const totalPages = normalizedPageCount(pageCount)
   if (totalPages <= 1) return null
   const currentPage = normalizedPage(page, totalPages)
@@ -64,15 +66,15 @@ export function Pagination({
   return (
     <nav
       data-slot="pagination"
-      aria-label={ariaLabel}
+      aria-label={ariaLabel ?? dataTable.pagination}
       className={cn('flex flex-wrap items-center justify-between gap-4', className)}
     >
       <p className="text-muted-foreground text-sm">
-        {summary ?? `Página ${currentPage} de ${totalPages}`}
+        {summary ?? dataTable.page(currentPage, totalPages)}
       </p>
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         <Button
-          aria-label="Página anterior"
+          aria-label={dataTable.previousPage ?? dataTable.previous}
           isDisabled={currentPage <= 1}
           onPress={() => onPageChange(currentPage - 1)}
           size="icon"
@@ -91,7 +93,7 @@ export function Pagination({
               ) : null}
               <Button
                 aria-current={item === currentPage ? 'page' : undefined}
-                aria-label={`Página ${item}`}
+                aria-label={dataTable.page(item, null)}
                 onPress={() => onPageChange(item)}
                 size="icon"
                 variant={item === currentPage ? 'secondary' : 'ghost'}
@@ -102,7 +104,7 @@ export function Pagination({
           )
         })}
         <Button
-          aria-label="Página siguiente"
+          aria-label={dataTable.nextPage ?? dataTable.next}
           isDisabled={currentPage >= totalPages}
           onPress={() => onPageChange(currentPage + 1)}
           size="icon"

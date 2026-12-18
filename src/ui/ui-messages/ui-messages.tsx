@@ -1,4 +1,8 @@
 /* oxlint-disable react/only-export-components -- The catalog, provider and hook form one public entrypoint. */
+import { I18nProvider } from 'react-aria-components'
+
+import { operations, translatedMessages, type UiLocale } from './locales'
+export type { UiLocale } from './locales'
 import { createContext, useContext, useMemo, type ReactNode } from 'react'
 
 /**
@@ -13,6 +17,7 @@ export type UiMessages = {
     loading: string
     noResults: string
     search: string
+    selectPlaceholder?: string
   }
   dialog: { close: string }
   bottomSheet: { expand: string }
@@ -25,8 +30,13 @@ export type UiMessages = {
   }
   dataTable: {
     pagination: string
+    previousPage?: string
+    nextPage?: string
     previous: string
     next: string
+    columns?: string
+    visibleColumns?: string
+    resetColumns?: string
     page: (page: number, pageCount: number | null) => string
   }
   metricCard: { loading: string }
@@ -52,6 +62,7 @@ export const defaultUiMessages: UiMessages = {
     loading: 'Cargando',
     noResults: 'No hay resultados.',
     search: 'Buscar',
+    selectPlaceholder: 'Selecciona una opción',
   },
   dialog: { close: 'Cerrar diálogo' },
   bottomSheet: { expand: 'Expandir panel' },
@@ -64,8 +75,13 @@ export const defaultUiMessages: UiMessages = {
   },
   dataTable: {
     pagination: 'Paginación',
+    previousPage: 'Página anterior',
+    nextPage: 'Página siguiente',
     previous: 'Anterior',
     next: 'Siguiente',
+    columns: 'Columnas',
+    visibleColumns: 'Columnas visibles',
+    resetColumns: 'Restablecer columnas',
     page: (page, pageCount) =>
       pageCount === null ? `Página ${page}` : `Página ${page} de ${pageCount}`,
   },
@@ -104,6 +120,15 @@ function mergeMessages(base: UiMessages, override: UiMessagesOverride | undefine
   for (const group of Object.keys(base) as (keyof UiMessages)[]) {
     merged[group] = { ...base[group], ...override[group] }
   }
+  if (override.dataTable) {
+    const labels = override.dataTable
+    merged.dataTable = {
+      ...base.dataTable,
+      ...labels,
+      previousPage: labels.previousPage ?? labels.previous ?? base.dataTable.previousPage,
+      nextPage: labels.nextPage ?? labels.next ?? base.dataTable.nextPage,
+    }
+  }
   return merged as UiMessages
 }
 
@@ -111,18 +136,42 @@ const UiMessagesContext = createContext<UiMessages>(defaultUiMessages)
 
 export type UiMessagesProviderProps = {
   /** Texts to replace; anything omitted keeps the value from the parent provider or default. */
-  messages: UiMessagesOverride
+  messages?: UiMessagesOverride
+  locale?: UiLocale
   children: ReactNode
 }
 
 /** Sets the language of the built-in component texts for everything below it. */
-export function UiMessagesProvider({ messages, children }: UiMessagesProviderProps) {
+export function UiMessagesProvider({ locale, messages, children }: UiMessagesProviderProps) {
   const parent = useContext(UiMessagesContext)
-  const value = useMemo(() => mergeMessages(parent, messages), [parent, messages])
+  const value = useMemo(
+    () => mergeMessages(locale ? catalogs[locale] : parent, messages),
+    [locale, parent, messages],
+  )
+  if (locale)
+    return (
+      <I18nProvider locale={regions[locale]}>
+        <LocaleContext.Provider value={locale}>
+          <UiMessagesContext.Provider value={value}>{children}</UiMessagesContext.Provider>
+        </LocaleContext.Provider>
+      </I18nProvider>
+    )
   return <UiMessagesContext.Provider value={value}>{children}</UiMessagesContext.Provider>
 }
 
 /** Texts for the current language; works without a provider using the defaults. */
 export function useUiMessages(): UiMessages {
   return useContext(UiMessagesContext)
+}
+
+const catalogs = {
+  es: defaultUiMessages,
+  ca: translatedMessages('ca'),
+  en: translatedMessages('en'),
+}
+const regions = { es: 'es-ES', ca: 'ca-ES', en: 'en-US' }
+const LocaleContext = createContext<UiLocale>('es')
+export function useUiLocale() {
+  const locale = useContext(LocaleContext)
+  return { locale, region: regions[locale], labels: operations[locale] }
 }

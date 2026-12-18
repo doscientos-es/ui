@@ -16,7 +16,8 @@ export type SearchParamsInput =
 export function toSearchParams(input: SearchParamsInput = ''): URLSearchParams {
   if (typeof input === 'string' || input instanceof URLSearchParams)
     return new URLSearchParams(input)
-  if (Object.getPrototypeOf(input) === Object.prototype) {
+  const stringify = input.toString
+  if (typeof stringify !== 'function' || stringify === Object.prototype.toString) {
     const params = new URLSearchParams()
     for (const [key, value] of Object.entries(input)) {
       for (const item of Array.isArray(value) ? value : [value]) {

@@ -381,6 +381,15 @@ dominio ni a una librería de gráficas.
   `state` y sus callbacks `on…Change`, y pasa `rowCount` o `pageCount`. La app resuelve la
   consulta y decide cuándo volver a la primera página. `renderPagination` sustituye el pie
   predeterminado, no el modelo de paginación.
+- Para elegir columnas visibles, usa `useTableColumns(options, storageKey)` y pasa el
+  resultado a `<TableColumnPicker columns={visibility} compactMobile />` en `TableToolbar`.
+  Conecta `state: { columnVisibility: visibility.columnVisibility }` en `useDataTable`.
+  En una tabla propia usa `visibility.visible` para las cabeceras y las celdas.
+  Cada opción lleva `id` y `label`. Marca identificadores esenciales con `required: true`
+  y datos secundarios con `initiallyHidden: true`. Incluye solo campos autorizados.
+  Omite la clave para mantener la selección en memoria o usa una clave estable por app,
+  organización, usuario y vista. Se guardan únicamente diferencias respecto a los valores
+  iniciales. Ocultar campos no altera la consulta ni los permisos de exportación.
 - Compón controles con `table.setGlobalFilter`, `column.toggleVisibility` o
   `table.setColumnOrder`. `createDataTableSelectionColumn` añade casillas de fila y de la
   página actual; pasa `getRowId` para conservar la selección al cambiar de página o datos.
@@ -560,3 +569,60 @@ Proteged `main` para exigir CI. El commit de versión se realiza con
 ## Licencia y crédito
 
 Licencia propia [DAL v1.0](./LICENSE): uso gratuito, también comercial, instalando el paquete desde npm sin modificarlo, a cambio de dar crédito visible a Doscientos (por ejemplo: «Built with @doscientos/ui by Doscientos — https://doscientos.es»). No se permite modificar, redistribuir ni ofrecer el paquete como servicio. Las versiones publicadas antes bajo MIT siguen siendo MIT.
+
+## Listados operativos
+
+El ejemplo de facturas de Storybook combina filtros, columnas y vistas con una tabla
+HTML nativa. Los controles se importan desde `@doscientos/ui/data-table`.
+
+```tsx
+const fields = [
+  { id: 'client', label: 'Cliente', type: 'text' },
+  { id: 'amount', label: 'Importe', type: 'number' },
+  { id: 'paid', label: 'Pagada', type: 'boolean' },
+] as const
+
+function InvoiceFilters({
+  params,
+  replace,
+}: {
+  params: URLSearchParams
+  replace: (params: URLSearchParams) => void
+}) {
+  const filters = useTableQuery(fields, params, replace, { prefix: 'invoices.', pageKey: 'page' })
+  return <DataTableToolbar {...filters} debounceMs={250} />
+}
+```
+
+- El router proporciona los parámetros actuales, también al navegar hacia atrás.
+  Cada cambio conserva los parámetros ajenos y reinicia la página. Dentro de la barra,
+  Ctrl/Cmd + K enfoca la búsqueda. La aplicación decide si guarda la consulta en la URL.
+- Para datos locales, `filterTableRows` recibe un lector de valores por ID. Combina
+  columnas con Y y opciones de una misma columna con O. Los rangos incluyen ambos
+  extremos. Las fechas son días ISO y los importes son números sin formato.
+  En servidor envía la consulta y valida campos, tipos y permisos antes de filtrar.
+- `DataTableColumnFilter` se puede colocar en la barra o en `renderColumnAction`.
+  Usa `choice` para estados y catálogos con identificadores. Para búsquedas remotas
+  usa `EntityPicker` con `search(term, signal)` y `scopeKey` por organización. Para periodos con atajos usa `DateRangePicker`.
+- `TableLayoutMenu` controla densidad, anchos de 80 a 640 px, orden por arrastre o
+  botones y una columna fija en cada extremo desde escritorio. Pasa el mismo `layout`
+  a `DataTable` y el resultado de `tableColumnOrder(ids, layout)` a `state.columnOrder`.
+  Incluye los ID técnicos, como selección, en la lista de ID de la tabla.
+- `stickyHeader` limita el alto del contenedor. Para cientos de filas uniformes usa
+  `virtualRows={{ rowHeight: 54, viewportHeight: 480 }}` con la altura real de fila.
+  El recorte se aplica a la página actual. Para contenido variable o navegación por
+  teclado entre controles de todas las filas, usa paginación sin virtualización.
+- `DataTableSavedViews` conserva búsquedas y filtros en el navegador. La persistencia
+  es opcional. Evita guardar búsquedas sensibles en dispositivos compartidos.
+- `ExportMenu` permite CSV, XLSX y PDF por página, resultados filtrados, selección o
+  listado completo. La aplicación genera la descarga. `BulkActions` distingue ID
+  explícitos de todos los resultados con exclusiones. Cambia `queryKey` al modificar
+  filtros, permisos u organización y limpia la selección. El servidor resuelve la
+  consulta autorizada. El recuento mostrado es informativo.
+- `MoneyField` usa unidades monetarias y `PercentageField` usa fracciones (0,21 para
+  21 %). `NifField` comprueba la estructura de nueve caracteres, sin validar la letra.
+  `PhoneField` admite prefijos internacionales. La aplicación valida los datos de dominio.
+- `DataState` presenta carga, vacío, error recuperable, acceso denegado y contenido.
+  `RecordDrawer` protege el cierre y bloquea la apertura del detalle mientras hay
+  cambios pendientes. `UnsavedChangesGuard` protege la salida del navegador. La
+  navegación interna requiere el bloqueo del router de la aplicación.

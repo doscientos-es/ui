@@ -140,3 +140,30 @@ describe('DataTable', () => {
     expect(screen.getByRole('cell', { name: 'Sin clientes' }).getAttribute('colspan')).toBe('2')
   })
 })
+
+it('windows a large fixed-height page while retaining logical row positions', () => {
+  const many = Array.from({ length: 500 }, (_, id) => ({
+    id: String(id),
+    name: 'Client ' + id,
+    amount: id,
+  }))
+  function Windowed() {
+    const table = useDataTable({ columns, data: many, manualPagination: true })
+    return (
+      <DataTable
+        table={table}
+        virtualRows={{ rowHeight: 54, viewportHeight: 320 }}
+        aria-label="Windowed"
+        renderColumnAction={(id) => (id === 'name' ? <span>Filter</span> : null)}
+      />
+    )
+  }
+  render(<Windowed />)
+  const table = screen.getByRole('table')
+  expect(table.getAttribute('aria-rowcount')).toBe('501')
+  expect(screen.getAllByRole('row').length).toBeLessThan(25)
+  expect(screen.getByText('Filter')).toBeTruthy()
+  fireEvent.scroll(table.parentElement as HTMLElement, { target: { scrollTop: 5400 } })
+  expect(screen.getByText('Client 100').closest('tr')?.getAttribute('aria-rowindex')).toBe('102')
+  expect(screen.queryByText('Client 0')).toBeNull()
+})

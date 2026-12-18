@@ -2,9 +2,49 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 
+import { UiMessagesProvider } from '../ui-messages/ui-messages'
 import { Pagination } from './pagination'
 
 describe('Pagination', () => {
+  it('translates page controls and the summary through the shared catalog', () => {
+    const dataTable = {
+      pagination: 'Paginació',
+      previousPage: 'Pàgina anterior',
+      nextPage: 'Pàgina següent',
+      page: (page: number, total: number | null) =>
+        total === null ? `Pàgina ${page}` : `Pàgina ${page} de ${total}`,
+    }
+    render(
+      <UiMessagesProvider messages={{ dataTable }}>
+        <Pagination page={2} pageCount={3} onPageChange={vi.fn()} />
+      </UiMessagesProvider>,
+    )
+    expect(screen.getByRole('navigation', { name: 'Paginació' })).toBeTruthy()
+    expect(screen.getByText('Pàgina 2 de 3')).toBeTruthy()
+    for (const name of ['Pàgina anterior', 'Pàgina 2', 'Pàgina següent']) {
+      expect(screen.getByRole('button', { name })).toBeTruthy()
+    }
+  })
+
+  it('uses legacy navigation translations and honors explicit page-level overrides', () => {
+    const labels = { previous: 'Enrere', next: 'Endavant' }
+    const { rerender } = render(
+      <UiMessagesProvider messages={{ dataTable: labels }}>
+        <Pagination page={2} pageCount={3} onPageChange={vi.fn()} />
+      </UiMessagesProvider>,
+    )
+    expect(screen.getByRole('button', { name: 'Enrere' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Endavant' })).toBeTruthy()
+
+    rerender(
+      <UiMessagesProvider messages={{ dataTable: { ...labels, nextPage: 'Pàgina següent' } }}>
+        <Pagination page={2} pageCount={3} onPageChange={vi.fn()} />
+      </UiMessagesProvider>,
+    )
+    expect(screen.getByRole('button', { name: 'Enrere' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: 'Pàgina següent' })).toBeTruthy()
+  })
+
   it('labels pages, uses custom summaries and abbreviates long ranges', () => {
     render(
       <Pagination

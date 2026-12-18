@@ -1,6 +1,7 @@
 import type * as React from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUiLocale } from '../ui-messages/ui-messages'
 
 /** Announces the selected item count and displays application-owned bulk actions. */
 export function SelectionToolbar({
@@ -9,17 +10,18 @@ export function SelectionToolbar({
   children,
   ...props
 }: React.ComponentProps<'div'> & { count: number }) {
+  const { labels } = useUiLocale()
   return (
     <div
       data-slot="selection-toolbar"
       className={cn(
-        'flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-muted/40 p-2',
+        'bg-muted/40 flex flex-wrap items-center justify-between gap-2 rounded-lg border p-2',
         className,
       )}
       {...props}
     >
       <output aria-live="polite" className="text-sm font-medium">
-        {count} seleccionados
+        {count} {labels.selected}
       </output>
       <div className="flex items-center gap-2">{children}</div>
     </div>

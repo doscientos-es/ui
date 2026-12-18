@@ -19,6 +19,7 @@ import {
 
 import { cn } from '../../lib/cn'
 import { floatingSurfaceClassName } from '../../lib/floating-surface'
+import { useUiMessages } from '../ui-messages/ui-messages'
 
 /** State container for an accessible select control and its option collection. */
 export const Select = AriaSelect
@@ -47,11 +48,14 @@ export function SelectField<T extends object>({
   description,
   errorMessage,
   className,
+  placeholder,
   ...props
 }: SelectFieldProps<T>) {
+  const { common } = useUiMessages()
   return (
     <Select<T>
       {...props}
+      placeholder={placeholder ?? common.selectPlaceholder}
       className={(state) =>
         cn(
           'flex w-full min-w-0 flex-col gap-1.5',
