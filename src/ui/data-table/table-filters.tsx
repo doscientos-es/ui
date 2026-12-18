@@ -168,11 +168,14 @@ export function DataTableToolbar({
   const { labels } = useUiLocale()
   const { common } = useUiMessages()
   const [draft, setDraft] = useState(query.search)
+  // A delayed router echo must not replace a more recent keystroke.
+  const [emitted, setEmitted] = useState<string>()
   const [previous, setPrevious] = useState(query.search)
   const input = useRef<HTMLInputElement>(null)
   if (previous !== query.search) {
     setPrevious(query.search)
-    setDraft(query.search)
+    if (query.search !== emitted) setDraft(query.search)
+    setEmitted(undefined)
   }
   const latest = useRef({ onChange, query })
   useEffect(() => {
@@ -180,10 +183,10 @@ export function DataTableToolbar({
   })
   useEffect(() => {
     if (draft === query.search) return
-    const timer = setTimeout(
-      () => latest.current.onChange({ ...latest.current.query, search: draft }),
-      debounceMs,
-    )
+    const timer = setTimeout(() => {
+      setEmitted(draft)
+      latest.current.onChange({ ...latest.current.query, search: draft })
+    }, debounceMs)
     return () => clearTimeout(timer)
   }, [draft, query.search, debounceMs])
   const mobile = useIsMobile()
@@ -207,7 +210,6 @@ export function DataTableToolbar({
   ))
   return (
     <>
-      {' '}
       <TableToolbar
         onKeyDown={(event) => {
           if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
@@ -298,7 +300,7 @@ function readViews(key: string): SavedView[] {
   }
 }
 
-/** Opt in with an app/tenant/user/list key. Only filter state is persisted. */
+/** Opt in with an app/tenant/user/list key. Presentation snapshots are opt-in. */
 export function DataTableSavedViews(props: SavedViewsProps) {
   return <Views key={props.storageKey} {...props} />
 }

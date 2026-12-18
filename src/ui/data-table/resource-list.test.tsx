@@ -13,6 +13,7 @@ import {
   useTableColumns,
   resolveTablePreferences,
 } from './data-table'
+import { DataTableToolbar } from './table-filters'
 
 vi.mock('../../hooks/use-is-mobile', () => ({ useIsMobile: vi.fn(() => false) }))
 const data = [{ name: 'Ada' }, { name: 'Pol' }]
@@ -101,4 +102,27 @@ it('validates inline edits and saves with Enter', async () => {
   fireEvent.change(field, { target: { value: 'Pol' } })
   fireEvent.keyDown(field, { key: 'Enter' })
   await waitFor(() => expect(save).toHaveBeenCalledWith('Pol'))
+})
+
+it('retains the latest keystroke across a delayed search acknowledgement', async () => {
+  const onChange = vi.fn()
+  function toolbar(search: string) {
+    return (
+      <DataTableToolbar
+        fields={[]}
+        query={{ search, filters: {} }}
+        onChange={onChange}
+        debounceMs={10}
+      />
+    )
+  }
+  const view = render(toolbar(''))
+  const input = screen.getByRole('searchbox')
+  fireEvent.change(input, { target: { value: 'A' } })
+  await waitFor(() => expect(onChange).toHaveBeenCalledWith({ search: 'A', filters: {} }))
+  fireEvent.change(input, { target: { value: 'Ad' } })
+  view.rerender(toolbar('A'))
+  expect(input).toHaveProperty('value', 'Ad')
+  view.rerender(toolbar('Other'))
+  expect(input).toHaveProperty('value', 'Other')
 })
