@@ -11,6 +11,7 @@ export type TableColumns<Id extends string> = {
   options: readonly TableColumnOption<Id>[]
   visible: readonly Id[]
   onChange: (visible: readonly Id[]) => void
+  allowEmpty?: boolean
   onReset?: () => void
 }
 
@@ -29,6 +30,7 @@ function parseOverrides(raw: string | null): Record<string, boolean> {
 export function useTableColumns<Id extends string>(
   options: readonly TableColumnOption<Id>[],
   storageKey?: string,
+  { allowEmpty = false } = {},
 ) {
   const [stored, setStored] = useState({ key: storageKey, raw: null as string | null })
 
@@ -49,7 +51,7 @@ export function useTableColumns<Id extends string>(
       return Object.hasOwn(overrides, id) ? overrides[id] : !initiallyHidden
     })
     .map(({ id }) => id)
-  if (!visible.length && options[0]) visible.push(options[0].id)
+  if (!allowEmpty && !visible.length && options[0]) visible.push(options[0].id)
 
   function save(raw: string | null) {
     setStored({ key: storageKey, raw })
@@ -66,10 +68,11 @@ export function useTableColumns<Id extends string>(
   return {
     options,
     visible,
+    allowEmpty,
     columnVisibility: Object.fromEntries(options.map(({ id }) => [id, selected.has(id)])),
     onChange(next: readonly Id[]) {
       const ids = new Set(next)
-      if (!options.some(({ id, required }) => required || ids.has(id))) return
+      if (!allowEmpty && !options.some(({ id, required }) => required || ids.has(id))) return
       const changes = options
         .filter((item) => !item.required && ids.has(item.id) !== !item.initiallyHidden)
         .map(({ id }) => [id, ids.has(id)])

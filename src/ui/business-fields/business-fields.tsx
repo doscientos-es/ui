@@ -10,6 +10,7 @@ import {
 
 import { cn } from '../../lib/cn'
 import { textControlClassName } from '../../lib/text-control'
+import { useUiSettings } from '../../lib/ui-settings'
 import { TextField, type TextFieldProps } from '../text-field/text-field'
 
 export type DecimalFieldProps = Omit<
@@ -43,11 +44,14 @@ function DecimalField({
 }
 
 /** Values use major currency units. Decimals default to the currency precision. */
-export function MoneyField({
-  currency = 'EUR',
-  ...props
-}: DecimalFieldProps & { currency?: string }) {
-  return <DecimalField {...props} formatOptions={{ style: 'currency', currency }} />
+export function MoneyField({ currency, ...props }: DecimalFieldProps & { currency?: string }) {
+  const settings = useUiSettings()
+  return (
+    <DecimalField
+      {...props}
+      formatOptions={{ style: 'currency', currency: currency ?? settings.currency }}
+    />
+  )
 }
 
 /** Values are ratios. For example, 0.21 is rendered as 21%. */
@@ -70,4 +74,17 @@ export function NifField(props: TextFieldProps) {
       type="text"
     />
   )
+}
+
+export function UnitField({
+  unit,
+  unitDisplay = 'short',
+  ...props
+}: DecimalFieldProps & { unit: string; unitDisplay?: 'short' | 'long' | 'narrow' }) {
+  return <DecimalField {...props} formatOptions={{ style: 'unit', unit, unitDisplay }} />
+}
+
+/** Native HTML email list, comma-separated. The caller chooses how to store recipients. */
+export function EmailListField(props: TextFieldProps) {
+  return <TextField autoComplete="email" {...props} type="email" multiple />
 }

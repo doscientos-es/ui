@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react'
 
 import { cn } from '../../lib/cn'
+import { useUiLocale } from '../ui-messages/ui-messages'
 
 /** Accessibility props to spread onto the labelled native form control. */
 export type FormRowControlProps = {
@@ -36,6 +37,7 @@ export function FormRow({
   className,
   children,
 }: FormRowProps) {
+  const { locale } = useUiLocale()
   const generatedId = useId()
   const controlId = htmlFor ?? generatedId
   const descriptionId = description ? `${controlId}-description` : undefined
@@ -55,7 +57,10 @@ export function FormRow({
             <span aria-hidden="true" className="text-destructive ml-0.5">
               *
             </span>
-            <span className="sr-only"> (obligatorio)</span>
+            <span className="sr-only">
+              {' '}
+              ({locale === 'ca' ? 'obligatori' : locale === 'en' ? 'required' : 'obligatorio'})
+            </span>
           </>
         )}
       </label>

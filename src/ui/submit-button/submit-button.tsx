@@ -2,6 +2,7 @@ import type { ReactNode } from 'react'
 import { useFormStatus } from 'react-dom'
 
 import { Button, type ButtonProps } from '../button/button'
+import { useUiLocale } from '../ui-messages/ui-messages'
 
 export type SubmitButtonProps = Omit<ButtonProps, 'type'> & {
   children: ReactNode
@@ -15,6 +16,7 @@ export function SubmitButton({
   size = 'sm',
   ...props
 }: SubmitButtonProps) {
+  const { labels } = useUiLocale()
   const { pending } = useFormStatus()
   return (
     <Button
@@ -22,7 +24,7 @@ export function SubmitButton({
       {...props}
       type="submit"
       isPending={pending || isPending}
-      pendingLabel={pendingLabel ?? 'Guardando…'}
+      pendingLabel={pendingLabel ?? labels.saving}
     >
       {children}
     </Button>

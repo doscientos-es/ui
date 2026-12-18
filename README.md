@@ -702,3 +702,38 @@ return (
 `router={{ params, replace: (next) => setParams(next, { replace: true, preventScrollReset: true }) }}`.
 Con parámetros planos, cada tabla de la misma página debe usar claves distintas,
 por ejemplo `useTableQuery(fields, { prefix: 'invoices.', pageKey: 'invoices.page' })`.
+
+## Listados y fichas de gestión
+
+En el layout cliente, `DoscientosProvider` reúne locale, messages, currency, density, motion,
+theme y el adaptador tableRouter descrito arriba. Todos son opcionales. Usa la misma entrada de
+importación para el proveedor y sus consumidores. Para portales, aplica las variables de marca
+en la raíz del documento. Los efectos de pulsación respetan la preferencia de movimiento reducido.
+
+- `ResourceList` recibe una instancia de `useDataTable`. Define getRowId con una clave estable.
+  Usa renderCard para móvil y conserva una acción accesible en cada tarjeta y fila. onRowOpen
+  amplía el área pulsable de la fila. Incluye un botón o enlace para teclado. Marca los controles
+  personalizados con data-row-action. El total de summary debe indicar si corresponde a la página
+  o a todos los resultados filtrados.
+- En `DataTableToolbar`, primaryCount agrupa filtros secundarios y showActiveFilters muestra los
+  filtros aplicados. En `DataTableSavedViews`, persistSearch={false} excluye el texto libre al
+  guardar nuevas vistas. Los demás filtros y presentation.snapshot se almacenan igualmente.
+  Valida los datos en presentation.restore y evita guardar información sensible.
+- `useTablePreferences(ids, { storageKey })` devuelve layout, columnOrder, onChange, setPageSize
+  y reset. Conecta layout al listado y a TableLayoutMenu, columnOrder y paginación al estado de
+  la tabla. Para la visibilidad usa otra clave con useTableColumns. Incluye aplicación, empresa,
+  usuario y vista en cada clave. Omítela para trabajar en memoria. Usa allowEmpty únicamente
+  cuando haya columnas fijas fuera del selector.
+- `EntityDetail` admite navegación anterior y siguiente. Monta la ficha con key del registro y
+  comunica isDirty e isPending desde el formulario. InlineEdit confirma con Intro y cancela con
+  Escape. Comprueba los permisos y valida el cambio en el servidor.
+- `FormErrorSummary` enlaza cada error con el id del control. Incrementa attempt al fallar el envío.
+  `SyncIndicator` recibe el estado real de la aplicación. La conexión del navegador por sí sola
+  no acredita un guardado. UnitField usa unidades de Intl y EmailListField recibe texto separado
+  por comas.
+- `FileDropzone`, `FileUploadList` e `ImportDialog` delegan en la aplicación la carga y persistencia.
+  prepare(file, signal) valida el archivo y devuelve payload, rowCount, columns, rows y errors.
+  Se muestran hasta 20 filas. Cualquier error bloquea onImport. Valida el archivo completo
+  en el servidor antes de confirmar la operación.
+
+Ejemplos interactivos en Storybook en ResourceList y las historias de attachments.

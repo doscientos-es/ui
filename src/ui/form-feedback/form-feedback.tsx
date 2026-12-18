@@ -1,6 +1,7 @@
 import { CheckCircle, CircleAlert, LoaderCircle } from 'lucide-react'
 
 import { cn } from '../../lib/cn'
+import { useUiLocale } from '../ui-messages/ui-messages'
 
 export type FormFeedbackState =
   | { status: 'idle' }
@@ -19,12 +20,8 @@ export type FormFeedbackProps = {
 }
 
 /** Live status message for pending, successful and failed form submissions. */
-export function FormFeedback({
-  state,
-  className,
-  pendingLabel = 'Guardando…',
-  successLabel = 'Guardado',
-}: FormFeedbackProps) {
+export function FormFeedback({ state, className, pendingLabel, successLabel }: FormFeedbackProps) {
+  const { labels } = useUiLocale()
   if (state.status === 'idle')
     return (
       <span
@@ -38,6 +35,7 @@ export function FormFeedback({
   return (
     <span
       data-slot="form-feedback"
+      data-status={state.status}
       role={error ? 'alert' : 'status'}
       aria-live={error ? 'assertive' : 'polite'}
       className={cn(
@@ -49,17 +47,18 @@ export function FormFeedback({
       )}
     >
       {state.status === 'pending' && (
-        <LoaderCircle aria-hidden="true" className="size-3.5 animate-spin" />
+        <LoaderCircle aria-hidden="true" className="size-3.5 motion-safe:animate-spin" />
       )}
       {success && <CheckCircle aria-hidden="true" className="size-3.5" />}
       {error && <CircleAlert aria-hidden="true" className="size-3.5" />}
       <span>
         {state.status === 'pending'
-          ? pendingLabel
+          ? (pendingLabel ?? labels.saving)
           : success
-            ? (state.message ?? successLabel)
+            ? (state.message ?? successLabel ?? labels.saved)
             : state.message}
       </span>
     </span>
   )
 }
+export { FormErrorSummary, type FieldIssue } from './error-summary'

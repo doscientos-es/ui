@@ -46,7 +46,7 @@ export function TableColumnPicker<Id extends string>({
               key={id}
               className="hover:bg-muted min-h-11 rounded-md px-2"
               isSelected={checked}
-              isDisabled={required || (checked && shown.length === 1)}
+              isDisabled={required || (!columns.allowEmpty && checked && shown.length === 1)}
               onChange={(active) => {
                 const next = new Set(shown.map((item) => item.id))
                 if (active) next.add(id)
