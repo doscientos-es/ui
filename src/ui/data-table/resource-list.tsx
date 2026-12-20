@@ -2,17 +2,28 @@ import type { RowData } from '@tanstack/react-table'
 import type { ReactNode } from 'react'
 
 import { useIsMobile } from '../../hooks/use-is-mobile'
+import { cn } from '../../lib/cn'
 import { DataState } from '../data-view-state/data-view-state'
 import { useUiMessages } from '../ui-messages/ui-messages'
 import { DataTable, DataTablePagination, type DataTableProps } from './data-table-view'
 import { DataTableToolbar, type DataTableToolbarProps } from './table-filters'
+
+export type ResourceCardContext = {
+  selected: boolean
+  canSelect: boolean
+  toggleSelected: (selected: boolean) => void
+}
 
 export type ResourceListProps<T extends RowData> = Omit<DataTableProps<T>, 'title' | 'children'> & {
   title: string
   actions?: ReactNode
   filters?: DataTableToolbarProps
   selection?: ReactNode
-  renderCard?: (record: T) => ReactNode
+  renderCard?: (record: T, context: ResourceCardContext) => ReactNode
+  /** Controlled mobile preference; desktop always renders the table. */
+  mobileView?: 'compact' | 'table'
+  /** Optional contiguous rows instead of separated cards. */
+  cardDensity?: 'compact' | 'comfortable'
   status?: 'ready' | 'error' | 'denied'
   message?: ReactNode
   onRetry?: () => void
@@ -25,6 +36,8 @@ export function ResourceList<T extends RowData>({
   filters,
   selection,
   renderCard,
+  mobileView = 'compact',
+  cardDensity = 'comfortable',
   status = 'ready',
   message,
   onRetry,
@@ -48,17 +61,33 @@ export function ResourceList<T extends RowData>({
           {common.loading}
         </output>
       )}
-      {mobile && renderCard ? (
+      {mobile && renderCard && mobileView === 'compact' ? (
         <>
           {rows.length ? (
             <ul
               data-slot="resource-cards"
               aria-busy={loading || undefined}
-              className="grid list-none gap-2 p-0"
+              className={cn(
+                'grid list-none p-0',
+                cardDensity === 'compact' ? 'bg-card divide-y rounded-lg border' : 'gap-2',
+              )}
             >
               {rows.map((row) => (
-                <li key={row.id} className="bg-card rounded-lg border p-3">
-                  {renderCard(row.original)}
+                <li
+                  key={row.id}
+                  className={cn(
+                    cardDensity === 'compact'
+                      ? 'min-w-0 px-3 py-2.5'
+                      : 'bg-card rounded-lg border p-3',
+                  )}
+                >
+                  {renderCard(row.original, {
+                    selected: row.getIsSelected(),
+                    canSelect: row.getCanSelect(),
+                    toggleSelected: (selected) => {
+                      if (row.getCanSelect()) row.toggleSelected(selected)
+                    },
+                  })}
                 </li>
               ))}
             </ul>

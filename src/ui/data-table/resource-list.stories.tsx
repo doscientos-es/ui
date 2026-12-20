@@ -11,6 +11,7 @@ function Clients() {
     { id: '1', name: 'Estudi Nord' },
     { id: '2', name: 'Taller Oliva' },
   ])
+  const [mode, setMode] = useState<'compact' | 'table'>('compact')
   const [id, select] = useState<string>()
   const active = data.find((row) => row.id === id)
   const table = useDataTable({
@@ -32,6 +33,17 @@ function Clients() {
     <DoscientosProvider locale="ca" density="compact">
       <ResourceList
         title="Clients"
+        cardDensity="compact"
+        mobileView={mode}
+        actions={
+          <Button
+            variant="outline"
+            className="md:hidden"
+            onPress={() => setMode(mode === 'compact' ? 'table' : 'compact')}
+          >
+            {mode === 'compact' ? 'Taula completa' : 'Llistat compacte'}
+          </Button>
+        }
         table={table}
         highlightedRowId={id}
         onRowOpen={(row) => select(row.id)}

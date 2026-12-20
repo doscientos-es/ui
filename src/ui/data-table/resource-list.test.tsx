@@ -17,7 +17,7 @@ import { DataTableToolbar } from './table-filters'
 
 vi.mock('../../hooks/use-is-mobile', () => ({ useIsMobile: vi.fn(() => false) }))
 const data = [{ name: 'Ada' }, { name: 'Pol' }]
-function List({ open }: { open: () => void }) {
+function List({ open, mode }: { open: () => void; mode?: 'compact' | 'table' }) {
   const table = useDataTable({
     data,
     columns: [
@@ -27,7 +27,14 @@ function List({ open }: { open: () => void }) {
     initialState: { pagination: { pageIndex: 0, pageSize: 1 } },
   })
   return (
-    <ResourceList title="Clients" table={table} onRowOpen={open} renderCard={(row) => row.name} />
+    <ResourceList
+      title="Clients"
+      table={table}
+      onRowOpen={open}
+      renderCard={(row) => row.name}
+      mobileView={mode}
+      cardDensity="compact"
+    />
   )
 }
 it('guards row actions and retains the page when switching to cards', () => {
@@ -125,4 +132,53 @@ it('retains the latest keystroke across a delayed search acknowledgement', async
   expect(input).toHaveProperty('value', 'Ad')
   view.rerender(toolbar('Other'))
   expect(input).toHaveProperty('value', 'Other')
+})
+
+it('keeps the existing page and renders full table on request or desktop', () => {
+  vi.mocked(useIsMobile).mockReturnValue(true)
+  const open = vi.fn()
+  const view = render(<List open={open} mode="compact" />)
+  expect(screen.getByRole('listitem').textContent).toBe('Ada')
+  expect(screen.queryByText('Pol')).toBeNull()
+  view.rerender(<List open={open} mode="table" />)
+  expect(screen.getByRole('table')).toBeTruthy()
+  expect(screen.queryByText('Pol')).toBeNull()
+  vi.mocked(useIsMobile).mockReturnValue(false)
+  view.rerender(<List open={open} mode="compact" />)
+  expect(screen.getByRole('table')).toBeTruthy()
+})
+
+it('shares selected rows between compact and table renderers', () => {
+  function SelectionList({ mode }: { mode: 'compact' | 'table' }) {
+    const table = useDataTable({
+      data,
+      columns: [{ accessorKey: 'name', header: 'Name' }],
+    })
+    return (
+      <ResourceList
+        title="Clients"
+        table={table}
+        mobileView={mode}
+        renderCard={(row, context) => (
+          <label>
+            <input
+              type="checkbox"
+              checked={context.selected}
+              disabled={!context.canSelect}
+              onChange={(event) => context.toggleSelected(event.currentTarget.checked)}
+            />
+            {row.name}
+          </label>
+        )}
+      />
+    )
+  }
+  vi.mocked(useIsMobile).mockReturnValue(true)
+  const view = render(<SelectionList mode="compact" />)
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Ada' }))
+  view.rerender(<SelectionList mode="table" />)
+  expect(screen.getByRole('row', { name: 'Ada' }).getAttribute('data-state')).toBe('selected')
+  view.rerender(<SelectionList mode="compact" />)
+  expect((screen.getByRole('checkbox', { name: 'Ada' }) as HTMLInputElement).checked).toBe(true)
+  vi.mocked(useIsMobile).mockReturnValue(false)
 })

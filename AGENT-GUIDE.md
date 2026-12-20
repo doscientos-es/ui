@@ -67,3 +67,5 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
   En TanStack Start o Router, adapta el objeto validado con `read` y `write` y conserva
   los parámetros ajenos mediante el actualizador funcional de navegación. En Next o
   React Router, usa `params` y `replace`. Hay ejemplos de las tres integraciones en README.
+
+- Para listados adaptativos usa `ResourceList` con `renderCard`, `cardDensity="compact"` y `mobileView` controlado. Ofrece el cambio de vista en las acciones del listado; conserva la misma fila, filtros y paginación. La aplicación controla las preferencias y las etiquetas. Las tarjetas deben incluir sus propios enlaces y controles accesibles.
