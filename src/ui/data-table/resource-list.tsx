@@ -1,6 +1,7 @@
 import type { RowData } from '@tanstack/react-table'
 import type { ReactNode } from 'react'
 
+import { cn } from '../../lib/cn'
 import { useIsMobile } from '../../hooks/use-is-mobile'
 import { DataState } from '../data-view-state/data-view-state'
 import { useUiMessages } from '../ui-messages/ui-messages'
@@ -13,6 +14,10 @@ export type ResourceListProps<T extends RowData> = Omit<DataTableProps<T>, 'titl
   filters?: DataTableToolbarProps
   selection?: ReactNode
   renderCard?: (record: T) => ReactNode
+  /** Controlled mobile preference; desktop always renders the table. */
+  mobileView?: 'compact' | 'table'
+  /** Optional contiguous rows instead of separated cards. */
+  cardDensity?: 'compact' | 'comfortable'
   status?: 'ready' | 'error' | 'denied'
   message?: ReactNode
   onRetry?: () => void
@@ -25,6 +30,8 @@ export function ResourceList<T extends RowData>({
   filters,
   selection,
   renderCard,
+  mobileView = 'compact',
+  cardDensity = 'comfortable',
   status = 'ready',
   message,
   onRetry,
@@ -48,16 +55,24 @@ export function ResourceList<T extends RowData>({
           {common.loading}
         </output>
       )}
-      {mobile && renderCard ? (
+      {mobile && renderCard && mobileView === 'compact' ? (
         <>
           {rows.length ? (
             <ul
               data-slot="resource-cards"
               aria-busy={loading || undefined}
-              className="grid list-none gap-2 p-0"
+              className={cn(
+                'grid list-none p-0',
+                cardDensity === 'compact' ? 'bg-card divide-y rounded-lg border' : 'gap-2',
+              )}
             >
               {rows.map((row) => (
-                <li key={row.id} className="bg-card rounded-lg border p-3">
+                <li
+                  key={row.id}
+                  className={cn(
+                    cardDensity === 'compact' ? 'min-w-0 px-3 py-2.5' : 'bg-card rounded-lg border p-3',
+                  )}
+                >
                   {renderCard(row.original)}
                 </li>
               ))}
