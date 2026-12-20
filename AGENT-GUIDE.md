@@ -70,6 +70,10 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
 
 - Para listados adaptativos usa `ResourceList` con `renderCard`, `cardDensity="compact"` y `mobileView` controlado. Ofrece el cambio de vista en las acciones del listado; conserva la misma fila, filtros y paginación. La aplicación controla las preferencias y las etiquetas. Las tarjetas deben incluir sus propios enlaces y controles accesibles.
 
+## Desarrollo de la librería
+
+Consulta [la arquitectura interna](docs/architecture.md) en el repositorio y ejecuta `pnpm ui:list` para localizar los módulos. No copies implementaciones ni importes módulos internos del paquete.
+
 ## Actividad e historial
 
 - Usa `ActivityTimeline` para el historial personal o de un registro y la lista móvil. En una
@@ -81,3 +85,9 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
   previo y no mostrar controles que no estén autorizados.
 - Distinguir actor directo de persona delegada; no inferir nombres ni incluir datos sensibles.
   Los marcadores `{ changed: true }` indican cambio sin sus valores originales.
+
+## Catálogo generado para IA
+
+Consulta `dist/llms.txt` y `dist/component-catalog.json` del paquete instalado.
+La referencia completa está en `dist/llms-full.txt`; el Storybook publica estas referencias en su raíz.
+La [guía de IA](docs/ai.md) explica el flujo y los límites del MCP.

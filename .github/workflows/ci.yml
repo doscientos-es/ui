@@ -32,11 +32,12 @@ jobs:
       - run: pnpm build
       - run: node scripts/check-consumer.mjs
       - run: pnpm build-storybook
+      - run: pnpm benchmark
 
   ui-tests:
     name: UI Tests / test
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -49,6 +50,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
       - run: node scripts/test-ui-matrix.mjs
+      - run: pnpm build
+      - run: pnpm benchmark --browser
 
   visual-tests:
     name: Visual Tests / Chromatic
@@ -70,7 +73,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Publish visual snapshots
         if: env.CHROMATIC_PROJECT_TOKEN != ''
-        run: pnpm exec chromatic --exit-zero-on-changes --only-changed --auto-accept-changes main
+        run: pnpm exec chromatic --only-changed --auto-accept-changes main
       - name: Explain skipped visual snapshots
         if: env.CHROMATIC_PROJECT_TOKEN == ''
         run: echo "Chromatic omitido; configura el secreto CHROMATIC_PROJECT_TOKEN para activar snapshots visuales."

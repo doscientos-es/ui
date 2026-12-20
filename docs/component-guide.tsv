@@ -1,0 +1,87 @@
+accordion|Agrupar contenido expandible por secciones; usar encabezados descriptivos.|collapsible,tabs
+activity-timeline|Mostrar actividad ordenada, actores, resultados y cambios; la app autoriza y pagina los eventos.|field-changes,data-view-state
+alert|Comunicar información persistente dentro de una pantalla; no sustituye un diálogo de confirmación.|toast,alert-dialog
+alert-dialog|Solicitar confirmación de una acción de riesgo con foco inicial en cancelar.|confirm-dialog,dialog
+app-shell|Componer las superficies de una aplicación cuando WorkspaceShell no basta.|workspace-shell,sidebar
+attachments|Seleccionar, listar e importar archivos mediante acciones gestionadas por la aplicación.|doc-preview,document-revisions
+auth|Presentar login, recuperación e invitaciones sin acoplarse al proveedor de identidad.|form-feedback,password-input
+avatar|Representar personas y entidades con imagen e iniciales de respaldo.|badge
+badge|Mostrar estados o categorías con texto e iconos semánticos; no usar solo color.|alert,activity-timeline
+bottom-sheet|Presentar contenido contextual en una hoja inferior móvil.|responsive-dialog,drawer
+brand|Mostrar la identidad del producto y etiquetas jerárquicas sin definir marcas de clientes.|workspace-shell
+breadcrumb|Indicar la ruta de navegación y permitir regresar a niveles anteriores.|page-header,tabs
+business-fields|Editar importes, porcentajes, identificadores y datos de contacto con formatos coherentes.|quantity-input,text-field
+button|Ejecutar acciones con variantes, tamaños, estados pendientes y enlaces visuales.|submit-button,icon-button
+button-group|Agrupar acciones relacionadas visualmente sin sustituir una selección única.|segmented-control,toolbar
+calendar|Visualizar agenda y planificación por día, semana, mes y recursos; la app persiste cambios.|date-range-picker
+card|Componer superficies de contenido con encabezado, cuerpo y acciones.|metric-card,description-list
+checkbox|Elegir una opción booleana o seleccionar elementos independientes.|switch
+collapsible|Ocultar o expandir una única zona de contenido.|accordion
+combobox|Buscar y elegir una opción; control separado de búsqueda y selección.|select,entity-picker,multi-select-combobox
+command|Construir un menú de comandos o acciones buscables.|global-search,dropdown-menu
+confirm-dialog|Confirmar acciones asíncronas con copy y estado pendiente controlados por la app.|alert-dialog,danger-zone
+copy-button|Copiar un valor al portapapeles con feedback accesible.|button,hooks
+danger-zone|Agrupar acciones destructivas separadas de los ajustes ordinarios.|confirm-dialog
+data-table|Construir tablas operativas con ordenar, seleccionar, paginar, filtrar, columnas y vistas.|table,filter-bar,detail-drawer
+data-view-state|Representar explícitamente loading, empty, error, denied y ready; no renderizar datos no autorizados.|error-state,empty-state
+date-range-picker|Elegir un rango inclusivo de fechas locales, con presets y límites.|calendar
+description-list|Presentar pares etiqueta-valor en fichas de solo lectura.|detail-drawer
+detail-drawer|Mostrar o editar un registro lateralmente sin perder contexto de listado.|drawer,description-list,form-dialog
+dialog|Presentar contenido modal accesible con foco, cierre y tamaños coherentes.|form-dialog,alert-dialog,responsive-dialog
+doc-preview|Presentar una vista previa de un documento suministrado por la aplicación.|attachments,document-revisions
+document-revisions|Representar versiones de un documento y sus acciones con datos autorizados.|doc-preview,activity-timeline
+drawer|Mostrar un panel lateral para contenido contextual, no sustituye una pantalla completa.|detail-drawer,bottom-sheet
+dropdown-menu|Mostrar acciones contextuales desde un disparador accesible.|menu,command
+empty-state|Explicar ausencia de datos y siguiente acción útil.|data-view-state,error-state
+entity-picker|Buscar entidades remotamente con cancelación y scopeKey; la app controla el acceso.|combobox,multi-select-combobox
+error-boundary|Aislar fallos de renderizado y ofrecer recuperación de una sección.|error-state
+error-state|Mostrar un fallo recuperable con acción de reintento, sin ocultar errores de autorización.|data-view-state,error-boundary
+field|Componer etiquetas, ayuda, errores y controles para formularios personalizados.|text-field,form-row
+field-changes|Comparar valores anteriores y posteriores; soporta marcadores sin valores sensibles.|activity-timeline,description-list
+filter-bar|Organizar filtros inline o desplegables y chips activos; la app controla estado y consulta.|data-table,search-field
+form-dialog|Editar o crear registros en modal protegiendo cambios pendientes y envío.|dialog,form-feedback
+form-feedback|Comunicar estado de guardado y errores de formulario sin gestionar transporte.|submit-button,field
+form-row|Componer etiqueta, ayuda y error para un control dentro de un formulario.|field,text-field
+global-search|Mostrar resultados de búsqueda global suministrados por la app.|command,search-field
+hooks|Reutilizar debounce, acciones asíncronas, autoguardado, portapapeles y estado móvil.|utils
+icon-button|Ejecutar una acción compacta con nombre accesible obligatorio.|button,tooltip
+input|Campo de texto HTML de bajo nivel para composición personalizada.|text-field,input-group
+input-group|Agrupar un input con prefijos, sufijos o botones auxiliares.|input,text-field
+kanban|Componer columnas de trabajo y tarjetas; el dominio controla drag-and-drop y persistencia.|card,data-table
+kbd|Representar una tecla o combinación de teclado.|command,tooltip
+label|Vincular una etiqueta visible a un control de formulario.|field,text-field
+loading-overlay|Indicar una operación bloqueante sobre una superficie manteniendo contexto.|spinner,skeleton
+marquee|Desplazar contenido visual decorativo respetando movimiento reducido.|card
+menu|Componer menús de acciones; para nuevas integraciones, prioriza DropdownMenu sobre los aliases obsoletos.|dropdown-menu,command
+metric-card|Mostrar un indicador con etiqueta, valor, variación y estado de carga.|metric-grid,card
+metric-grid|Distribuir indicadores de forma responsive en dos a cuatro columnas.|metric-card
+mobile-navigation|Navegación inferior y acciones de pantallas móviles.|workspace-shell,sidebar
+multi-select-combobox|Buscar y seleccionar múltiples opciones con etiquetas eliminables.|combobox,entity-picker
+otp-input|Introducir un código de verificación con interacción de teclado y pegado.|auth,input
+page-header|Componer título, acciones, contexto y estructura de página.|breadcrumb,toolbar
+pagination|Navegar por páginas con límites y etiquetas; la app obtiene datos.|data-table
+password-input|Introducir y mostrar contraseña, con feedback de requisitos cuando corresponda.|auth,text-field
+popover|Mostrar contenido temporal anclado, no sustituye un modal para operaciones largas.|tooltip,dialog
+quantity-input|Editar cantidades numéricas con pasos y límites.|business-fields,input
+responsive-dialog|Adaptar diálogos a superficies de móvil y escritorio.|dialog,bottom-sheet
+search-field|Buscar texto libre con acción de limpieza; no consulta datos por sí solo.|hooks,combobox
+segmented-control|Seleccionar exactamente una de pocas opciones, por ejemplo vista o periodo.|tabs,button-group
+select|Elegir una opción en una colección sin búsqueda libre.|combobox,multi-select-combobox
+selection-toolbar|Mostrar selección activa y acciones masivas controladas por la app.|data-table,toolbar
+separator|Separar grupos visual y semánticamente.|card,toolbar
+sidebar|Componer navegación lateral colapsable con grupos y estado controlado.|workspace-shell,app-shell
+signature-pad|Capturar una firma dibujada; la app gestiona consentimiento, archivo y persistencia.|attachments
+skeleton|Reservar espacio durante la carga para evitar saltos de layout.|spinner,data-view-state
+spinner|Indicar una operación en curso con etiqueta accesible.|skeleton,loading-overlay
+submit-button|Enviar formularios con estado pendiente consistente.|button,form-feedback
+switch|Alternar una preferencia booleana; no sustituye una casilla de selección múltiple.|checkbox
+table|Componer tabla HTML semántica cuando no se requiere el motor DataTable.|data-table
+tabs|Alternar paneles de contenido asociados con teclado.|segmented-control
+text-field|Editar texto con etiqueta, ayuda, error, prefijo y sufijo integrados.|input,textarea
+textarea|Editar texto multilínea, usando TextareaField si necesita etiqueta y error.|text-field,field
+toast|Anunciar resultados transitorios de acciones; no usar para errores persistentes.|alert,form-feedback
+toolbar|Agrupar acciones y controles contextuales de una vista.|filter-bar,selection-toolbar
+tooltip|Explicar un control brevemente; no sustituye una etiqueta accesible o instrucciones esenciales.|popover,icon-button
+ui-messages|Configurar idioma, tema, densidad y ajustes mediante providers.|hooks,workspace-shell
+utils|Usar helpers puros y compatibles con servidor para clases, texto y parámetros de búsqueda.|hooks
+workspace-shell|Marco operativo por defecto con navegación responsive, grupos y acciones; la app aporta rutas.|sidebar,app-shell,mobile-navigation

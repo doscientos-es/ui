@@ -1,0 +1,25 @@
+/* Dialogs can host plain HTML controls as well as package components. Keep their declared width
+ * inclusive of padding and borders even when a consuming application omits Tailwind preflight. */
+[data-slot='dialog-content'],
+[data-slot='dialog-content'] *,
+[data-slot='alert-dialog-content'],
+[data-slot='alert-dialog-content'] *,
+[data-slot='drawer-content'],
+[data-slot='drawer-content'] * {
+  box-sizing: border-box;
+}
+
+/* Reserve room for the close action even when the title wraps or is used without a header. */
+[data-slot='dialog-content'][data-close-button] > [data-slot='dialog-header'],
+[data-slot='dialog-content'][data-close-button] > [data-slot='dialog-title'],
+[data-slot='drawer-content'][data-close-button]
+  > [data-slot='drawer']
+  > [data-slot='drawer-title'] {
+  padding-inline-end: 2rem;
+}
+
+[data-slot='drawer-content'][data-close-button]
+  > [data-slot='drawer']
+  > [data-slot='drawer-header'] {
+  padding-inline-end: 3.5rem;
+}

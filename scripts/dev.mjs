@@ -1,8 +1,10 @@
-import { spawn } from 'node:child_process'
+import { spawn, execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { dirname, resolve } from 'node:path'
 
 const require = createRequire(import.meta.url)
+
+execFileSync(process.execPath, ['scripts/generate-entrypoints.mjs'], { stdio: 'inherit' })
 
 function resolveBin(packageName, command) {
   const manifest = require.resolve(`${packageName}/package.json`)

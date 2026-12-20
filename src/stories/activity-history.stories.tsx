@@ -2,22 +2,37 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 
-import { useIsMobile } from '../hooks/use-is-mobile'
+import { Button } from '../components/actions/button/button'
 import {
   ActivityActor,
   ActivityOutcomeBadge,
   ActivityTimeline,
   type ActivityTimelineItem,
-} from '../ui/activity-timeline/activity-timeline'
-import { Button } from '../ui/button/button'
-import { DataState } from '../ui/data-view-state/data-view-state'
-import { DateRangePicker } from '../ui/date-range-picker/date-range-picker'
-import { EntityDetail } from '../ui/detail-drawer/detail-drawer'
-import { FieldChanges } from '../ui/field-changes/field-changes'
-import { ActiveFilters, FilterBar, FilterChip, FilterDisclosure } from '../ui/filter-bar/filter-bar'
-import { SegmentedControl, SegmentedControlItem } from '../ui/segmented-control/segmented-control'
-import { SelectField } from '../ui/select/select'
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table/table'
+} from '../components/data-display/activity-timeline/activity-timeline'
+import { FieldChanges } from '../components/data-display/field-changes/field-changes'
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from '../components/data-display/table/table'
+import { DataState } from '../components/feedback/data-view-state/data-view-state'
+import { DateRangePicker } from '../components/forms/date-range-picker/date-range-picker'
+import {
+  SegmentedControl,
+  SegmentedControlItem,
+} from '../components/forms/segmented-control/segmented-control'
+import { SelectField } from '../components/forms/select/select'
+import { useIsMobile } from '../hooks/use-is-mobile'
+import { EntityDetail } from '../patterns/detail-drawer/detail-drawer'
+import {
+  ActiveFilters,
+  FilterBar,
+  FilterChip,
+  FilterDisclosure,
+} from '../patterns/filter-bar/filter-bar'
 
 const people = [
   { id: 'all', name: 'Todas las personas' },
@@ -257,7 +272,7 @@ function ActivityHistory({ canViewTeam = true }: { canViewTeam?: boolean }) {
 const meta = {
   title: 'Application/Recipes/Activity history',
   component: ActivityHistory,
-  tags: ['test:ui'],
+  tags: ['!manifest', 'test:ui'],
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof ActivityHistory>
 export default meta

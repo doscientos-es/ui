@@ -1,0 +1,26 @@
+/* Components work without imposing Tailwind Preflight on the host application.
+ * Utilities and consumer styles still override these low-specificity defaults. */
+@layer base {
+  :where([data-slot]) {
+    box-sizing: border-box;
+  }
+  :where(button[data-slot], input[data-slot], textarea[data-slot], select[data-slot]) {
+    font: inherit;
+    color: inherit;
+    border: 0 solid;
+  }
+  :where(button[data-slot], input[data-slot], textarea[data-slot]) {
+    background-color: transparent;
+  }
+  :where(a[data-slot]) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  :where(h1[data-slot], h2[data-slot], h3[data-slot], p[data-slot], ul[data-slot], ol[data-slot]) {
+    margin: 0;
+  }
+  :where(ul[data-slot], ol[data-slot]) {
+    padding: 0;
+    list-style: none;
+  }
+}

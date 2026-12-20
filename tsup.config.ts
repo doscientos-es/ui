@@ -18,6 +18,7 @@ export default defineConfig([
       'src/generated-entrypoints/*.ts',
       '!src/generated-entrypoints/utils.ts',
     ],
+    splitting: true,
     banner: { js: '"use client";' },
   },
   {

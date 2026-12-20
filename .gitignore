@@ -29,3 +29,6 @@ Thumbs.db
 !.vscode/extensions.json
 src/generated-entrypoints/
 !.vscode/settings.json
+
+.ui-benchmark-*/
+.ui-consumer-*/

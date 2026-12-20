@@ -1,0 +1,5 @@
+{
+  "button-root": { "js": 115000, "css": 30000 },
+  "button-subpath": { "js": 115000, "css": 30000 },
+  "operational": { "js": 200000, "css": 30000 }
+}

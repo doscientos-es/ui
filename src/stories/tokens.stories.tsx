@@ -45,9 +45,11 @@ function TokenGallery() {
   )
 }
 
-const meta = { title: 'Foundations/Tokens', component: TokenGallery } satisfies Meta<
-  typeof TokenGallery
->
+const meta = {
+  tags: ['!manifest'],
+  title: 'Foundations/Tokens',
+  component: TokenGallery,
+} satisfies Meta<typeof TokenGallery>
 export default meta
 type Story = StoryObj<typeof meta>
 

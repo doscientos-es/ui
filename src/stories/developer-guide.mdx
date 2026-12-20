@@ -1,0 +1,37 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="Developer guide/Integración e IA" />
+
+# Desarrollo con Doscientos UI
+
+## Empieza por el contrato de la versión instalada
+
+- [Catálogo estructurado de componentes](./component-catalog.json)
+- [Guía rápida para IA](./llms.txt)
+- [Referencia completa para IA](./llms-full.txt)
+- [Guía de arquitectura](https://github.com/doscientos-es/ui/blob/main/docs/architecture.md)
+
+Los manifiestos se generan desde TypeScript y las stories durante el build.
+La aplicación controla los datos, permisos, rutas, autenticación y operaciones.
+
+## Recetas
+
+Busca **Application / Recipes** para ver listados, fichas, formularios, planificación
+y dashboards funcionales. Los ejemplos no realizan operaciones contra producción.
+
+## Elegir el componente
+
+| Necesidad                            | Familia                         |
+| ------------------------------------ | ------------------------------- |
+| Seleccionar una entidad de servidor  | EntityPicker                    |
+| Elegir una opción local con búsqueda | AutocompleteCombobox            |
+| Listado responsive con filtros       | ResourceList / DataTable        |
+| Ficha lateral                        | RecordDrawer                    |
+| Formularios en modal                 | FormDialog                      |
+| Historial de cambios                 | ActivityTimeline / FieldChanges |
+| Layout de aplicación                 | WorkspaceShell                  |
+
+## Calidad
+
+Prueba teclado, foco, estados de carga, error y vacío. Usa nombres accesibles,
+datos ficticios, tokens semánticos y los proveedores de idioma, tema y densidad.

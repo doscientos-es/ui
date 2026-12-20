@@ -10,7 +10,7 @@ const packageJson = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'
 
 if (!packageJson.exports['./*']) throw new Error('package.json debe exponer el wildcard ./*')
 for (const name of manifest) {
-  for (const extension of ['js', 'cjs', 'd.ts']) {
+  for (const extension of ['js', 'cjs', 'd.ts', 'd.cts']) {
     await access(join(root, 'dist', 'generated-entrypoints', `${name}.${extension}`))
   }
 }
