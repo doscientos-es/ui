@@ -62,9 +62,9 @@ export function FieldChanges({ changes, formatValue, labels, className }: FieldC
 
   function value(field: FieldChangeItem, side: 'before' | 'after') {
     const raw = field[side]
-    if (raw === undefined) return <span className="text-muted-foreground italic">{t.absent}</span>
-    if (raw === null) return <span className="text-muted-foreground italic">{t.null}</span>
-    if (raw === '') return <span className="text-muted-foreground italic">{t.empty}</span>
+    if (raw === undefined) return <span className="text-foreground italic">{t.absent}</span>
+    if (raw === null) return <span className="text-foreground italic">{t.null}</span>
+    if (raw === '') return <span className="text-foreground italic">{t.empty}</span>
     if (formatValue) return formatValue(raw, field, side)
     return typeof raw === 'boolean' ? (raw ? operations.yes : operations.no) : String(raw)
   }
@@ -86,7 +86,7 @@ export function FieldChanges({ changes, formatValue, labels, className }: FieldC
           ) : (
             <dd className="mt-1.5 grid min-w-0 gap-2 @xs:grid-cols-2 @md:mt-0">
               <div className="bg-muted/50 min-w-0 rounded-md px-2.5 py-1.5">
-                <span className="text-muted-foreground block text-xs">{t.before}</span>
+                <span className="text-foreground block text-xs">{t.before}</span>
                 <span
                   data-slot="field-change-before"
                   className="block text-sm wrap-anywhere whitespace-pre-wrap tabular-nums"
@@ -95,7 +95,7 @@ export function FieldChanges({ changes, formatValue, labels, className }: FieldC
                 </span>
               </div>
               <div className="bg-success/10 min-w-0 rounded-md px-2.5 py-1.5">
-                <span className="text-muted-foreground block text-xs">{t.after}</span>
+                <span className="text-foreground block text-xs">{t.after}</span>
                 <span
                   data-slot="field-change-after"
                   className="block text-sm font-medium wrap-anywhere whitespace-pre-wrap tabular-nums"

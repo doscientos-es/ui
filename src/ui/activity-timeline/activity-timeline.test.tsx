@@ -76,7 +76,7 @@ it('never renders stale events in denied, error, loading or empty states', async
   expect(retry).toHaveBeenCalledOnce()
   rerender(<ActivityTimeline events={events} status="loading" />)
   expect(screen.queryByText('Actualizó tarifa')).toBeNull()
-  expect(screen.getByText('Cargando')).toBeTruthy()
+  expect(screen.getByRole('status').querySelector('h2')?.textContent).toBe('Cargando')
   rerender(<ActivityTimeline events={[]} />)
   expect(screen.getByText('Todavía no hay actividad.')).toBeTruthy()
 })
