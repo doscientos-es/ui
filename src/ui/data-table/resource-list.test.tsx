@@ -147,3 +147,38 @@ it('keeps the existing page and renders full table on request or desktop', () =>
   view.rerender(<List open={open} mode="compact" />)
   expect(screen.getByRole('table')).toBeTruthy()
 })
+
+it('shares selected rows between compact and table renderers', () => {
+  function SelectionList({ mode }: { mode: 'compact' | 'table' }) {
+    const table = useDataTable({
+      data,
+      columns: [{ accessorKey: 'name', header: 'Name' }],
+    })
+    return (
+      <ResourceList
+        title="Clients"
+        table={table}
+        mobileView={mode}
+        renderCard={(row, context) => (
+          <label>
+            <input
+              type="checkbox"
+              checked={context.selected}
+              disabled={!context.canSelect}
+              onChange={(event) => context.toggleSelected(event.currentTarget.checked)}
+            />
+            {row.name}
+          </label>
+        )}
+      />
+    )
+  }
+  vi.mocked(useIsMobile).mockReturnValue(true)
+  const view = render(<SelectionList mode="compact" />)
+  fireEvent.click(screen.getByRole('checkbox', { name: 'Ada' }))
+  view.rerender(<SelectionList mode="table" />)
+  expect(screen.getByRole('row', { name: 'Ada' }).getAttribute('data-state')).toBe('selected')
+  view.rerender(<SelectionList mode="compact" />)
+  expect((screen.getByRole('checkbox', { name: 'Ada' }) as HTMLInputElement).checked).toBe(true)
+  vi.mocked(useIsMobile).mockReturnValue(false)
+})
