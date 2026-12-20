@@ -737,3 +737,40 @@ en la raíz del documento. Los efectos de pulsación respetan la preferencia de 
   en el servidor antes de confirmar la operación.
 
 Ejemplos interactivos en Storybook en ResourceList y las historias de attachments.
+
+## Actividad y comparación de cambios
+
+`ActivityTimeline` presenta eventos cronológicos, con autor (humano, servicio o IA), persona
+en cuyo nombre actúa, contexto, resultado, fecha y diferencias expandibles. `ActivityActor`
+y `ActivityOutcomeBadge` se pueden reutilizar en una tabla de escritorio. `FieldChanges`
+es independiente y encaja en fichas, drawers y detalles, incluyendo marcadores sin valores.
+
+```tsx
+import { ActivityTimeline } from '@doscientos/ui/activity-timeline'
+import { FieldChanges } from '@doscientos/ui/field-changes'
+
+<ActivityTimeline
+  events={[
+    { id: 'evt-1', title: 'Actualizó la tarifa', occurredAt: '2026-12-20T11:42:00Z',
+      actor: { name: 'Pol' }, outcome: 'success',
+      changes: [{ id: 'price', label: 'Precio', before: '125,00 €', after: '140,00 €' }] },
+  ]}
+  timeZone="Europe/Madrid"
+/>
+<FieldChanges changes={[{ id: 'notes', label: 'Notas internas', changed: true }]} />
+```
+
+- El orden de eventos es el del consumidor. Agrupación por día en `timeZone` (por defecto UTC).
+- Valores exactos como strings; `null`, ausente, vacío, cero y falso se distinguen.
+  `formatValue` personaliza valores presentes; no convertir importes decimales a number.
+- Usa `status` (loading/empty/error/denied/ready) y `onRetry`. En cualquier estado no ready
+  se ocultan los eventos previos. Solo pasa `onLoadMore` si hay cursor disponible;
+  `isLoadingMore` bloquea peticiones duplicadas y `loadMoreError` conserva la página visible.
+- Las etiquetas de interfaz siguen `UiMessagesProvider` (es/ca/en); `labels` permite ajustes.
+  Los títulos, nombres, ubicaciones y metadatos vienen resueltos, traducidos y autorizados por la app.
+- Consulta **Application / Recipes / Activity history** en Storybook: vista personal/equipo,
+  filtros, detalle y tabla en escritorio/lista compacta en móvil. Es una receta con datos ficticios,
+  no autoriza ni filtra datos remotos. Las apps usan su backend para permisos, búsqueda,
+  filtros y cursores, y limpian el contexto al cambiar de usuario, empresa o permiso.
+- No se introduce dependencia de Audit, Auth, Supabase ni router. No pasar payloads completos
+  de auditoría directamente a la UI: mapear solo campos visibles.
