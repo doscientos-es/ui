@@ -27,3 +27,13 @@ export const Default: Story = {
     </div>
   ),
 }
+
+export const Compact: Story = {
+  render: () => (
+    <MobileNavigation sticky={false} aria-label="Secciones principales">
+      <MobileNavigationItem href="#home" icon={<House />} label="Inicio" />
+      <MobileNavigationItem href="#calendar" icon={<CalendarDays />} label="Agenda" active />
+      <MobileNavigationItem href="#profile" icon={<UserRound />} label="Perfil" />
+    </MobileNavigation>
+  ),
+}

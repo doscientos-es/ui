@@ -76,7 +76,7 @@ function LoginRecipe() {
 
 const meta = {
   title: 'Application/Auth',
-  tags: ['test:ui'],
+  tags: ['!manifest', 'test:ui'],
 } satisfies Meta
 
 export default meta

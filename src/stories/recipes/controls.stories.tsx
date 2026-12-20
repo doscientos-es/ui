@@ -21,7 +21,10 @@ const priorities = [
   { id: 'high', name: 'Alta' },
 ]
 
-const meta = { title: 'Patterns/Controls' } satisfies Meta
+const meta = {
+  tags: ['!manifest'],
+  title: 'Patterns/Controls',
+} satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 

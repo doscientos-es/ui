@@ -17,7 +17,7 @@ import {
 
 const meta = {
   title: 'Application/Recipes/Settings form',
-  tags: ['test:ui'],
+  tags: ['!manifest', 'test:ui'],
   parameters: {
     docs: {
       description: { component: 'Formulario con validación y guardado local de ejemplo, sin API.' },

@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process'
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { join, resolve, dirname } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import { gzipSync } from 'node:zlib'
 
 // Resolve only the library's own ESM chunks, excluding framework and peer dependencies.
@@ -91,6 +92,23 @@ void [Button, DoscientosProvider, readSearchParamInt, props]
     ],
     { cwd: temp, stdio: 'inherit' },
   )
+  const catalog = JSON.parse(await readFile(join(root, 'dist/component-catalog.json'), 'utf8'))
+  const version = JSON.parse(await readFile(join(root, 'package.json'), 'utf8')).version
+  if (catalog.version !== version) throw new Error('Documentation version does not match package')
+  for (const family of catalog.families) {
+    const actual = Object.keys(
+      await import(
+        pathToFileURL(join(root, 'dist/generated-entrypoints', family.name + '.js')).href
+      ),
+    ).sort()
+    const documented = family.exports
+      .filter((e) => e.kind === 'value')
+      .map((e) => e.name)
+      .sort()
+    if (JSON.stringify(actual) !== JSON.stringify(documented))
+      throw new Error('Documentation differs from runtime: ' + family.name)
+  }
+  for (const file of ['llms.txt', 'llms-full.txt']) await readFile(join(root, 'dist', file), 'utf8')
   const manifest = JSON.parse(await readFile('src/generated-entrypoints/manifest.json', 'utf8'))
   for (const name of manifest) {
     const size = await bundleBytes(join(root, 'dist', 'generated-entrypoints', name + '.js'))

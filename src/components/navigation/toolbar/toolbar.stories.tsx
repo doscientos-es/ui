@@ -25,3 +25,21 @@ export const Default: Story = {
     </Toolbar>
   ),
 }
+
+export const CompactActions: Story = {
+  render: () => (
+    <Toolbar aria-label="Acciones de listado">
+      <ToolbarGroup>
+        <Button variant="outline" size="sm">
+          <Funnel /> Filtrar
+        </Button>
+      </ToolbarGroup>
+      <ToolbarSpacer />
+      <ToolbarGroup>
+        <Button size="sm">
+          <Plus /> Nuevo
+        </Button>
+      </ToolbarGroup>
+    </Toolbar>
+  ),
+}

@@ -3,6 +3,7 @@ import { useEffect, type ReactNode } from 'react'
 
 import '../src/styles.css'
 import './preview.css'
+import { DoscientosProvider, type UiLocale } from '../src/foundations/ui-messages/ui-messages'
 import { doscientosTheme } from './theme'
 
 // Storybook preview files export configuration rather than their decorator components.
@@ -23,6 +24,9 @@ function ThemeCanvas({ dark, children }: { dark: boolean; children: ReactNode })
 const preview: Preview = {
   tags: ['autodocs', 'test:ui'],
   initialGlobals: {
+    locale: 'es',
+    density: 'comfortable',
+    motion: 'subtle',
     theme:
       (import.meta as ImportMeta & { env: Record<string, string | undefined> }).env
         .VITE_UI_TEST_THEME === 'dark'
@@ -30,6 +34,37 @@ const preview: Preview = {
         : 'light',
   },
   globalTypes: {
+    locale: {
+      description: 'Idioma de UI',
+      toolbar: {
+        icon: 'globe',
+        items: [
+          { value: 'es', title: 'Español' },
+          { value: 'ca', title: 'Català' },
+          { value: 'en', title: 'English' },
+        ],
+      },
+    },
+    density: {
+      description: 'Densidad de datos',
+      toolbar: {
+        icon: 'listunordered',
+        items: [
+          { value: 'comfortable', title: 'Cómoda' },
+          { value: 'compact', title: 'Compacta' },
+        ],
+      },
+    },
+    motion: {
+      description: 'Movimiento',
+      toolbar: {
+        icon: 'play',
+        items: [
+          { value: 'subtle', title: 'Sutil' },
+          { value: 'none', title: 'Reducido' },
+        ],
+      },
+    },
     theme: {
       description: 'Tema de los componentes en el lienzo',
       toolbar: {
@@ -67,7 +102,14 @@ const preview: Preview = {
     },
     options: {
       storySort: {
-        order: ['Introducción', 'Foundations', 'Components', 'Patterns', 'Application'],
+        order: [
+          'Introducción',
+          'Foundations',
+          'Components',
+          'Patterns',
+          'Application',
+          'Developer guide',
+        ],
       },
     },
   },
@@ -75,7 +117,13 @@ const preview: Preview = {
     (Story, context) => {
       return (
         <ThemeCanvas dark={context.globals.theme === 'dark'}>
-          <Story />
+          <DoscientosProvider
+            locale={context.globals.locale as UiLocale}
+            density={context.globals.density === 'compact' ? 'compact' : 'comfortable'}
+            motion={context.globals.motion === 'none' ? 'none' : 'subtle'}
+          >
+            <Story />
+          </DoscientosProvider>
         </ThemeCanvas>
       )
     },

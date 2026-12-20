@@ -34,3 +34,20 @@ export const Default: Story = {
     await expect(canvas.getByRole('tab', { name: 'Resumen' })).toHaveFocus()
   },
 }
+
+export const DisabledPanel: Story = {
+  render: () => (
+    <Tabs defaultSelectedKey="summary">
+      <TabsList aria-label="Vista de proyecto">
+        <TabsTrigger id="summary">Resumen</TabsTrigger>
+        <TabsTrigger id="activity">Actividad</TabsTrigger>
+        <TabsTrigger id="payments" isDisabled>
+          Pagos
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent id="summary">Resumen del registro.</TabsContent>
+      <TabsContent id="activity">Cambios recientes.</TabsContent>
+      <TabsContent id="payments">No disponible.</TabsContent>
+    </Tabs>
+  ),
+}

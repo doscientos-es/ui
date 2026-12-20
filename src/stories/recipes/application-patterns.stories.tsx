@@ -17,7 +17,7 @@ import {
 import { ActiveFilters, FilterBar, FilterChip } from '../../patterns/filter-bar/filter-bar'
 import { SelectionToolbar } from '../../patterns/selection-toolbar/selection-toolbar'
 
-const meta = { title: 'Application/Patterns', tags: ['test:ui'] } satisfies Meta
+const meta = { title: 'Application/Patterns', tags: ['!manifest', 'test:ui'] } satisfies Meta
 
 export default meta
 type Story = StoryObj<typeof meta>

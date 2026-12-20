@@ -72,7 +72,10 @@ function ResponsiveFilters() {
   )
 }
 
-const meta = { title: 'Application/Recipes/Responsive filters', tags: ['test:ui'] } satisfies Meta
+const meta = {
+  title: 'Application/Recipes/Responsive filters',
+  tags: ['!manifest', 'test:ui'],
+} satisfies Meta
 export default meta
 
 export const Filters: StoryObj<typeof meta> = {

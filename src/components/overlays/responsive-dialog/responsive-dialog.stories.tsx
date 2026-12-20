@@ -23,3 +23,17 @@ export default meta
 type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
+
+export const LongContent: Story = {
+  args: {
+    title: 'Detalles de la recogida',
+    children: (
+      <div className="grid gap-3">
+        {Array.from({ length: 12 }, (_, i) => (
+          <p key={i}>Documento {i + 1}: revisión pendiente</p>
+        ))}
+        <DialogClose variant="outline">Cerrar</DialogClose>
+      </div>
+    ),
+  },
+}

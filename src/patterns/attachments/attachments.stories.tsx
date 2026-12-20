@@ -82,7 +82,7 @@ function ImportReferences() {
 const meta = {
   title: 'Application/Attachments',
   component: DeliveryFiles,
-  tags: ['test:ui'],
+  tags: ['!manifest', 'test:ui'],
 } satisfies Meta<typeof DeliveryFiles>
 export default meta
 export const Delivery: StoryObj<typeof meta> = {}

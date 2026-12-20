@@ -40,3 +40,20 @@ export const Default: Story = {
     </KanbanViewport>
   ),
 }
+
+export const EmptyBoard: Story = {
+  render: () => (
+    <KanbanViewport aria-label="Tablero vacío">
+      {['Por hacer', 'En curso', 'Hecho'].map((title) => (
+        <KanbanColumn key={title}>
+          <KanbanColumnHeader>
+            <KanbanColumnTitle>{title}</KanbanColumnTitle>
+          </KanbanColumnHeader>
+          <KanbanColumnBody>
+            <KanbanEmpty>Sin elementos</KanbanEmpty>
+          </KanbanColumnBody>
+        </KanbanColumn>
+      ))}
+    </KanbanViewport>
+  ),
+}

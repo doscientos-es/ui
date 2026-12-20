@@ -44,6 +44,7 @@ import {
 } from '../../index'
 
 const meta = {
+  tags: ['!manifest'],
   title: 'Introducción/Brand Book',
   parameters: { layout: 'fullscreen', chromatic: { disableSnapshot: true } },
 } satisfies Meta

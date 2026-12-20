@@ -29,3 +29,25 @@ export const Default: Story = {
     </Breadcrumbs>
   ),
 }
+
+export const DeepPath: Story = {
+  render: () => (
+    <Breadcrumbs aria-label="Ruta">
+      <Breadcrumb>
+        <BreadcrumbLink href="#inicio">Inicio</BreadcrumbLink>
+        <BreadcrumbSeparator />
+      </Breadcrumb>
+      <Breadcrumb>
+        <BreadcrumbLink href="#operaciones">Operaciones</BreadcrumbLink>
+        <BreadcrumbSeparator />
+      </Breadcrumb>
+      <Breadcrumb>
+        <BreadcrumbLink href="#servicios">Servicios</BreadcrumbLink>
+        <BreadcrumbSeparator />
+      </Breadcrumb>
+      <Breadcrumb>
+        <BreadcrumbPage>Recogida de residuos industriales</BreadcrumbPage>
+      </Breadcrumb>
+    </Breadcrumbs>
+  ),
+}

@@ -4,7 +4,10 @@ import { Field, FieldDescription, FieldError, FieldLabel } from '../../component
 import { Input } from '../../components/forms/input/input'
 import { Textarea } from '../../components/forms/textarea/textarea'
 
-const meta = { title: 'Patterns/Form States' } satisfies Meta
+const meta = {
+  tags: ['!manifest'],
+  title: 'Patterns/Form States',
+} satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 

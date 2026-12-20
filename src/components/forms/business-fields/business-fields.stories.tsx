@@ -38,7 +38,7 @@ function InvoiceFields() {
 const meta = {
   title: 'Application/Invoice fields',
   component: InvoiceFields,
-  tags: ['test:ui'],
+  tags: ['!manifest', 'test:ui'],
 } satisfies Meta<typeof InvoiceFields>
 export default meta
 export const Invoice: StoryObj<typeof meta> = {}

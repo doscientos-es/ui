@@ -41,3 +41,19 @@ export const Default: Story = {
     ],
   },
 }
+
+export const Empty: Story = { args: { revisions: [] } }
+export const CurrentOnly: Story = {
+  args: {
+    revisions: [
+      {
+        id: 'revision-1',
+        version: 1,
+        createdAt: '2026-12-05T09:12:00Z',
+        createdBy: 'Usuario',
+        isCurrent: true,
+        status: 'ready',
+      },
+    ],
+  },
+}

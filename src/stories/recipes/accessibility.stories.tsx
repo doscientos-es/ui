@@ -12,7 +12,11 @@ import { QuantityInput } from '../../components/forms/quantity-input/quantity-in
 import { Switch } from '../../components/forms/switch/switch'
 import { Textarea } from '../../components/forms/textarea/textarea'
 
-const meta = { title: 'Foundations/Accessibility', parameters: { layout: 'padded' } } satisfies Meta
+const meta = {
+  tags: ['!manifest'],
+  title: 'Foundations/Accessibility',
+  parameters: { layout: 'padded' },
+} satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 type Color = [number, number, number, number]

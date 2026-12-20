@@ -10,6 +10,13 @@ Para elegir componentes y patrones rápidamente, consulta la [guía para agentes
 
 Para contribuir al paquete, consulta la [arquitectura interna](docs/architecture.md) y ejecuta `pnpm ui:list` para localizar una familia pública.
 
+## Documentación y agentes
+
+El paquete incluye `dist/llms.txt`, `dist/llms-full.txt` y `dist/component-catalog.json`.
+Se generan desde la API TypeScript y las stories; [guía de IA](docs/ai.md),
+[integración](docs/integration.md) y [accesibilidad](docs/accessibility.md).
+Ejecuta `pnpm ui:docs` para regenerarlos, `pnpm ui:check` para validar el catálogo.
+
 ## Alcance
 
 - Foundations: tokens CSS, tema claro/oscuro y utilidades de clases y texto.

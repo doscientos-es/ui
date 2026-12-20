@@ -52,9 +52,11 @@ export default defineConfig({
             enabled: true,
             headless: true,
             viewport:
-              process.env.UI_TEST_MOBILE === '1'
-                ? { width: 375, height: 812 }
-                : { width: 1280, height: 900 },
+              process.env.UI_TEST_VIEWPORT === 'tablet'
+                ? { width: 768, height: 1024 }
+                : process.env.UI_TEST_MOBILE === '1'
+                  ? { width: 375, height: 812 }
+                  : { width: 1280, height: 900 },
             provider: playwright({}),
             instances: [{ browser: 'chromium' }],
           },

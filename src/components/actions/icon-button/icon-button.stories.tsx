@@ -26,3 +26,10 @@ export const Default: Story = {
     </div>
   ),
 }
+
+export const Disabled: Story = {
+  args: { label: 'Descargar PDF', isDisabled: true, children: <Download /> },
+}
+export const Pending: Story = {
+  args: { label: 'Enviar email', isPending: true, children: <Mail /> },
+}

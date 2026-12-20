@@ -50,3 +50,27 @@ export const Default: Story = {
     await waitFor(() => expect(page.getByRole('dialog', { name: 'Cliente · Acme' })).toBeVisible())
   },
 }
+
+export const LongDetail: Story = {
+  render: () => (
+    <DrawerTrigger>
+      <Button variant="outline">Abrir historial</Button>
+      <DetailDrawer>
+        <DetailDrawerHeader>
+          <DrawerTitle>Historial de expediente</DrawerTitle>
+          <DrawerDescription>Consulta las acciones recientes.</DrawerDescription>
+        </DetailDrawerHeader>
+        <DetailDrawerBody>
+          {Array.from({ length: 20 }, (_, i) => (
+            <p key={i} className="border-b py-3">
+              Evento {i + 1}: registro actualizado
+            </p>
+          ))}
+        </DetailDrawerBody>
+        <DetailDrawerFooter>
+          <Button slot="close">Cerrar ficha</Button>
+        </DetailDrawerFooter>
+      </DetailDrawer>
+    </DrawerTrigger>
+  ),
+}

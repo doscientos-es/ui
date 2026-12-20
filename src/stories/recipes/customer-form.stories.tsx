@@ -14,7 +14,7 @@ const priorities = [
 ]
 const meta = {
   title: 'Application/Recipes/Customer form',
-  tags: ['test:ui'],
+  tags: ['!manifest', 'test:ui'],
   parameters: {
     docs: { description: { component: 'Formulario de ejemplo con guardado en memoria, sin API.' } },
   },

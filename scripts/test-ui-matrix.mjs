@@ -13,6 +13,7 @@ const modes = [
   { name: 'dark-desktop', theme: 'dark', mobile: '0' },
   { name: 'light-mobile', theme: 'light', mobile: '1' },
   { name: 'dark-mobile', theme: 'dark', mobile: '1' },
+  { name: 'light-tablet', theme: 'light', mobile: '0', viewport: 'tablet' },
 ]
 
 for (const mode of modes) {
@@ -30,7 +31,12 @@ for (const mode of modes) {
     ],
     {
       cwd: root,
-      env: { ...process.env, VITE_UI_TEST_THEME: mode.theme, UI_TEST_MOBILE: mode.mobile },
+      env: {
+        ...process.env,
+        VITE_UI_TEST_THEME: mode.theme,
+        UI_TEST_MOBILE: mode.mobile,
+        UI_TEST_VIEWPORT: mode.viewport ?? '',
+      },
       encoding: 'utf8',
       timeout: 180_000,
       maxBuffer: 10 * 1024 * 1024,

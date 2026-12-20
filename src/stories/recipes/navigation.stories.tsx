@@ -13,7 +13,10 @@ import {
 import { Popover } from '../../components/overlays/popover/popover'
 import { Tooltip } from '../../components/overlays/tooltip/tooltip'
 
-const meta = { title: 'Patterns/Navigation' } satisfies Meta
+const meta = {
+  tags: ['!manifest'],
+  title: 'Patterns/Navigation',
+} satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 

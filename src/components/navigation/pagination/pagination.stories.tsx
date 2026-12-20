@@ -26,3 +26,9 @@ export const Default: Story = {
     await expect(canvas.getByText('Página 4 de 8')).toBeVisible()
   },
 }
+
+export const FirstPage: Story = { args: { page: 1, pageCount: 8, onPageChange: () => undefined } }
+export const LastPage: Story = { args: { page: 8, pageCount: 8, onPageChange: () => undefined } }
+export const NoPages: Story = {
+  args: { page: 3, pageCount: 0, onPageChange: () => undefined },
+}

@@ -37,3 +37,22 @@ export const Default: Story = {
     </EmptyState>
   ),
 }
+
+export const Filtered: Story = {
+  render: () => (
+    <EmptyState>
+      <EmptyStateHeader>
+        <EmptyStateMedia variant="icon">
+          <SearchX />
+        </EmptyStateMedia>
+        <EmptyStateTitle>Sin coincidencias</EmptyStateTitle>
+        <EmptyStateDescription>
+          Prueba otra búsqueda o elimina los filtros activos.
+        </EmptyStateDescription>
+      </EmptyStateHeader>
+      <EmptyStateContent>
+        <Button variant="outline">Limpiar filtros</Button>
+      </EmptyStateContent>
+    </EmptyState>
+  ),
+}

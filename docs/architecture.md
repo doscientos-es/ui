@@ -53,3 +53,18 @@ ESM/CJS parity, shared component identity, representative TypeScript imports and
 bundle budgets. Run pnpm build before node scripts/check-consumer.mjs.
 The baseline is a backward compatibility floor, not a whitelist: additions are
 allowed; removals require an explicit breaking-change decision and migration.
+
+## Definición de terminado
+
+A component must have a public guide row in docs/component-guide.tsv, a colocated
+storybook story if visual, tests for critical behaviors and an accessible name.
+Run pnpm ui:check, pnpm build, pnpm build-storybook and pnpm benchmark. The exported
+catalogue and docs are generated, never edited by hand. CI checks the npm artifact
+against the catalogue and fails on unexpected public exports or missing stories.
+
+The benchmark compiles three real Vite consumers, including React and third-party
+dependencies: button via root, button via subpath, and a virtualized table,
+combobox and calendar. Gzip budgets are versioned in scripts/benchmark-budgets.json.
+It also renders a server-side provider/button and checks table query serialization.
+It is not a production app load-time benchmark; framework-specific hydration
+must be tested in actual Next.js and TanStack Start consumers.

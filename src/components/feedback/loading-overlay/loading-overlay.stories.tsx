@@ -13,3 +13,13 @@ export const Default: Story = {
     </div>
   ),
 }
+
+export const ExistingContent: Story = {
+  render: () => (
+    <section className="relative min-h-40 rounded-xl border p-4" aria-label="Facturas">
+      <h2 className="font-medium">Facturas pendientes</h2>
+      <p className="text-muted-foreground text-sm">Actualizando listado</p>
+      <LoadingOverlay label="Actualizando datos" />
+    </section>
+  ),
+}

@@ -272,7 +272,7 @@ function ActivityHistory({ canViewTeam = true }: { canViewTeam?: boolean }) {
 const meta = {
   title: 'Application/Recipes/Activity history',
   component: ActivityHistory,
-  tags: ['test:ui'],
+  tags: ['!manifest', 'test:ui'],
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof ActivityHistory>
 export default meta

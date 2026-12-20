@@ -85,3 +85,9 @@ Consulta [la arquitectura interna](docs/architecture.md) en el repositorio y eje
   previo y no mostrar controles que no estén autorizados.
 - Distinguir actor directo de persona delegada; no inferir nombres ni incluir datos sensibles.
   Los marcadores `{ changed: true }` indican cambio sin sus valores originales.
+
+## Catálogo generado para IA
+
+Consulta `dist/llms.txt` y `dist/component-catalog.json` del paquete instalado.
+La referencia completa está en `dist/llms-full.txt`; el Storybook publica estas referencias en su raíz.
+La [guía de IA](docs/ai.md) explica el flujo y los límites del MCP.

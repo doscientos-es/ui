@@ -11,7 +11,7 @@ const items = [
 
 const meta: Meta<typeof MultiSelectCombobox<(typeof items)[number]>> = {
   title: 'Components/Forms/MultiSelectCombobox',
-  component: MultiSelectCombobox<(typeof items)[number]>,
+  component: MultiSelectCombobox,
   tags: ['test:ui'],
   args: {
     items,

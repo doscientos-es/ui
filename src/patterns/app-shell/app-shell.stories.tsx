@@ -57,3 +57,19 @@ export const Default: Story = {
     </AppShell>
   ),
 }
+
+export const ContentOnly: Story = {
+  render: () => (
+    <AppShell>
+      <AppShellMain>
+        <AppShellMobileHeader>
+          <strong>Operaciones</strong>
+        </AppShellMobileHeader>
+        <AppShellContent>
+          <h1 className="text-xl font-semibold">Configuración</h1>
+          <p className="text-muted-foreground">Vista sin navegación lateral.</p>
+        </AppShellContent>
+      </AppShellMain>
+    </AppShell>
+  ),
+}

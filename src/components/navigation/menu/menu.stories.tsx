@@ -37,3 +37,19 @@ export const Actions: Story = {
     await expect(trigger).toHaveFocus()
   },
 }
+
+export const DisabledAction: Story = {
+  render: () => (
+    <MenuTrigger>
+      <Button variant="outline">Acciones</Button>
+      <MenuContent>
+        <Menu aria-label="Acciones de factura">
+          <MenuItem id="view">Consultar</MenuItem>
+          <MenuItem id="send" isDisabled>
+            Enviar
+          </MenuItem>
+        </Menu>
+      </MenuContent>
+    </MenuTrigger>
+  ),
+}

@@ -27,3 +27,18 @@ export const Default: Story = {
     await expect(input).toHaveFocus()
   },
 }
+
+export const Disabled: Story = {
+  args: { 'aria-label': 'Buscar clientes', defaultValue: 'Taller Olivo', isDisabled: true },
+}
+export const Invalid: Story = {
+  args: {
+    label: 'Buscar referencia',
+    defaultValue: 'ABC',
+    isInvalid: true,
+    errorMessage: 'La referencia debe incluir un número.',
+  },
+}
+export const ReadOnly: Story = {
+  args: { label: 'Buscar cliente', defaultValue: 'Ana García', isReadOnly: true },
+}

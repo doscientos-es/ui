@@ -77,7 +77,7 @@ import { cn } from '../../utils/cn'
 const meta = {
   title: 'Application/Recipes/Workspace dashboard',
   parameters: { layout: 'fullscreen' },
-  tags: ['test:ui'],
+  tags: ['!manifest', 'test:ui'],
 } satisfies Meta
 
 export default meta

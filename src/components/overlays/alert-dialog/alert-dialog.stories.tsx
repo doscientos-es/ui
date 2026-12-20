@@ -52,3 +52,19 @@ export const Confirmation: Story = {
     await waitFor(() => expect(trigger).toHaveFocus())
   },
 }
+
+export const ReviewBeforeConfirm: Story = {
+  render: () => (
+    <AlertDialog open onOpenChange={() => undefined}>
+      <AlertDialogContent
+        title="¿Archivar el registro?"
+        description="Se conservará el histórico y podrás recuperarlo posteriormente."
+      >
+        <AlertDialogFooter>
+          <AlertDialogCancel />
+          <AlertDialogAction>Archivar</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  ),
+}

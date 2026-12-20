@@ -24,7 +24,10 @@ import {
 } from '../../components/feedback/empty-state/empty-state'
 import { Skeleton } from '../../components/feedback/skeleton/skeleton'
 
-const meta = { title: 'Patterns/Data Display' } satisfies Meta
+const meta = {
+  tags: ['!manifest'],
+  title: 'Patterns/Data Display',
+} satisfies Meta
 export default meta
 type Story = StoryObj<typeof meta>
 

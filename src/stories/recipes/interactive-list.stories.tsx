@@ -26,7 +26,7 @@ import { PageHeader, PageStack } from '../../patterns/page-header/page-header'
 
 const meta = {
   title: 'Application/Recipes/Interactive list',
-  tags: ['test:ui'],
+  tags: ['!manifest', 'test:ui'],
   parameters: {
     docs: {
       description: {

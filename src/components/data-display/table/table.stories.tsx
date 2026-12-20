@@ -59,3 +59,25 @@ export const Default: Story = {
     </Table>
   ),
 }
+
+export const Compact: Story = {
+  render: () => (
+    <Table density="compact">
+      <TableCaption>Listado de importes</TableCaption>
+      <TableHeader>
+        <TableRow>
+          <TableHead>Referencia</TableHead>
+          <TableHead>Importe</TableHead>
+        </TableRow>
+      </TableHeader>
+      <TableBody>
+        {['2026-001', '2026-002', '2026-003'].map((id) => (
+          <TableRow key={id}>
+            <TableCell>{id}</TableCell>
+            <TableCell>1.200,00 €</TableCell>
+          </TableRow>
+        ))}
+      </TableBody>
+    </Table>
+  ),
+}

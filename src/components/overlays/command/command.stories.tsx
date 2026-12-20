@@ -27,3 +27,18 @@ export const Default: Story = {
     </Command>
   ),
 }
+
+export const NoResults: Story = {
+  render: () => (
+    <Command aria-label="Buscar acción">
+      <CommandInput aria-label="Buscar acción" placeholder="Busca una acción…" />
+      <CommandContent>
+        <CommandList items={[]} renderEmptyState={() => 'No hay acciones disponibles'}>
+          {(item: { id: string; label: string }) => (
+            <CommandItem id={item.id}>{item.label}</CommandItem>
+          )}
+        </CommandList>
+      </CommandContent>
+    </Command>
+  ),
+}
