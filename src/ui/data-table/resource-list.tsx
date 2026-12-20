@@ -1,8 +1,8 @@
 import type { RowData } from '@tanstack/react-table'
 import type { ReactNode } from 'react'
 
-import { cn } from '../../lib/cn'
 import { useIsMobile } from '../../hooks/use-is-mobile'
+import { cn } from '../../lib/cn'
 import { DataState } from '../data-view-state/data-view-state'
 import { useUiMessages } from '../ui-messages/ui-messages'
 import { DataTable, DataTablePagination, type DataTableProps } from './data-table-view'
@@ -76,7 +76,9 @@ export function ResourceList<T extends RowData>({
                 <li
                   key={row.id}
                   className={cn(
-                    cardDensity === 'compact' ? 'min-w-0 px-3 py-2.5' : 'bg-card rounded-lg border p-3',
+                    cardDensity === 'compact'
+                      ? 'min-w-0 px-3 py-2.5'
+                      : 'bg-card rounded-lg border p-3',
                   )}
                 >
                   {renderCard(row.original, {
