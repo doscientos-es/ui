@@ -8,12 +8,18 @@ import { useUiMessages } from '../ui-messages/ui-messages'
 import { DataTable, DataTablePagination, type DataTableProps } from './data-table-view'
 import { DataTableToolbar, type DataTableToolbarProps } from './table-filters'
 
+export type ResourceCardContext = {
+  selected: boolean
+  canSelect: boolean
+  toggleSelected: (selected: boolean) => void
+}
+
 export type ResourceListProps<T extends RowData> = Omit<DataTableProps<T>, 'title' | 'children'> & {
   title: string
   actions?: ReactNode
   filters?: DataTableToolbarProps
   selection?: ReactNode
-  renderCard?: (record: T) => ReactNode
+  renderCard?: (record: T, context: ResourceCardContext) => ReactNode
   /** Controlled mobile preference; desktop always renders the table. */
   mobileView?: 'compact' | 'table'
   /** Optional contiguous rows instead of separated cards. */
@@ -73,7 +79,13 @@ export function ResourceList<T extends RowData>({
                     cardDensity === 'compact' ? 'min-w-0 px-3 py-2.5' : 'bg-card rounded-lg border p-3',
                   )}
                 >
-                  {renderCard(row.original)}
+                  {renderCard(row.original, {
+                    selected: row.getIsSelected(),
+                    canSelect: row.getCanSelect(),
+                    toggleSelected: (selected) => {
+                      if (row.getCanSelect()) row.toggleSelected(selected)
+                    },
+                  })}
                 </li>
               ))}
             </ul>
