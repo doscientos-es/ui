@@ -69,3 +69,15 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
   React Router, usa `params` y `replace`. Hay ejemplos de las tres integraciones en README.
 
 - Para listados adaptativos usa `ResourceList` con `renderCard`, `cardDensity="compact"` y `mobileView` controlado. Ofrece el cambio de vista en las acciones del listado; conserva la misma fila, filtros y paginación. La aplicación controla las preferencias y las etiquetas. Las tarjetas deben incluir sus propios enlaces y controles accesibles.
+
+## Actividad e historial
+
+- Usa `ActivityTimeline` para el historial personal o de un registro y la lista móvil. En una
+  tabla de equipo compón `ActivityActor`, `ActivityOutcomeBadge` y `FieldChanges` en la ficha
+  lateral. La receta **Application / Recipes / Activity history** muestra los dos modos.
+- Los permisos propio/equipo, filtros de persona/fecha/acción y paginación pertenecen a la app:
+  no descargar actividad de terceros para filtrarla en el navegador. Si cambia acceso o tenant,
+  limpiar los datos y cursores anteriores. Pasar `status="denied"` para ocultar cualquier dato
+  previo y no mostrar controles que no estén autorizados.
+- Distinguir actor directo de persona delegada; no inferir nombres ni incluir datos sensibles.
+  Los marcadores `{ changed: true }` indican cambio sin sus valores originales.
