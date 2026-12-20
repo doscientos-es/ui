@@ -5,6 +5,9 @@
     "AccordionItem",
     "AccordionTrigger",
     "ActiveFilters",
+    "ActivityActor",
+    "ActivityOutcomeBadge",
+    "ActivityTimeline",
     "Alert",
     "AlertAction",
     "AlertDescription",
@@ -161,6 +164,7 @@
     "ExportMenu",
     "Eyebrow",
     "Field",
+    "FieldChanges",
     "FieldContent",
     "FieldDescription",
     "FieldError",
@@ -730,5 +734,7 @@
     "readSearchParamInt",
     "toSearchParams",
     "updateSearchParams"
-  ]
+  ],
+  "activity-timeline": ["ActivityActor", "ActivityOutcomeBadge", "ActivityTimeline"],
+  "field-changes": ["FieldChanges"]
 }

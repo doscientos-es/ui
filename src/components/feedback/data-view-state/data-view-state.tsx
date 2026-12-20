@@ -65,9 +65,9 @@ export function DataState({
   }
   return (
     <DataViewState aria-busy={status === 'loading'}>
-      <DataViewStateTitle role={status === 'error' ? 'alert' : 'status'}>
-        {message ?? copy[status]}
-      </DataViewStateTitle>
+      <div role={status === 'error' ? 'alert' : 'status'}>
+        <DataViewStateTitle>{message ?? copy[status]}</DataViewStateTitle>
+      </div>
       {status === 'error' && onRetry && (
         <Button type="button" onPress={onRetry}>
           {labels.retry}

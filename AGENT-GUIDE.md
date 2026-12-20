@@ -73,3 +73,15 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
 ## Desarrollo de la librería
 
 Consulta [la arquitectura interna](docs/architecture.md) en el repositorio y ejecuta `pnpm ui:list` para localizar los módulos. No copies implementaciones ni importes módulos internos del paquete.
+
+## Actividad e historial
+
+- Usa `ActivityTimeline` para el historial personal o de un registro y la lista móvil. En una
+  tabla de equipo compón `ActivityActor`, `ActivityOutcomeBadge` y `FieldChanges` en la ficha
+  lateral. La receta **Application / Recipes / Activity history** muestra los dos modos.
+- Los permisos propio/equipo, filtros de persona/fecha/acción y paginación pertenecen a la app:
+  no descargar actividad de terceros para filtrarla en el navegador. Si cambia acceso o tenant,
+  limpiar los datos y cursores anteriores. Pasar `status="denied"` para ocultar cualquier dato
+  previo y no mostrar controles que no estén autorizados.
+- Distinguir actor directo de persona delegada; no inferir nombres ni incluir datos sensibles.
+  Los marcadores `{ changed: true }` indican cambio sin sus valores originales.
