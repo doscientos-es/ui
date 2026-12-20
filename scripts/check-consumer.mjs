@@ -26,11 +26,14 @@ try {
   await mkdir(root, { recursive: true })
   execFileSync('tar', ['-xzf', join(temp, filename), '--strip-components=1', '-C', root])
   await writeFile(join(temp, 'package.json'), '{"type":"module","private":true}')
+  const baseline = JSON.parse(await readFile('scripts/public-api-baseline.json', 'utf8'))
+  await writeFile(join(temp, 'api.json'), JSON.stringify(baseline))
   await writeFile(
     join(temp, 'consumer.mjs'),
     `
 import assert from 'node:assert/strict'
 import {createRequire} from 'node:module'
+import {readFileSync} from 'node:fs'
 import {DataTable,DataTableToolbar,TableQueryProvider,useTableQuery,TableColumnPicker} from '@doscientos/ui/data-table'
 import {MoneyField} from '@doscientos/ui/business-fields'
 import {RecordDrawer} from '@doscientos/ui/detail-drawer'
@@ -44,9 +47,50 @@ assert.equal(readSearchParamInt('page=3','page'),3)
 const require=createRequire(import.meta.url)
 assert.equal(typeof require('@doscientos/ui/data-table').DataTable,'function')
 require.resolve('@doscientos/ui/styles.css')
+const baseline=JSON.parse(readFileSync(new URL('./api.json',import.meta.url),'utf8'))
+const cjsRoot=require('@doscientos/ui')
+for(const [name,keys] of Object.entries(baseline)){
+  const specifier=name==='root'?'@doscientos/ui':'@doscientos/ui/'+name
+  const esm=await import(specifier)
+  const cjs=require(specifier)
+  for(const key of keys){
+    assert.ok(key in esm && key in cjs, specifier+' removed '+key)
+  }
+  assert.deepEqual(Object.keys(esm).sort(),Object.keys(cjs).sort(),specifier+' has different ESM and CJS exports')
+  if(name==='root'||name==='utils') continue
+  for(const key of Object.keys(esm)){
+    assert.equal(esm[key],ui[key],specifier+' duplicates ESM '+key)
+    assert.equal(cjs[key],cjsRoot[key],specifier+' duplicates CJS '+key)
+  }
+}
 `,
   )
   execFileSync(process.execPath, ['consumer.mjs'], { cwd: temp, stdio: 'inherit' })
+  const sample = `import { Button, type ButtonProps } from '@doscientos/ui/button'
+import { DoscientosProvider } from '@doscientos/ui'
+import { readSearchParamInt } from '@doscientos/ui/utils'
+const props: ButtonProps = { isDisabled: true }
+void [Button, DoscientosProvider, readSearchParamInt, props]
+`
+  for (const extension of ['mts', 'cts']) {
+    await writeFile(join(temp, 'consumer.' + extension), sample)
+  }
+  execFileSync(
+    process.execPath,
+    [
+      resolve('node_modules/typescript/bin/tsc'),
+      '--noEmit',
+      '--strict',
+      '--skipLibCheck',
+      '--module',
+      'nodenext',
+      '--target',
+      'es2022',
+      'consumer.mts',
+      'consumer.cts',
+    ],
+    { cwd: temp, stdio: 'inherit' },
+  )
   const manifest = JSON.parse(await readFile('src/generated-entrypoints/manifest.json', 'utf8'))
   for (const name of manifest) {
     const size = await bundleBytes(join(root, 'dist', 'generated-entrypoints', name + '.js'))

@@ -21,15 +21,25 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./styles.css": "./dist/styles.css",
     "./*": {
-      "types": "./dist/generated-entrypoints/*.d.ts",
-      "import": "./dist/generated-entrypoints/*.js",
-      "require": "./dist/generated-entrypoints/*.cjs"
+      "import": {
+        "types": "./dist/generated-entrypoints/*.d.ts",
+        "default": "./dist/generated-entrypoints/*.js"
+      },
+      "require": {
+        "types": "./dist/generated-entrypoints/*.d.cts",
+        "default": "./dist/generated-entrypoints/*.cjs"
+      }
     }
   },
   "publishConfig": {
@@ -43,7 +53,7 @@
     "dev": "node scripts/dev.mjs",
     "typecheck": "tsc --noEmit",
     "test": "pnpm test:package && vitest run --project unit",
-    "test:package": "node scripts/check-package-dependencies.mjs",
+    "test:package": "node scripts/check-package-dependencies.mjs && node scripts/check-architecture.mjs",
     "test:watch": "vitest --project unit",
     "test:storybook": "vitest run --project storybook",
     "storybook": "storybook dev -p 6006",
@@ -55,7 +65,9 @@
     "quality": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test",
     "release:check": "pnpm quality && pnpm build && npm pack --dry-run",
     "quality:quick": "pnpm format:check && pnpm lint",
-    "hooks:install": "node .githooks/install.mjs"
+    "hooks:install": "node .githooks/install.mjs",
+    "check:architecture": "node scripts/check-architecture.mjs",
+    "ui:list": "node scripts/list-components.mjs"
   },
   "dependencies": {
     "@tanstack/react-table": "9.3.1",

@@ -69,3 +69,7 @@ La app conserva las consultas, persistencia, permisos, navegación y estados de 
   React Router, usa `params` y `replace`. Hay ejemplos de las tres integraciones en README.
 
 - Para listados adaptativos usa `ResourceList` con `renderCard`, `cardDensity="compact"` y `mobileView` controlado. Ofrece el cambio de vista en las acciones del listado; conserva la misma fila, filtros y paginación. La aplicación controla las preferencias y las etiquetas. Las tarjetas deben incluir sus propios enlaces y controles accesibles.
+
+## Desarrollo de la librería
+
+Consulta [la arquitectura interna](docs/architecture.md) en el repositorio y ejecuta `pnpm ui:list` para localizar los módulos. No copies implementaciones ni importes módulos internos del paquete.

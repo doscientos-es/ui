@@ -2,6 +2,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useId, useState } from 'react'
 import { expect, userEvent, within } from 'storybook/test'
 
+import { Button } from '../components/actions/button/button'
+import { CardContent } from '../components/data-display/card/card'
+import { FieldGroup } from '../components/forms/field/field'
+import { Input } from '../components/forms/input/input'
+import { PasswordInput } from '../components/forms/password-input/password-input'
 import {
   AuthCard,
   AuthDivider,
@@ -9,12 +14,7 @@ import {
   AuthPasswordRequirements,
   AuthProviderButton,
   AuthShell,
-} from '../ui/auth/auth'
-import { Button } from '../ui/button/button'
-import { CardContent } from '../ui/card/card'
-import { FieldGroup } from '../ui/field/field'
-import { Input } from '../ui/input/input'
-import { PasswordInput } from '../ui/password-input/password-input'
+} from '../patterns/auth/auth'
 
 function GoogleMark() {
   return <span className="text-xs font-bold">G</span>

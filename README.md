@@ -8,6 +8,8 @@ El criterio visual y de producto está documentado en [DESIGN-GUIDELINES.md](./D
 
 Para elegir componentes y patrones rápidamente, consulta la [guía para agentes](./AGENT-GUIDE.md).
 
+Para contribuir al paquete, consulta la [arquitectura interna](docs/architecture.md) y ejecuta `pnpm ui:list` para localizar una familia pública.
+
 ## Alcance
 
 - Foundations: tokens CSS, tema claro/oscuro y utilidades de clases y texto.
@@ -517,7 +519,7 @@ selector de fechas. Usa fechas locales, semana desde el lunes y eventos con `id`
 - `pnpm test:storybook`: renderizado, accesibilidad e interacciones de todas las stories en Chromium.
 - `node scripts/test-ui-matrix.mjs`: stories en claro/oscuro × escritorio/móvil,
   con informes JSON temporales y exit code fallido si falla alguna combinación.
-- `pnpm exec vitest run --project unit --coverage`: cobertura de todo `src/ui`,
+- `pnpm exec vitest run --project unit --coverage`: cobertura de todo `src/components`, `src/patterns` y `src/foundations`,
   hooks y utilidades, incluidos archivos nunca importados. Stories, tests y barrels
   no inflan el informe. La representación de familias se comprueba por separado.
 - `pnpm typecheck`: contrato TypeScript.

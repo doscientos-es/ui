@@ -16,7 +16,11 @@ export default defineConfig({
   test: {
     coverage: {
       provider: 'v8',
-      include: ['src/ui/**/*.{ts,tsx}', 'src/hooks/**/*.ts', 'src/lib/**/*.ts'],
+      include: [
+        'src/{components,patterns,foundations}/**/*.{ts,tsx}',
+        'src/hooks/**/*.ts',
+        'src/utils/**/*.ts',
+      ],
       exclude: ['**/*.test.*', '**/*.stories.*', '**/index.ts', 'src/generated-entrypoints/**'],
       reporter: ['text', 'json-summary', 'html'],
       thresholds: { lines: 85, statements: 80, functions: 80, branches: 80 },

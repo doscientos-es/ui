@@ -1,0 +1,74 @@
+/* Motion is scoped to library controls. Host transitions and transforms remain independent. */
+:root {
+  --ui-motion-press: 70ms;
+  --ui-motion-fast: 120ms;
+  --ui-motion-normal: 180ms;
+  --ui-motion-panel: 240ms;
+  --ui-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes ui-reveal {
+  from {
+    opacity: 0;
+    translate: 0 2px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+@keyframes ui-confirm {
+  from {
+    opacity: 0;
+    scale: 0.84;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes ui-highlight {
+  from {
+    background-color: color-mix(in srgb, var(--ui-primary) 16%, transparent);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='button']:not([data-variant='link']) {
+    transition-property: background-color, border-color, color, box-shadow, transform, scale;
+    transition-duration: var(--ui-motion-fast);
+  }
+  [data-slot='button'][data-pressed]:not([data-disabled], [data-pending], [data-variant='link']) {
+    scale: 0.98;
+    transition-duration: var(--ui-motion-press);
+  }
+  [data-slot='form-row'] > [role='alert'],
+  [data-filter-chip],
+  [data-slot='list-refresh'],
+  [data-slot='inline-edit'] {
+    animation: ui-reveal var(--ui-motion-fast) var(--ui-ease-out);
+  }
+  [data-slot='form-feedback'][data-status='success'] > svg,
+  [data-slot='checkbox'][data-selected] [data-slot='checkbox-check'] {
+    animation: ui-confirm var(--ui-motion-normal) var(--ui-ease-out);
+  }
+  [data-slot='table-row'][data-highlighted='true'] {
+    animation: ui-highlight 500ms ease-out;
+  }
+}
+[data-ui-motion='none'] :is([data-slot], [data-filter-chip], [data-slot='form-feedback'] > svg) {
+  animation-duration: 0.01ms;
+  animation-iteration-count: 1;
+  transition-duration: 0ms;
+}
+[data-ui-motion='none'] [data-slot='button'][data-pressed] {
+  scale: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slot='button'],
+  [data-slot='table-row'],
+  [data-slot='checkbox-check'] {
+    transition: none;
+  }
+  [data-slot='button']:active {
+    translate: none;
+  }
+}

@@ -1,0 +1,18 @@
+/* Keep deliberate compact sizes on desktop; primary controls remain easy to tap on touchscreens. */
+@media (pointer: coarse) {
+  :is(button, a)[data-variant]:is(
+      [data-size='default'],
+      [data-size='lg'],
+      [data-size='icon'],
+      [data-size='icon-lg']
+    ),
+  [data-slot='input'],
+  [data-slot='combobox-input'],
+  [data-slot='select-trigger'] {
+    min-height: 2.75rem;
+  }
+
+  :is(button, a)[data-variant]:is([data-size='icon'], [data-size='icon-lg']) {
+    min-width: 2.75rem;
+  }
+}

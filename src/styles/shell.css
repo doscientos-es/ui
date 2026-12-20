@@ -1,0 +1,200 @@
+/* Application shell ---------------------------------------------------------
+ * Use data slots instead of responsive utility classes so consumer imports
+ * cannot change the display order of the shell's desktop/mobile states. */
+[data-slot='app-shell'] {
+  display: flex;
+  min-height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  flex-direction: column;
+  background: var(--ui-canvas);
+}
+
+[data-slot='app-shell-sidebar'],
+[data-slot='app-shell'] > [data-slot='sidebar'] {
+  display: none;
+  height: 100%;
+  flex-direction: column;
+}
+
+[data-slot='app-shell-sidebar'][data-width='compact'] {
+  width: 13.5rem;
+}
+
+[data-slot='app-shell-sidebar'][data-width='default'] {
+  width: 15.5rem;
+}
+
+[data-slot='app-shell-sidebar'][data-width='wide'] {
+  width: 18rem;
+}
+
+[data-slot='app-shell-sidebar-header'] a,
+[data-slot='app-shell-sidebar-content'] a,
+[data-slot='app-shell-sidebar-footer'] a {
+  outline: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+[data-slot='app-shell-sidebar-header'] a:focus-visible,
+[data-slot='app-shell-sidebar-content'] a:focus-visible,
+[data-slot='app-shell-sidebar-footer'] a:focus-visible {
+  outline: 2px solid var(--ui-ring);
+  outline-offset: 2px;
+}
+
+[data-slot='app-shell-sidebar-content'] a[aria-current='page'],
+[data-slot='app-shell-sidebar-content'] a[data-active='true'] {
+  background: var(--ui-secondary);
+  color: var(--ui-foreground);
+  font-weight: 600;
+}
+
+[data-slot='app-shell-sidebar-content'] a:hover,
+[data-slot='app-shell-sidebar-footer'] a:hover {
+  background: color-mix(in srgb, var(--ui-secondary) 72%, transparent);
+  color: var(--ui-foreground);
+}
+
+[data-slot='app-shell-sidebar'] {
+  border-right-color: color-mix(in srgb, var(--ui-border) 72%, transparent);
+  background: var(--ui-sidebar);
+  color: var(--ui-sidebar-foreground);
+}
+
+[data-slot='app-shell-main'] {
+  display: flex;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
+  flex-direction: column;
+  background: var(--ui-background);
+}
+
+[data-slot='app-shell-header'] {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  min-height: 3.5rem;
+  align-items: center;
+  border-bottom-color: color-mix(in srgb, var(--ui-border) 72%, transparent);
+  background: color-mix(in srgb, var(--ui-background) 86%, transparent);
+  backdrop-filter: blur(1rem);
+}
+
+[data-slot='app-shell-mobile-header'] {
+  display: flex;
+}
+
+[data-slot='app-shell-content'] {
+  width: 100%;
+}
+
+[data-slot='app-shell-content'][data-size='default'] {
+  max-width: 80rem;
+}
+
+[data-slot='app-shell-content'][data-size='wide'] {
+  max-width: 100rem;
+}
+
+[data-slot='app-shell-content'][data-size='default'],
+[data-slot='app-shell-content'][data-size='wide'] {
+  margin-inline: auto;
+}
+
+[data-slot='app-shell-content'][data-padded] {
+  padding: 1rem;
+}
+
+[data-slot='app-shell-content'][data-density='compact'] {
+  --ui-content-gap: 1rem;
+}
+
+[data-slot='app-shell-content'][data-density='comfortable'] {
+  --ui-content-gap: 1.5rem;
+}
+
+[data-slot='app-shell-content'][data-scrollable] {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+}
+
+@media (min-width: 48rem) {
+  [data-slot='app-shell-content'][data-padded] {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-slot='app-shell'][data-variant='inset'] {
+    min-height: 100svh;
+    padding: 1rem;
+  }
+
+  [data-slot='app-shell'][data-variant='inset']
+    > :is([data-slot='app-shell-sidebar'], [data-slot='sidebar']) {
+    height: calc(100svh - 2rem);
+    border: 1px solid var(--ui-border);
+    border-right: 0;
+    border-radius: calc(var(--ui-radius) * 1.5) 0 0 calc(var(--ui-radius) * 1.5);
+    box-shadow: var(--ui-shadow-hairline);
+  }
+
+  [data-slot='app-shell'][data-variant='inset'] > [data-slot='app-shell-main'] {
+    height: calc(100svh - 2rem);
+    overflow: hidden;
+    border: 1px solid var(--ui-border);
+    border-radius: 0 calc(var(--ui-radius) * 1.5) calc(var(--ui-radius) * 1.5) 0;
+    box-shadow: var(--ui-shadow-hairline);
+  }
+}
+
+@media (min-width: 40rem) {
+  [data-slot='app-shell'][data-sidebar-breakpoint='sm'] {
+    flex-direction: row;
+  }
+
+  [data-slot='app-shell'][data-sidebar-breakpoint='sm']
+    > :is([data-slot='app-shell-sidebar'], [data-slot='sidebar']) {
+    display: flex;
+  }
+
+  [data-slot='app-shell'][data-sidebar-breakpoint='sm'] [data-slot='app-shell-mobile-header'] {
+    display: none;
+  }
+}
+
+@media (min-width: 48rem) {
+  [data-slot='app-shell'][data-sidebar-breakpoint='md'] {
+    flex-direction: row;
+  }
+
+  [data-slot='app-shell'][data-sidebar-breakpoint='md']
+    > :is([data-slot='app-shell-sidebar'], [data-slot='sidebar']) {
+    display: flex;
+  }
+
+  [data-slot='app-shell'][data-sidebar-breakpoint='md'] [data-slot='app-shell-mobile-header'] {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  [data-slot='app-shell'][data-sidebar-breakpoint='lg'] {
+    flex-direction: row;
+  }
+
+  [data-slot='app-shell'][data-sidebar-breakpoint='lg']
+    > :is([data-slot='app-shell-sidebar'], [data-slot='sidebar']) {
+    display: flex;
+  }
+
+  [data-slot='app-shell'][data-sidebar-breakpoint='lg'] [data-slot='app-shell-mobile-header'] {
+    display: none;
+  }
+}

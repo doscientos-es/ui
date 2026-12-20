@@ -2,10 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useId, useState } from 'react'
 import { expect, userEvent, waitFor, within } from 'storybook/test'
 
-import { DialogClose } from '../ui/dialog/dialog'
-import { Input } from '../ui/input/input'
-import { Popover } from '../ui/popover/popover'
-import { ResponsiveDialog } from '../ui/responsive-dialog/responsive-dialog'
+import { Input } from '../components/forms/input/input'
 import {
   Select,
   SelectContent,
@@ -13,7 +10,10 @@ import {
   SelectList,
   SelectTrigger,
   SelectValue,
-} from '../ui/select/select'
+} from '../components/forms/select/select'
+import { DialogClose } from '../components/overlays/dialog/dialog'
+import { Popover } from '../components/overlays/popover/popover'
+import { ResponsiveDialog } from '../components/overlays/responsive-dialog/responsive-dialog'
 
 const title = 'Filtros de pedidos'
 const description = 'Refina el listado por cliente o estado.'

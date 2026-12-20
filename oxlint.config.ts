@@ -14,21 +14,21 @@ export default {
     shadcn: {
       ui: '~',
       componentImports: ['^\\.\\.?/'],
-      ignoreImports: ['^\\.\\.?/lib(?:/|$)', '^\\.\\.?/hooks(?:/|$)'],
+      ignoreImports: ['^\\.\\.?/(?:foundations|utils)(?:/|$)', '^\\.\\.?/hooks(?:/|$)'],
       note: 'Usa tokens semánticos y variantes de @doscientos/ui antes de añadir clases propias.',
     },
   },
   rules: designSystemRules,
   overrides: [
     {
-      files: ['src/ui/**'],
+      files: ['src/components/**', 'src/patterns/**', 'src/foundations/**'],
       rules: {
         'shadcn/no-arbitrary-values': 'off',
         'shadcn/no-restyle': 'off',
       },
     },
     {
-      files: ['src/ui/**/*.stories.tsx'],
+      files: ['src/**/*.stories.tsx'],
       rules: {
         'shadcn/no-arbitrary-values': designSystemRules['shadcn/no-arbitrary-values'],
         'shadcn/no-restyle': designSystemRules['shadcn/no-restyle'],
