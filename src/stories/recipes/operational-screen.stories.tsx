@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { useMemo, useState } from 'react'
-import { expect, userEvent, within } from 'storybook/test'
+import { expect, userEvent, waitFor, within } from 'storybook/test'
 
 import { Button } from '../../components/actions/button/button'
 import { Badge } from '../../components/data-display/badge/badge'
@@ -146,9 +146,10 @@ export const Clients: Story = {
     const c = within(canvasElement)
     await userEvent.type(c.getByRole('searchbox', { name: 'Buscar cliente' }), 'Olivo')
     await userEvent.click(c.getByRole('button', { name: 'Taller Olivo' }))
-    await expect(
-      await within(canvasElement.ownerDocument.body).findByRole('dialog', { name: 'Taller Olivo' }),
-    ).toBeVisible()
+    const dialog = await within(canvasElement.ownerDocument.body).findByRole('dialog', {
+      name: 'Taller Olivo',
+    })
+    await waitFor(() => expect(dialog).toBeVisible())
   },
 }
 export const Billing: Story = { args: { finance: true } }
