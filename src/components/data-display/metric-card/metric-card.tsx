@@ -122,6 +122,7 @@ export function MetricCard({
           {loading ? (
             <span
               data-slot="metric-card-loading"
+              role="status"
               aria-label={loadingLabel ?? metricCard.loading}
               className="bg-muted block h-8 w-28 animate-pulse rounded-lg motion-reduce:animate-none"
             />
