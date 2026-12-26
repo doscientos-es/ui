@@ -53,7 +53,7 @@
   },
   "scripts": {
     "build": "pnpm build:js && pnpm build:css && pnpm ui:docs",
-    "build:js": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && pnpm generate:entries && tsup && node scripts/verify-entrypoints.mjs",
+    "build:js": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\" && pnpm generate:entries && tsdown && node scripts/verify-entrypoints.mjs",
     "generate:entries": "node scripts/generate-entrypoints.mjs",
     "build:css": "tailwindcss -i ./src/styles.css -o ./dist/styles.css --minify",
     "dev": "node scripts/dev.mjs",
@@ -119,7 +119,7 @@
     "react-dom": "^19.2.8",
     "storybook": "^10.5.9",
     "tailwindcss": "^4.3.3",
-    "tsup": "^8.5.1",
+    "tsdown": "0.23.13",
     "typescript": "^5.9.3",
     "vitest": "^4.1.11"
   },

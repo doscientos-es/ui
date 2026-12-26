@@ -1,8 +1,9 @@
-import { defineConfig } from 'tsup'
+import { defineConfig } from 'tsdown'
 
 const shared = {
   format: ['esm', 'cjs'],
   dts: true,
+  fixedExtension: false,
   sourcemap: true,
   // `dist` is emptied by the build:js script: parallel configs must not clean each other.
   clean: false,
@@ -18,14 +19,12 @@ export default defineConfig([
       'src/generated-entrypoints/*.ts',
       '!src/generated-entrypoints/utils.ts',
     ],
-    splitting: true,
     banner: { js: '"use client";' },
   },
   {
     ...shared,
     // Pure helpers (`@doscientos/ui/utils`) stay callable from Server Components.
-    // No splitting: each output is self-contained and cannot collide with client chunks.
+    // Build helpers separately so they never inherit the client entry banner.
     entry: { 'generated-entrypoints/utils': 'src/generated-entrypoints/utils.ts' },
-    splitting: false,
   },
 ])
