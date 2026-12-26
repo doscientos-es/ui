@@ -14,7 +14,7 @@ function resolveBin(packageName, command) {
 
 // Launch the JavaScript CLIs directly: Windows .cmd shims require a shell.
 const commands = [
-  [resolveBin('tsup', 'tsup'), '--watch'],
+  [resolveBin('tsdown', 'tsdown'), '--watch'],
   [
     resolveBin('@tailwindcss/cli', 'tailwindcss'),
     '-i',
